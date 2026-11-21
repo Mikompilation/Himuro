@@ -2164,16 +2164,23 @@ void DoorCheckOn(u_char mode)
                 return;
             }
         }
-    }
 
-    if (mode != 0)
+        if (mode != 0)
+        {
+            plyr_wrk.sta |= 0x8;
+        }
+
+        door_open_ctrl.chk_flg = 1;
+    }
+    else
     {
-        plyr_wrk.sta |= 0x8;
+        if (mode != 0)
+        {
+            plyr_wrk.sta |= 0x8;
+        }
+
+        door_open_ctrl.chk_flg = 1;
     }
-
-    door_open_ctrl.chk_flg = 1;
-
-    asm(""); // HACK: fixes instruction ordering (maybe some optimized out debug code?)
 }
 
 void DoorCheckOff()
@@ -2337,6 +2344,11 @@ static u_char DoorOpenCheck(u_char chk_stat)
     else if (chk_stat == 0)
     {
         DoorOpenCheckSquareArea(dsmp, 3, 0);
+
+        if (dsmp->dojs[0].type == 0xff)
+        {
+            return 0;
+        }
     }
     else if (chk_stat == 2)
     {
@@ -2350,10 +2362,11 @@ static u_char DoorOpenCheck(u_char chk_stat)
             {
                 for (j = 0; j < 20; j++)
                 {
-                    if (door_wrk[dsmp->dojs[i].dwrk_no].use == FURN_USER_NOTHING)
+                    if (door_wrk[dsmp->dojs[i].dwrk_no].use == 5)
                     {
                         continue;
                     }
+
                     if (door_wrk[dsmp->dojs[i].dwrk_no].door_id == lock_did[j])
                     {
                         ret_flg = 1;
@@ -2364,12 +2377,10 @@ static u_char DoorOpenCheck(u_char chk_stat)
             }
         }
 
-        if (!ret_flg)
+        if (ret_flg == 0)
         {
             return 0;
         }
-
-        { u_char c = 0; do { } while (c); } // HACK: forces correct block merge of chk_stat == 1 and chk_stat == 0
     }
 
     if (dsmp->dojs[0].type == 0xff)
@@ -2445,7 +2456,7 @@ static u_char DoorOpenCheck(u_char chk_stat)
 
     if (dbrot2 >= dbrot1)
     {
-        if (!(dbrot2 - p_rot >= 0.0f && p_rot - dbrot1 >= 0.0f))
+        if (!(dbrot2 - p_rot >= 0.0f) || !(p_rot - dbrot1 >= 0.0f))
         {
             return 0;
         }
@@ -4819,7 +4830,6 @@ void DoorMoveStart(u_char mtn_no, u_char door_close_flg)
     NON_CLOSE_DOOR_WRK *ncp;
     DOOR_MTN_DAT *dmotionp;
     DOJ_SQUARE_MTN *dsmtnp;
-    DOOR_WRK *dwp;
 
     dsmtnp = &doj_square_mtn;
 
@@ -4927,35 +4937,38 @@ void DoorMoveStart(u_char mtn_no, u_char door_close_flg)
 
         if (j >= 50)
         {
-            do { // HACK: fix instruction ordering
-            u_int n = 1; // HACK: fix instruction ordering
-
-            acp = ac_door_wrk;
-
-            acp->door_id = door_wrk[dsmtnp->dojs[i].dwrk_no].door_id;
-            acp->type = door_wrk[dsmtnp->dojs[i].dwrk_no].type;
-            acp->npos[0] = acp->npos[n] = acp->npos[2] = 0.0f;
-            acp->nrot = 0.0f;
-            acp->dw_no = dsmtnp->dojs[i].dwrk_no;
-            acp->stts = DOOR_STTS_MANUAL_OPEN;
-            acp->opnmtn_flg = 1;
-            acp->dmd_no = door_wrk[dsmtnp->dojs[i].dwrk_no].dmd_no;
-
-            door_wrk[dsmtnp->dojs[i].dwrk_no].stts = DOOR_STTS_MANUAL_OPEN;
-
-            acp->open_tbl = dtbl_tbl[door_wrk[dsmtnp->dojs[i].dwrk_no].dmd_no];
-
-            dwp = door_wrk; // HACK: fix block merging for below if/else
-
-            if (IsFusumaType(ac_door_wrk->type) != 0)
+            for (j = 0, acp = ac_door_wrk; j < 10; j++)
             {
-                SeStartPos(30, dwp[dsmtnp->dojs[i].dwrk_no].pos, 0, 0x1000, 0x1000, 0xff);
+                // the following if is always true, so the loop will immediately exit
+                if (acp->stts != DOOR_STTS_NO_USE || acp->stts != DOOR_STTS_MANUAL_OPEN)
+                {
+                    acp->door_id = door_wrk[dsmtnp->dojs[i].dwrk_no].door_id;
+                    acp->type = door_wrk[dsmtnp->dojs[i].dwrk_no].type;
+                    acp->npos[0] = acp->npos[1] = acp->npos[2] = 0.0f;
+                    acp->nrot = 0.0f;
+                    acp->dw_no = dsmtnp->dojs[i].dwrk_no;
+                    acp->stts = DOOR_STTS_MANUAL_OPEN;
+                    acp->opnmtn_flg = 1;
+                    acp->dmd_no = door_wrk[dsmtnp->dojs[i].dwrk_no].dmd_no;
+
+                    door_wrk[dsmtnp->dojs[i].dwrk_no].stts = DOOR_STTS_MANUAL_OPEN;
+
+                    acp->open_tbl = dtbl_tbl[door_wrk[dsmtnp->dojs[i].dwrk_no].dmd_no];
+
+                    if (IsFusumaType(ac_door_wrk->type) != 0)
+                    {
+                        SeStartPos(30, door_wrk[dsmtnp->dojs[i].dwrk_no].pos, 0, 0x1000, 0x1000, 0xff);
+                    }
+                    else
+                    {
+                        SeStartPos(28, door_wrk[dsmtnp->dojs[i].dwrk_no].pos, 0, 0x1000, 0x1000, 0xff);
+                    }
+
+                    break;
+                }
+
+                acp++;
             }
-            else
-            {
-                SeStartPos(28, dwp[dsmtnp->dojs[i].dwrk_no].pos, 0, 0x1000, 0x1000, 0xff);
-            }
-            } while(0); // HACK: fix instruction ordering
         }
     }
 }

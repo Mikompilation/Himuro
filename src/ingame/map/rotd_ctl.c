@@ -51,7 +51,7 @@ int CheckRotDoorOpenStatus(int dwrk_no, u_char type)
         return 0;
     }
 
-    return 0xffffffff;
+    return -1;
 }
 
 void ChangeRotDoorFace(u_short door_id)
