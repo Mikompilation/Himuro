@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 83.91942548779986,
+    "fuzzy_match_percent": 85.0718140250182,
     "total_code": "1165232",
-    "matched_code": "977856",
-    "matched_code_percent": 83.91942548779986,
+    "matched_code": "991284",
+    "matched_code_percent": 85.0718140250182,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 2935,
-    "matched_functions_percent": 86.47613435474366,
+    "matched_functions": 2964,
+    "matched_functions_percent": 87.3305833824396,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -22745,9 +22745,14 @@
     {
       "name": "ingame/menu/ig_map",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "13428",
+        "matched_code": "13428",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 29,
+        "matched_functions": 29,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -22755,14 +22760,17 @@
         {
           "name": ".text",
           "size": "13480",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -22770,146 +22778,175 @@
         {
           "name": "NewgameMenuMapInit",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "LoadgameMenuMapInit",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "StartMapModeInit",
           "size": "112",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapExistCHK",
           "size": "292",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "IngameMenuMap",
           "size": "556",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "IngameMenuMapDisp",
           "size": "200",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapMovableCHK",
           "size": "80",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapCntInit",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapModeInOut",
           "size": "840",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspPlyrInMap",
           "size": "172",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspLayOut",
           "size": "1260",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapModeInOut2",
           "size": "148",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapCntRenew",
           "size": "60",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapScoop",
           "size": "84",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapInfo1",
           "size": "232",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapMove",
           "size": "800",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapPrint",
           "size": "1628",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapInfo2",
           "size": "348",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapExstFlr",
           "size": "368",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PutChrForMap",
           "size": "244",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapChrCtrl",
           "size": "520",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PutIcnForMap2",
           "size": "620",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapPlayer",
           "size": "728",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapChrSet",
           "size": "384",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PutIcnForMap",
           "size": "356",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetCircle",
           "size": "920",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetLineStrip",
           "size": "640",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MapTri",
           "size": "732",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "AngleForWin",
           "size": "1080",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -25876,14 +25913,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 83.91942548779986,
+        "fuzzy_match_percent": 85.0718140250182,
         "total_code": "1165232",
-        "matched_code": "977856",
-        "matched_code_percent": 83.91942548779986,
+        "matched_code": "991284",
+        "matched_code_percent": 85.0718140250182,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 2935,
-        "matched_functions_percent": 86.47613435474366,
+        "matched_functions": 2964,
+        "matched_functions_percent": 87.3305833824396,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

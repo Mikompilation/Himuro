@@ -3,6 +3,11 @@
 #include "enums.h"
 #include "ig_map.h"
 
+#include "ee/eestruct.h"
+
+// gcc/src/newlib/libm/math/sf_sin.c
+float sinf(float x);
+
 #include "graphics/graph2d/effect_sub.h"
 #include "graphics/graph2d/message.h"
 #include "graphics/graph2d/tim2.h"
@@ -59,6 +64,19 @@ static FLSH_CORE flsh[3];
 
 static MAP_CTRL map;
 
+#define MAP_SVP_POS_N (int)(sizeof(map_svp_pos) / sizeof(MAP_SVP_POS))
+
+#if defined(BUILD_JP_VERSION)
+#define PAD_ACTION_CONFIRM PAD_CIRCLE
+#define PAD_ACTION_CANCEL PAD_CROSS
+#elif defined(BUILD_US_VERSION)
+#define PAD_ACTION_CONFIRM PAD_CROSS
+#define PAD_ACTION_CANCEL PAD_TRIANGLE
+#elif defined(BUILD_EU_VERSION)
+#define PAD_ACTION_CONFIRM PAD_CROSS
+#define PAD_ACTION_CANCEL PAD_TRIANGLE
+#endif
+
 void NewgameMenuMapInit()
 {
     return;
@@ -93,7 +111,7 @@ void IngameMenuMap()
 
     if (yw2d.pad_lock == 0)
     {
-        if (*key_now[4] == 1)
+        if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
         {
             SeStartFix(3, 0, 0x1000, 0x1000, 1);
 
@@ -107,7 +125,7 @@ void IngameMenuMap()
                 yw2d.menu_io_cnt = 20;
             }
         }
-        else if (*key_now[0xd] == 1)
+        else if (PAD_BTN_PRESSED(PAD_SELECT))
         {
             if (spd_mnu.smap != 0)
             {
@@ -117,64 +135,64 @@ void IngameMenuMap()
                 yw2d.menu_io_cnt = 20;
             }
         }
-        else if (*key_now[5] == 1)
+        else if (PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
         {
             map.scl_mod = 1 - map.scl_mod;
 
             SeStartFix(1, 0, 0x1000, 0x1000, 1);
         }
-        else if (*key_now[10] == 1)
+        else if (PAD_BTN_PRESSED(PAD_R1))
         {
             if (map.visit_flr > 1)
             {
                 SeStartFix(0, 0, 0x1000, 0x1000, 1);
 
-                if (map.flr < 3)
+                if (map.flr < MAP_FLOOR_F3)
                 {
                     map.flr++;
                 }
                 else
                 {
-                    map.flr = 0;
+                    map.flr = MAP_FLOOR_B1;
                 }
 
                 while (MapMovableCHK() != 0)
                 {
-                    if (map.flr < 3)
+                    if (map.flr < MAP_FLOOR_F3)
                     {
                         map.flr++;
                     }
                     else
                     {
-                        map.flr = 0;
+                        map.flr = MAP_FLOOR_B1;
                     }
                 }
             }
         }
-        else if (*key_now[8] == 1)
+        else if (PAD_BTN_PRESSED(PAD_L1))
         {
             if (map.visit_flr > 1)
             {
                 SeStartFix(0, 0, 0x1000, 0x1000, 1);
 
-                if (map.flr != 0)
+                if (map.flr != MAP_FLOOR_B1)
                 {
                     map.flr--;
                 }
                 else
                 {
-                    map.flr = 3;
+                    map.flr = MAP_FLOOR_F3;
                 }
 
                 while (MapMovableCHK() != 0)
                 {
-                    if (map.flr != 0)
+                    if (map.flr != MAP_FLOOR_B1)
                     {
                         map.flr--;
                     }
                     else
                     {
-                        map.flr = 3;
+                        map.flr = MAP_FLOOR_F3;
                     }
                 }
             }
@@ -308,7 +326,7 @@ static void MapModeInOut()
 
         if (yw2d.out_mode_cnt == 1)
         {
-            ig_menu_wrk.mode = 7;
+            ig_menu_wrk.mode = IGMENU_MODE_SLCT;
 
             IngameMenuModeSlctDispInit();
 
@@ -397,24 +415,24 @@ static void MapMove(u_char alp)
 
     if (yw2d.pad_lock == 0)
     {
-        if (*key_now[0] != 0 || *key_now[1] != 0 || *key_now[2] != 0 || *key_now[3] != 0)
+        if (PAD_BTN_HELD(PAD_DPAD_UP) || PAD_BTN_HELD(PAD_DPAD_DOWN) || PAD_BTN_HELD(PAD_DPAD_LEFT) || PAD_BTN_HELD(PAD_DPAD_RIGHT))
         {
-            if (*key_now[0] != 0)
+            if (PAD_BTN_HELD(PAD_DPAD_UP))
             {
                 map.mvy++;
             }
 
-            if (*key_now[1] != 0)
+            if (PAD_BTN_HELD(PAD_DPAD_DOWN))
             {
                 map.mvy--;
             }
 
-            if (*key_now[2] != 0)
+            if (PAD_BTN_HELD(PAD_DPAD_LEFT))
             {
                 map.mvx++;
             }
 
-            if (*key_now[3] != 0)
+            if (PAD_BTN_HELD(PAD_DPAD_RIGHT))
             {
                 map.mvx--;
             }
@@ -484,7 +502,7 @@ static void MapMove(u_char alp)
         }
     }
 
-    if (alp < map.line_alp)
+    if (map.line_alp > alp)
     {
         map.line_alp = alp;
     }
@@ -534,11 +552,30 @@ static void MapInfo1(u_char alp)
 
 static void MapInfo2(u_char alp)
 {
-    PutStringYW(26, map.flr, 325, 37, 0x808080, alp, 0x5000, 1);
+#if defined(BUILD_JP_VERSION)
+    char chr_num;
+    char cnt_ofs;
+#endif
+
+#if defined(BUILD_JP_VERSION)
+    chr_num = ChkChrNumYW(IGMSG_MAP_NAME, map.flr);
+    cnt_ofs = ((8 - chr_num) * 24) * 0.5; // 0.5 is double
+
+    PutStringYW(IGMSG_MAP_NAME, map.flr, cnt_ofs + 230, 37, 0x808080, alp, 0x5000, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+    PutStringYW(IGMSG_MAP_NAME, map.flr, 325, 37, 0x808080, alp, 0x5000, 1);
+#endif
 
     if (map.here_id < 42 && IsRoomPass(map.here_id) != 0 && MapExstFlr(map.here_id, map.flr) != 0)
     {
-        PutStringYW(30, map.here_id, 320, 390, 0x808080, alp, 0x5000, 1);
+#if defined(BUILD_JP_VERSION)
+        chr_num = ChkChrNumYW(IGMSG_ROOM_NAME, map.here_id);
+        cnt_ofs = ((8 - chr_num) * 24) * 0.5; // 0.5 is double
+
+        PutStringYW(IGMSG_ROOM_NAME, map.here_id, cnt_ofs + 230, 390, 0x808080, alp, 0x5000, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+        PutStringYW(IGMSG_ROOM_NAME, map.here_id, 320, 390, 0x808080, alp, 0x5000, 1);
+#endif
     }
 }
 
@@ -568,19 +605,19 @@ static void MapPrint(short int mov_px, short int mov_py, u_char alp)
 
     bg_scl = map.scl_now / 15.0f;
 
-    start_x = map_ox % (short)(bg_scl * 160);
-    start_y = map_oy % (short)(bg_scl * 112);
+    start_x = map_ox % (short)(bg_scl * (DISP_WIDTH / 4));
+    start_y = map_oy % (short)(bg_scl * (DISP_HEIGHT / 4));
 
-    num_i = (u_char)(640 / (bg_scl * 160)) + 1;
-    num_j = (u_char)(448 / (bg_scl * 112)) + 1;
+    num_i = (u_char)(DISP_WIDTH / (bg_scl * (DISP_WIDTH / 4))) + 1;
+    num_j = (u_char)(DISP_HEIGHT / (bg_scl * (DISP_HEIGHT / 4))) + 1;
 
     for (j = -1; j < num_j + 1; j++)
     {
         for (i = -1; i < num_i + 1; i++)
         {
             PutChrForMap(MAP_SEAT_PAPER,
-                         start_x + (short)((i * 160) * bg_scl),
-                         start_y + (short)((j * 112) * bg_scl),
+                         start_x + (short)((i * (DISP_WIDTH / 4)) * bg_scl),
+                         start_y + (short)((j * (DISP_HEIGHT / 4)) * bg_scl),
                          0x808080, alp, bg_scl , 0x64000);
         }
     }
@@ -599,7 +636,7 @@ static void MapPrint(short int mov_px, short int mov_py, u_char alp)
             continue;
         }
 
-        for (i = 0; i < 7; i++)
+        for (i = 0; i < MAP_SVP_POS_N; i++)
         {
             if (map_svp_pos[i].room == id && map_svp_pos[i].flr == map.flr)
             {
@@ -609,7 +646,7 @@ static void MapPrint(short int mov_px, short int mov_py, u_char alp)
                 door_mx = map_ox + x0;
                 door_my = map_oy + y0;
 
-                PutIcnForMap2(LIFEBAR_WAKU_3, door_mx, door_my, 0, alp, map.scl_now / 10.0f, 0);
+                PutIcnForMap2(99, door_mx, door_my, 0, alp, map.scl_now / 10.0f, 0);
             }
         }
     }
@@ -623,19 +660,19 @@ static void MapPrint(short int mov_px, short int mov_py, u_char alp)
 
         switch(dsmp.stts)
         {
-        case 0:
+        case MMAP_DOOR_NO_FOUND:
             door_stts = 0xff;
         break;
-        case 1:
+        case MMAP_DOOR_NORMAL_LOCK:
             door_stts = 0;
         break;
-        case 2:
+        case MMAP_DOOR_SECRET_FREE:
             door_stts = 1;
         break;
-        case 3:
+        case MMAP_DOOR_NORMAL_FREE:
             door_stts = 2;
         break;
-        case 4:
+        case MMAP_DOOR_LOOK_ONLY:
             door_stts = 3;
         break;
         default:
@@ -667,7 +704,7 @@ static void MapPrint(short int mov_px, short int mov_py, u_char alp)
         MapPlayer(mov_px, mov_py, alp);
     }
 
-    PolySquareYW(0.0f, 0.0f, 0x280, 0x1c2, 0, 128.0f - yw2d.io_a[6], 1.0f, 1.0f, 0x4b000, 0, 0, 0);
+    VER_POLY_SQUARE_YW(0.0f, 0.0f, 0x280, 0x1c2, 0, 128.0f - yw2d.io_a[6], 1.0f, 1.0f, 0x4b000, 0, 0);
     PutSpriteYW(MAP_BACK_MASK1, MAP_BACK_MASK4, 0.0f, 0.0f, 0.0f, 0x808080, 128.0f, 2.6890757f, 2.698795f, 1, 0xff, 1, 0, 0);
 }
 
@@ -682,23 +719,25 @@ static void MapPlayer(short int mov_px, short int mov_py, u_char alp)
     {
         now_rd = plyr_wrk.move_box.rot[1] - i * (2 * PI / 3);
 
-        if (PI < now_rd)
+        if (now_rd > PI)
         {
             now_rd -= PI * 2;
         }
+
         if (now_rd < -PI)
         {
             now_rd += PI * 2;
         }
+
         if (i == 0)
         {
-            x[0] = +(map.scl_now / 10.0f) * 7.0f * SgSinf(now_rd) + mov_px + 1.0f;
-            y[0] = -(map.scl_now / 10.0f) * 7.0f * SgCosf(now_rd) + mov_py + -10.0f;
+            x[0] = +(map.scl_now / 10.0f) * 7.0f * VER_SINF(now_rd) + mov_px + 1.0f;
+            y[0] = -(map.scl_now / 10.0f) * 7.0f * VER_COSF(now_rd) + mov_py + -10.0f;
         }
         else
         {
-            x[i] = +(map.scl_now / 10.0f) * 4.0f * SgSinf(now_rd) + mov_px + 1.0f;
-            y[i] = -(map.scl_now / 10.0f) * 4.0f * SgCosf(now_rd) + mov_py + -10.0f;
+            x[i] = +(map.scl_now / 10.0f) * 4.0f * VER_SINF(now_rd) + mov_px + 1.0f;
+            y[i] = -(map.scl_now / 10.0f) * 4.0f * VER_COSF(now_rd) + mov_py + -10.0f;
         }
     }
 
@@ -759,71 +798,71 @@ static void MapChrSet(u_char id, short int pos_x, short int pos_y, int rgb, u_ch
     switch(id)
     {
     case 3:
-        if (map.flr == 1)
+        if (map.flr == MAP_FLOOR_F1)
         {
             PutChrForMap(MAP_ID_03, pos_x, pos_y, rgb, alp, scl, pri);
         }
-        else if (map.flr == 2)
+        else if (map.flr == MAP_FLOOR_F2)
         {
             PutChrForMap(MAP_AD_03, pos_x, pos_y, rgb, alp, scl, pri);
         }
     break;
     case 8:
-        if (map.flr == 1)
+        if (map.flr == MAP_FLOOR_F1)
         {
             PutChrForMap(MAP_ID_08, pos_x, pos_y, rgb, alp, scl, pri);
         }
-        else if (map.flr == 2)
+        else if (map.flr == MAP_FLOOR_F2)
         {
             PutChrForMap(MAP_AD_08, pos_x, pos_y, rgb, alp, scl, pri);
         }
     break;
     case 9:
-        if (map.flr == 1)
+        if (map.flr == MAP_FLOOR_F1)
         {
             PutChrForMap(MAP_ID_09, pos_x, pos_y, rgb, alp, scl, pri);
         }
-        else if (map.flr == 2)
+        else if (map.flr == MAP_FLOOR_F2)
         {
             PutChrForMap(MAP_AD_09, pos_x, pos_y, rgb, alp, scl, pri);
         }
     break;
     case 14:
-        if (map.flr == 1)
+        if (map.flr == MAP_FLOOR_F1)
         {
             PutChrForMap(MAP_ID_14, pos_x, pos_y, rgb, alp, scl, pri);
         }
-        else if (map.flr == 2)
+        else if (map.flr == MAP_FLOOR_F2)
         {
             PutChrForMap(MAP_AD_14, pos_x, pos_y, rgb, alp, scl, pri);
         }
     break;
     case 17:
-        if (map.flr == 1)
+        if (map.flr == MAP_FLOOR_F1)
         {
             PutChrForMap(MAP_ID_17, pos_x, pos_y, rgb, alp, scl, pri);
         }
-        else if (map.flr == 2)
+        else if (map.flr == MAP_FLOOR_F2)
         {
             PutChrForMap(MAP_AD_17, pos_x, pos_y, rgb, alp, scl, pri);
         }
     break;
     case 20:
-        if (map.flr == 2)
+        if (map.flr == MAP_FLOOR_F2)
         {
             PutChrForMap(MAP_AD_20, pos_x, pos_y, rgb, alp, scl, pri);
         }
-        else if (map.flr == 3)
+        else if (map.flr == MAP_FLOOR_F3)
         {
             PutChrForMap(MAP_ID_20, pos_x, pos_y, rgb, alp, scl, pri);
         }
     break;
     case 29:
-        if (map.flr == 0)
+        if (map.flr == MAP_FLOOR_B1)
         {
             PutChrForMap(MAP_AD_29, pos_x, pos_y, rgb, alp, scl, pri);
         }
-        else if (map.flr == 1)
+        else if (map.flr == MAP_FLOOR_F1)
         {
             PutChrForMap(MAP_ID_29, pos_x, pos_y, rgb, alp, scl, pri);
         }
@@ -855,7 +894,7 @@ static void PutChrForMap(u_short chr_lbl, short int pos_x, short int pos_y, int 
 
     ds.alpha = alp;
 
-    ds.pri = pri; ds.z = 0xfffffff - pri;
+    ds.pri = pri; ds.z = 0x0fffffff - pri;
 
     ds.tex1 = SCE_GS_SET_TEX1_1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR_MIPMAP_LINEAR, 0, 0, 0);
 
@@ -883,7 +922,7 @@ static void PutIcnForMap(u_short chr_lbl, short int pos_x, short int pos_y, shor
     ds.csy = pos_y;
 
     ds.pri = 0x55000;
-    ds.z = 0xfffffff - ds.pri;
+    ds.z = 0x0fffffff - ds.pri;
 
     ds.alpha = alp;
 
@@ -971,27 +1010,39 @@ static void DspLayOut(short int pos_x, short int pos_y, u_char alpha)
 {
     int i;
     LINE_PRT prot[20];
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     SPRT_DAT ssd;
     DISP_SPRT ds;
+#endif
 
     CmnWindow(0, pos_x, pos_y, alpha, 0x80);
     CmnWindow(2, pos_x, pos_y, alpha, 0x80);
     CmnWindow(1, pos_x, pos_y, alpha, 0x80);
 
     PutSpriteYW(MAP_FNT_PRESENT, MAP_FNT_PRESENT, pos_x, pos_y, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#if defined(BUILD_JP_VERSION)
+    DrawButtonTex(0x1e000, 2, pos_x + 475, pos_y + 25, alpha);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     DrawButtonTex(0x1e000, 3, pos_x + 475, pos_y + 55, alpha);
-
-    PutSpriteYW(MAP_DIRECTION, MAP_DIRECTION, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
-#ifdef BUILD_EU_VERSION
-#else
-    PutSpriteYW(MAP_FNT_DOT1, MAP_FNT_DOT2, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
 #endif
-    PutSpriteYW(MAP_FNT_ZOOM, MAP_FNT_MOOV, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
 
+#if defined(BUILD_JP_VERSION)
+    PutSpriteYW(MAP_DIRECTION, MAP_DIRECTION, pos_x, pos_y, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+    PutSpriteYW(MAP_FNT_DOT1, MAP_FNT_DOT2, pos_x, pos_y, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+    PutSpriteYW(MAP_FNT_ZOOM, MAP_FNT_MOOV, pos_x, pos_y, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#elif defined(BUILD_US_VERSION)
+    PutSpriteYW(MAP_DIRECTION, MAP_DIRECTION, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+    PutSpriteYW(MAP_FNT_DOT1, MAP_FNT_DOT2, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+    PutSpriteYW(MAP_FNT_ZOOM, MAP_FNT_MOOV, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#elif defined(BUILD_EU_VERSION)
+    PutSpriteYW(MAP_DIRECTION, MAP_DIRECTION, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+    PutSpriteYW(MAP_FNT_ZOOM, MAP_FNT_MOOV, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#endif
+
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     DrawButtonTex(0x1e000, 1, pos_x + 475, pos_y + 25, alpha);
 
-#ifdef BUILD_EU_VERSION
-#else
+#if defined(BUILD_US_VERSION)
     ssd = spr_dat[MAP_FNT_DOT1];
 
     CopySprDToSpr(&ds, &ssd);
@@ -1000,7 +1051,7 @@ static void DspLayOut(short int pos_x, short int pos_y, u_char alpha)
     ds.y = 35.0f;
 
     ds.pri = 0xa000;
-    ds.z = 0xfffffff - ds.pri;
+    ds.z = 0x0fffffff - ds.pri;
 
     ds.alpha = alpha;
 
@@ -1012,11 +1063,9 @@ static void DspLayOut(short int pos_x, short int pos_y, u_char alpha)
     CopySprDToSpr(&ds, &ssd);
 
     ds.pri = 0xa000;
-    ds.z = 0xfffffff - ds.pri;
+    ds.z = 0x0fffffff - ds.pri;
 
-#ifdef BUILD_EU_VERSION
-    ds.x = 524.0f;
-#else
+#if defined(BUILD_US_VERSION)
     ds.scw = 0.9f;
     ds.sch = 1.0f;
 
@@ -1024,21 +1073,30 @@ static void DspLayOut(short int pos_x, short int pos_y, u_char alpha)
     ds.csy = 22.0f;
 
     ds.x = 548.0f;
+#elif defined(BUILD_EU_VERSION)
+    ds.x = 524.0f;
 #endif
     ds.y = 22.0f;
 
     ds.alpha = alpha;
 
     DispSprD(&ds);
+#endif
 
     if (map.visit_flr > 1)
     {
+#if defined(BUILD_JP_VERSION)
+        PutSpriteYW(MAP_FNT_L1R1, MAP_FNT_L1R1, pos_x, pos_y, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+        PutSpriteYW(MAP_FNT_DOT3, MAP_FNT_DOT3, pos_x, pos_y, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+        PutSpriteYW(MAP_FNT_CHANGE, MAP_FNT_CHANGE, pos_x, pos_y, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#elif defined(BUILD_US_VERSION)
         PutSpriteYW(MAP_FNT_L1R1, MAP_FNT_L1R1, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
-#ifdef BUILD_EU_VERSION
-#else
         PutSpriteYW(MAP_FNT_DOT3, MAP_FNT_DOT3, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
-#endif
         PutSpriteYW(MAP_FNT_CHANGE, MAP_FNT_CHANGE, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#elif defined(BUILD_EU_VERSION)
+        PutSpriteYW(MAP_FNT_L1R1, MAP_FNT_L1R1, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+        PutSpriteYW(MAP_FNT_CHANGE, MAP_FNT_CHANGE, pos_x, pos_y + 30, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#endif
     }
 
     for (i = 0; i < 20; i++)
@@ -1046,17 +1104,17 @@ static void DspLayOut(short int pos_x, short int pos_y, u_char alpha)
         prot[i].rgb = 0xc2a830;
         prot[i].x = 321.0f;
         prot[i].y = (i * 246) / 19.0f + 92.0f;
-        prot[i].a = map.line_alp * SgSinf((i * PI) / 19.0f);
+        prot[i].a = map.line_alp * VER_SINF((i * PI) / 19.0f);
     }
 
-    SetLineStrip(0x1000, 0x14, prot, alpha);
+    SetLineStrip(0x1000, 20, prot, alpha);
 
     for (i = 0; i < 20; i++)
     {
         prot[i].rgb = 0xc2a830;
         prot[i].x = (i * 306) / 19.0f + 167.0f;
         prot[i].y = 214.0f;
-        prot[i].a = map.line_alp * 0.5f * SgSinf((i * PI) / 19.0f);
+        prot[i].a = map.line_alp * 0.5f * VER_SINF((i * PI) / 19.0f);
     }
 
     SetLineStrip(0x1000, 20, prot, alpha);
@@ -1117,7 +1175,7 @@ static u_char MapExstFlr(u_char id, u_char flr)
 
     switch (flr)
     {
-    case 0:
+    case MAP_FLOOR_B1:
         while (rm_in_flr0[i] != 0xff)
         {
             if (rm_in_flr0[i] == id)
@@ -1130,7 +1188,7 @@ static u_char MapExstFlr(u_char id, u_char flr)
             i++;
         }
     break;
-    case 1:
+    case MAP_FLOOR_F1:
         while (rm_in_flr1[i] != 0xff)
         {
             if (rm_in_flr1[i] == id)
@@ -1143,7 +1201,7 @@ static u_char MapExstFlr(u_char id, u_char flr)
             i++;
         }
     break;
-    case 2:
+    case MAP_FLOOR_F2:
         while (rm_in_flr2[i] != 0xff)
         {
             if (rm_in_flr2[i] == id)
@@ -1156,7 +1214,7 @@ static u_char MapExstFlr(u_char id, u_char flr)
             i++;
         }
     break;
-    case 3:
+    case MAP_FLOOR_F3:
         while (rm_in_flr3[i] != 0xff)
         {
             if (rm_in_flr3[i] == id)
@@ -1224,15 +1282,15 @@ static void SetLineStrip(int pri, u_char num, LINE_PRT *prot, u_short alp)
     float div;
     int z;
     LINE_PRT tmp;
-    u_int r; // not in STAB
-    u_int g; // not in STAB
-    u_int b; // not in STAB
+    u_int r;
+    u_int g;
+    u_int b;
 
     div = g_bInterlace ? 2.0f : 1.0f;
 
     Reserve2DPacket(pri);
 
-    z = 0xfffffff - pri;
+    z = 0x0fffffff - pri;
 
     pbuf[ndpkt].ul128 = (u_long128)0;
     pbuf[ndpkt++].ui32[0] = (DMAend | 4) + num * 2;
@@ -1247,8 +1305,8 @@ static void SetLineStrip(int pri, u_char num, LINE_PRT *prot, u_short alp)
     pbuf[ndpkt++].ul64[1] = SCE_GS_ZBUF_1;
 
     pbuf[ndpkt].ul64[0] = SCE_GIF_SET_TAG(num, SCE_GS_TRUE, SCE_GS_TRUE, 66, SCE_GIF_PACKED, 2);
-    pbuf[ndpkt++].ul64[1] = 0 \
-        | SCE_GS_RGBAQ << (4 * 0) \
+    pbuf[ndpkt++].ul64[1] = 0
+        | SCE_GS_RGBAQ << (4 * 0)
         | SCE_GS_XYZF2 << (4 * 1);
 
     for (i = 0; i < num; i++)
@@ -1294,11 +1352,11 @@ static void SetCircle(int pri, short int xo, short int yo, short int r, u_char d
     for (i = 1; i < dtl + 2; i++)
     {
         rad = (((i - 1) * 2) * PI) / dtl;
-        x[i] = ((r * SgSinf(rad) + xo + 2048.0f) * 16);
-        y[i] = ((r * SgCosf(rad) + yo) / div + 2048.0f) * 16;
+        x[i] = ((r * VER_SINF(rad) + xo + 2048.0f) * 16);
+        y[i] = ((r * VER_COSF(rad) + yo) / div + 2048.0f) * 16;
     }
 
-    z = 0xfffffff - mpri;
+    z = 0x0fffffff - mpri;
 
     pbuf[ndpkt].ul128 = (u_long128)0;
     pbuf[ndpkt++].ui32[0] = (DMAend | 4) + (dtl + 2) * 2;
@@ -1313,8 +1371,8 @@ static void SetCircle(int pri, short int xo, short int yo, short int r, u_char d
     pbuf[ndpkt++].ul64[1] = SCE_GS_ZBUF_1;
 
     pbuf[ndpkt].ul64[0] = SCE_GIF_SET_TAG(dtl + 2, SCE_GS_TRUE, SCE_GS_TRUE, 69, SCE_GIF_PACKED, 2);
-    pbuf[ndpkt++].ul64[1] = 0 \
-        | SCE_GS_RGBAQ << (4 * 0) \
+    pbuf[ndpkt++].ul64[1] = 0
+        | SCE_GS_RGBAQ << (4 * 0)
         | SCE_GS_XYZF2 << (4 * 1);
 
     for (i = 0; i < (dtl + 2); i++)
@@ -1357,22 +1415,24 @@ void AngleForWin(int pri, short int xo, short int yo, short int r, u_char ptn)
     for (i = 0; i < 10; i++)
     {
         rad = (i * PI) / val;
-        switch (ptn) {
+
+        switch (ptn)
+        {
         case 0:
-            px = (xo + r + -1) - r * SgSinf(rad);
-            py = (yo + r + -1) - r * SgCosf(rad);
+            px = (xo + r + -1) - r * VER_SINF(rad);
+            py = (yo + r + -1) - r * VER_COSF(rad);
         break;
         case 1:
-            px = ((xo - r) + 1) + r * SgCosf(rad);
-            py = (yo + r + -1) - r * SgSinf(rad);
+            px = ((xo - r) + 1) + r * VER_COSF(rad);
+            py = (yo + r + -1) - r * VER_SINF(rad);
         break;
         case 2:
-            px = (xo + r + -1) - r * SgCosf(rad);
-            py = ((yo - r) + 1) + r * SgSinf(rad);
+            px = (xo + r + -1) - r * VER_COSF(rad);
+            py = ((yo - r) + 1) + r * VER_SINF(rad);
         break;
         case 3:
-            px = ((xo - r) + 1) + r * SgSinf(rad);
-            py = ((yo - r) + 1) + r * SgCosf(rad);
+            px = ((xo - r) + 1) + r * VER_SINF(rad);
+            py = ((yo - r) + 1) + r * VER_COSF(rad);
         break;
         }
 
@@ -1380,12 +1440,12 @@ void AngleForWin(int pri, short int xo, short int yo, short int r, u_char ptn)
         y[i+1] = ((py / div + 2048.0f) * 16);
     }
 
-    if (i < 10) // ???
+    if (i < 10)
     {
         return;
     }
 
-    z = 0xfffffff - mpri;
+    z = 0x0fffffff - mpri;
 
     pbuf[ndpkt].ul128 = (u_long128)0;
     pbuf[ndpkt++].ui32[0] = (DMAend | 26);
@@ -1400,8 +1460,8 @@ void AngleForWin(int pri, short int xo, short int yo, short int r, u_char ptn)
     pbuf[ndpkt++].ul64[1] = SCE_GS_ZBUF_1;
 
     pbuf[ndpkt].ul64[0] = SCE_GIF_SET_TAG(11, SCE_GS_TRUE, SCE_GS_TRUE, 69, SCE_GIF_PACKED, 2);
-    pbuf[ndpkt++].ul64[1] = 0 \
-        | SCE_GS_RGBAQ << (4 * 0) \
+    pbuf[ndpkt++].ul64[1] = 0
+        | SCE_GS_RGBAQ << (4 * 0)
         | SCE_GS_XYZF2 << (4 * 1);
 
     for (i = 0; i < 11; i++)

@@ -1762,3 +1762,8 @@ rel_yaj                        = 0x33dd10; // type:RELATION_YAJI numel:85 nosize
 
 // ingame/menu/ig_glst.c
 glist_order                    = 0x33e258; // type:GLIST_ORDER numel:109 nosize static
+
+
+// ingame/menu/ig_map.c
+map_door_pos                   = 0x33e6d8; // type:MAP_DOOR_POS numel:77 nosize
+map_svp_pos                    = 0x33e940; // type:MAP_SVP_POS numel:5 nosize

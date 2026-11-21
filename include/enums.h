@@ -5828,6 +5828,22 @@ typedef enum {
     DOOR_LOCK_NUM = 2
 } DOOR_LOCK_STTS;
 
+enum MAP_FLOOR_LBL {
+    MAP_FLOOR_B1 = 0,
+    MAP_FLOOR_F1 = 1,
+    MAP_FLOOR_F2 = 2,
+    MAP_FLOOR_F3 = 3,
+    MAP_FLOOR_MAX = 4
+};
+
+enum MMAP_DOOR_STTS {
+    MMAP_DOOR_NO_FOUND = 0,
+    MMAP_DOOR_NORMAL_LOCK = 1,
+    MMAP_DOOR_SECRET_FREE = 2,
+    MMAP_DOOR_NORMAL_FREE = 3,
+    MMAP_DOOR_LOOK_ONLY = 4
+};
+
 typedef enum {
     DOOR_STTS_NO_USE = 0,
     DOOR_STTS_CLOSE = 1,
