@@ -187,7 +187,7 @@ segments:
           - [0xebcf0,  c,   ingame/menu/ig_rank]
           - [0xeedc0,  c,   ingame/menu/ig_glst]
           - [0xf11d0,  c,   ingame/menu/ig_map]
-          - [0xf4678,  asm, ingame/menu/ig_option]
+          - [0xf4678,  c,   ingame/menu/ig_option]
           - [0xf7420,  asm, ingame/menu/sp_menu]
           - [0xfd3e0,  asm, ingame/map/door_conte]
           - [0xfd7c0,  asm, ingame/photo/photo]
@@ -418,7 +418,7 @@ segments:
           - { start: 0x250888, type: .rodata, vram: 0x34f888, name: ingame/menu/ig_rank           }
           - { start: 0x2508d0, type: .rodata, vram: 0x34f8d0, name: ingame/menu/ig_glst           }
           - { start: 0x250960, type: .rodata, vram: 0x34f960, name: ingame/menu/ig_map            }
-          - { start: 0x250a10, type:  rodata, vram: 0x34fa10, name: ingame/menu/ig_option         }
+          - { start: 0x250a10, type: .rodata, vram: 0x34fa10, name: ingame/menu/ig_option         }
           - { start: 0x250e70, type:  rodata, vram: 0x34fe70, name: ingame/menu/sp_menu           }
           - { start: 0x2510a0, type:  rodata, vram: 0x3500a0, name: ingame/map/door_conte         }
           - { start: 0x2510c0, type:  rodata, vram: 0x3500c0, name: ingame/photo/pht_main         }
@@ -500,7 +500,7 @@ segments:
           - { start: 0x255f34, type: .lit4,   vram: 0x354f34, name: ingame/menu/ig_rank           }
           - { start: 0x255f4c, type: .lit4,   vram: 0x354f4c, name: ingame/menu/ig_glst           }
           - { start: 0x255f58, type: .lit4,   vram: 0x354f58, name: ingame/menu/ig_map            }
-          - { start: 0x255f88, type:  lit4,   vram: 0x354f88, name: ingame/menu/ig_option         }
+          - { start: 0x255f88, type: .lit4,   vram: 0x354f88, name: ingame/menu/ig_option         }
           - { start: 0x255fbc, type:  lit4,   vram: 0x354fbc, name: ingame/menu/sp_menu           }
           - { start: 0x255ff0, type:  lit4,   vram: 0x354ff0, name: ingame/photo/pht_make         }
           - { start: 0x256000, type:  lit4,   vram: 0x355000, name: ingame/plyr/plyr_ctl          }
@@ -659,7 +659,7 @@ segments:
           - { start: 0x257800, type: .sbss,   vram: 0x356af8, name: ingame/menu/ig_rank           }
           - { start: 0x257800, type: .sbss,   vram: 0x356b08, name: ingame/menu/ig_glst           }
           - { start: 0x257800, type: .sbss,   vram: 0x356b10, name: ingame/menu/ig_map            }
-          - { start: 0x257800, type:  sbss,   vram: 0x356b18, name: ingame/menu/ig_option         }
+          - { start: 0x257800, type: .sbss,   vram: 0x356b18, name: ingame/menu/ig_option         }
           - { start: 0x257800, type:  sbss,   vram: 0x356b28, name: ingame/menu/sp_menu           }
           - { start: 0x257800, type:  sbss,   vram: 0x356b44, name: ingame/photo/pht_main         }
           - { start: 0x257800, type:  sbss,   vram: 0x356b4c, name: ingame/photo/pht_make         }

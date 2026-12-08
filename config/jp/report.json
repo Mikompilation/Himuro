@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 85.0718140250182,
+    "fuzzy_match_percent": 86.07178656267592,
     "total_code": "1165232",
-    "matched_code": "991284",
-    "matched_code_percent": 85.0718140250182,
+    "matched_code": "1002936",
+    "matched_code_percent": 86.07178656267592,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 2964,
-    "matched_functions_percent": 87.3305833824396,
+    "matched_functions": 2987,
+    "matched_functions_percent": 88.0082498526812,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -22959,9 +22959,14 @@
     {
       "name": "ingame/menu/ig_option",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "11652",
+        "matched_code": "11652",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 23,
+        "matched_functions": 23,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -22969,14 +22974,17 @@
         {
           "name": ".text",
           "size": "11688",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -22984,116 +22992,139 @@
         {
           "name": "NewgameMenuOptionInit",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "LoadgameMenuOptionInit",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "StartOptionModeInit",
           "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "IngameMenuOption",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MenuOptionPad",
           "size": "2880",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MenuOptionDisp",
           "size": "160",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "OptionCntInit",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "OptionModeInOut",
           "size": "632",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspOptCtrl",
           "size": "308",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "OptionModeInOut2",
           "size": "140",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "OptionCntRenew",
           "size": "60",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspAlpCtrl",
           "size": "124",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspOptMain",
           "size": "224",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspPadType",
           "size": "2896",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspLgtScrn",
           "size": "1024",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspBigFlame1",
           "size": "456",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspSmlFlame1",
           "size": "188",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspBigFlame2",
           "size": "564",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspSmlFlame2",
           "size": "192",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspOptCsr",
           "size": "604",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspMsgWin",
           "size": "156",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "StepLinesSimpleDraw",
           "size": "280",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SimpleHorLine",
           "size": "532",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -25913,14 +25944,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 85.0718140250182,
+        "fuzzy_match_percent": 86.07178656267592,
         "total_code": "1165232",
-        "matched_code": "991284",
-        "matched_code_percent": 85.0718140250182,
+        "matched_code": "1002936",
+        "matched_code_percent": 86.07178656267592,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 2964,
-        "matched_functions_percent": 87.3305833824396,
+        "matched_functions": 2987,
+        "matched_functions_percent": 88.0082498526812,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

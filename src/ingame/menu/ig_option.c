@@ -35,6 +35,17 @@ static void DspLgtScrn(u_char alpha, u_char ttl);
 static MENU_OPT menu_opt;
 static FLSH_CORE flsh[2];
 
+#if defined(BUILD_JP_VERSION)
+#define PAD_ACTION_CONFIRM PAD_CIRCLE
+#define PAD_ACTION_CANCEL PAD_CROSS
+#elif defined(BUILD_US_VERSION)
+#define PAD_ACTION_CONFIRM PAD_CROSS
+#define PAD_ACTION_CANCEL PAD_TRIANGLE
+#elif defined(BUILD_EU_VERSION)
+#define PAD_ACTION_CONFIRM PAD_CROSS
+#define PAD_ACTION_CANCEL PAD_TRIANGLE
+#endif
+
 void NewgameMenuOptionInit()
 {
     menu_opt = (MENU_OPT){0};
@@ -91,7 +102,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
     case 7:
         if (yw2d.pad_lock == 0)
         {
-            if (*key_now[4] == 1)
+            if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
             {
                 if (ingame_wrk.stts & 0x80)
                 {
@@ -104,7 +115,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
 
                 return 1;
             }
-            else if (*key_now[6] == 1 || *key_now[5] == 1)
+            else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
             {
                 if (*csr == 5)
                 {
@@ -131,12 +142,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
 
                 *mode = *csr;
             }
-            else if (
-                *key_now[0] == 1 ||
-                (*key_now[0] > 25 && (*key_now[0] % 5) == 1) ||
-                Ana2PadDirCnt(0) == 1 ||
-                (Ana2PadDirCnt(0) > 25 && (Ana2PadDirCnt(0) % 5) == 1)
-            )
+            else if (PAD_BTN_REPEAT(PAD_DPAD_UP) || PAD_LANA_REPEAT(PAD_LANA_UP))
             {
                 if (*csr != 0)
                 {
@@ -156,12 +162,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(0, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (
-                *key_now[1] == 1 ||
-                (*key_now[1] > 25 && (*key_now[1] % 5) == 1) ||
-                Ana2PadDirCnt(2) == 1 ||
-                (Ana2PadDirCnt(2) > 25 && (Ana2PadDirCnt(2) % 5) == 1)
-            )
+            else if (PAD_BTN_REPEAT(PAD_DPAD_DOWN) || PAD_LANA_REPEAT(PAD_LANA_DOWN))
             {
                 if (*csr < 5)
                 {
@@ -186,7 +187,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
     case 0:
         if (yw2d.pad_lock == 0)
         {
-            if (*key_now[4] == 1)
+            if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
             {
                 *mode = 7;
 
@@ -201,7 +202,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(3, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if ((*key_now[6] == 1) || (*key_now[5] == 1))
+            else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
             {
                 *mode = 7;
 
@@ -216,12 +217,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(1, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (
-                *key_now[2] == 1 ||
-                (*key_now[2] > 25 && (*key_now[2] % 5) == 1) ||
-                Ana2PadDirCnt(3) == 1 ||
-                (Ana2PadDirCnt(3) > 25 && (Ana2PadDirCnt(3) % 5) == 1)
-            )
+            else if (PAD_BTN_REPEAT(PAD_DPAD_LEFT) || PAD_LANA_REPEAT(PAD_LANA_LEFT))
             {
                 if (opt_wrk.key_type != 0)
                 {
@@ -229,7 +225,11 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                 }
                 else
                 {
+#if defined(BUILD_JP_VERSION)
+                    opt_wrk.key_type = 3;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
                     opt_wrk.key_type = 7;
+#endif
                 }
 
                 if (ingame_wrk.stts & 0x80)
@@ -241,14 +241,13 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(0, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (
-                *key_now[3] == 1 ||
-                (*key_now[3] > 25 && (*key_now[3] % 5) == 1) ||
-                Ana2PadDirCnt(1) == 1 ||
-                (Ana2PadDirCnt(1) > 25 && Ana2PadDirCnt(1) % 5 == 1)
-            )
+            else if (PAD_BTN_REPEAT(PAD_DPAD_RIGHT) || PAD_LANA_REPEAT(PAD_LANA_RIGHT))
             {
+#if defined(BUILD_JP_VERSION)
+                if (opt_wrk.key_type < 3)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
                 if (opt_wrk.key_type < 7)
+#endif
                 {
                     opt_wrk.key_type++;
                 }
@@ -271,7 +270,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
     case 1:
         if (yw2d.pad_lock == 0)
         {
-            if (*key_now[4] == 1)
+            if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
             {
                 *mode = 7;
 
@@ -284,7 +283,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(3, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (*key_now[6] == 1 || *key_now[5] == 1)
+            else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
             {
                 *mode = 7;
 
@@ -297,12 +296,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(1, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (
-                *key_now[2] == 1 ||
-                (*key_now[2] > 25 && (*key_now[2] % 5) == 1) ||
-                Ana2PadDirCnt(3) == 1 ||
-                (Ana2PadDirCnt(3) > 25 && (Ana2PadDirCnt(3) % 5) == 1)
-            )
+            else if (PAD_BTN_REPEAT(PAD_DPAD_LEFT) || PAD_LANA_REPEAT(PAD_LANA_LEFT))
             {
                 if (opt_wrk.pad_move != 0)
                 {
@@ -331,12 +325,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(0, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (
-                *key_now[3] == 1 ||
-                (*key_now[3] > 25 && (*key_now[3] % 5) == 1) ||
-                Ana2PadDirCnt(1) == 1 ||
-                (Ana2PadDirCnt(1) > 25 && Ana2PadDirCnt(1) % 5 == 1)
-            )
+            else if (PAD_BTN_REPEAT(PAD_DPAD_RIGHT) || PAD_LANA_REPEAT(PAD_LANA_RIGHT))
             {
                 if (opt_wrk.pad_move == 0)
                 {
@@ -370,7 +359,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
     case 2:
         if (yw2d.pad_lock == 0)
         {
-            if (*key_now[4] == 1)
+            if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
             {
                 *mode = 7;
 
@@ -383,7 +372,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(3, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (*key_now[6] == 1 || *key_now[5] == 1)
+            else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
             {
                 *mode = 7;
 
@@ -396,12 +385,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(1, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (
-                *key_now[2] == 1 ||
-                (*key_now[2] > 25 && (*key_now[2] % 5) == 1) ||
-                Ana2PadDirCnt(3) == 1 ||
-                (Ana2PadDirCnt(3) > 25 && (Ana2PadDirCnt(3) % 5) == 1)
-            )
+            else if (PAD_BTN_REPEAT(PAD_DPAD_LEFT) || PAD_LANA_REPEAT(PAD_LANA_LEFT))
             {
                 opt_wrk.sound_mode = 1 - opt_wrk.sound_mode;
 
@@ -414,12 +398,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(0, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (
-                *key_now[3] == 1 ||
-                (*key_now[3] > 25 && (*key_now[3] % 5) == 1) ||
-                Ana2PadDirCnt(1) == 1 ||
-                (Ana2PadDirCnt(1) > 25 && Ana2PadDirCnt(1) % 5 == 1)
-            )
+            else if (PAD_BTN_REPEAT(PAD_DPAD_RIGHT) || PAD_LANA_REPEAT(PAD_LANA_RIGHT))
             {
                 opt_wrk.sound_mode = 1 - opt_wrk.sound_mode;
 
@@ -439,7 +418,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
     case 3:
         if (yw2d.pad_lock == 0)
         {
-            if (*key_now[4] == 1)
+            if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
             {
                 *mode = 7;
 
@@ -452,7 +431,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(3, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (*key_now[6] == 1 || *key_now[5] == 1)
+            else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
             {
                 *mode = 7;
 
@@ -465,7 +444,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(1, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (*key_now[2] != 0 || Ana2PadDirCnt(3) != 0)
+            else if (PAD_BTN_HELD(PAD_DPAD_LEFT) || PAD_LANA_HELD(PAD_LANA_LEFT))
             {
                 if (menu_opt.snd_vol - 64 < 1)
                 {
@@ -480,7 +459,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
 
                 opt_wrk.bgm_vol = menu_opt.snd_vol;
             }
-            else if (*key_now[3] != 0 || Ana2PadDirCnt(1) != 0)
+            else if (PAD_BTN_HELD(PAD_DPAD_RIGHT) || PAD_LANA_HELD(PAD_LANA_RIGHT))
             {
                 if (menu_opt.snd_vol + 64 < 0xfff)
                 {
@@ -500,7 +479,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
     case 4:
         if (yw2d.pad_lock == 0)
         {
-            if (*key_now[4] == 1)
+            if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
             {
                 *mode = 7;
 
@@ -513,7 +492,7 @@ char MenuOptionPad(u_char *csr, u_char *mode)
                     SeStartFix(3, 0, 0x1000, 0x1000, 0);
                 }
             }
-            else if (*key_now[6] == 1 || *key_now[5] == 1)
+            else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
             {
                 *mode = 7;
 
@@ -725,7 +704,10 @@ static void DspOptMain(u_char csr, u_char mode, u_char alp0, u_char alp1, u_char
     DspBigFlame2(alp0, 1);
     DspSmlFlame2(alp0, 1);
     DspMsgWin(csr, alp0);
+
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     DispCaption(1, alp0);
+#endif
 }
 
 static void DspOptCsr(u_char csr, u_char mode, u_char alpha)
@@ -781,17 +763,31 @@ static void DspBigFlame1(u_char alpha, u_char str_mode)
     }
     else
     {
+#if defined(BUILD_JP_VERSION)
+        PutStringYW(28, 0, 185, 99, 0x808080, alpha, 0x23000, 0);
+        PutStringYW(28, opt_wrk.key_type + 7, 418, 101, 0x808080, alpha, 0x23000, 0);
+        PutStringYW(28, 1, 185, 131, 0x808080, alpha, 0x23000, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         PutStringYW(28, 0, 235, 101, 0x808080, alpha, 0x23000, 1);
         PutStringYW(28, opt_wrk.key_type + 7, 464, 101, 0x808080, alpha, 0x23000, 1);
         PutStringYW(28, 1, 235, 133, 0x808080, alpha, 0x23000, 1);
+#endif
 
         if (opt_wrk.pad_move == 0)
         {
+#if defined(BUILD_JP_VERSION)
+            PutStringYW(28, 11, 443, 131, 0x808080, alpha, 0x23000, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             PutStringYW(28, 15, 464, 133, 0x808080, alpha, 0x23000, 1);
+#endif
         }
         else
         {
-            PutStringYW(28, 0x10, 464, 133, 0x808080, alpha, 0x23000, 1);
+#if defined(BUILD_JP_VERSION)
+            PutStringYW(28, 12, 437, 131, 0x808080, alpha, 0x23000, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+            PutStringYW(28, 16, 464, 133, 0x808080, alpha, 0x23000, 1);
+#endif
         }
 
         if (menu_opt.vive_flg != 0)
@@ -843,9 +839,15 @@ static void DspBigFlame2(u_char alpha, u_char str_mode)
     }
     else
     {
+#if defined(BUILD_JP_VERSION)
+        PutStringYW(28, 2, 162, 177, 0x808080, alpha, 0x23000, 0);
+        PutStringYW(28, opt_wrk.sound_mode + 13, 411, 177, 0x808080, alpha, 0x23000, 0);
+        PutStringYW(28, 3, 152, 209, 0x808080, alpha, 0x23000, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         PutStringYW(28, 2, 235, 179, 0x808080, alpha, 0x23000, 1);
         PutStringYW(28, opt_wrk.sound_mode + 17, 464, 179, 0x808080, alpha, 0x23000, 1);
         PutStringYW(28, 3, 235, 211, 0x808080, alpha, 0x23000, 1);
+#endif
     }
 }
 
@@ -864,7 +866,11 @@ static void DspSmlFlame1(u_char alpha, u_char str_mode)
     }
     else
     {
+#if defined(BUILD_JP_VERSION)
+        PutStringYW(28, 4, 172, 256, 0x808080, alpha, 0x23000, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         PutStringYW(28, 4, 235, 258, 0x808080, alpha, 0x23000, 1);
+#endif
     }
 }
 
@@ -883,7 +889,11 @@ static void DspSmlFlame2(u_char alpha, u_char str_mode)
     }
     else
     {
+#if defined(BUILD_JP_VERSION)
+        PutStringYW(28, 6, 153, 302, 0x808080, alpha, 0x23000, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         PutStringYW(28, 6, 235, 304, 0x808080, alpha, 0x23000, 1);
+#endif
     }
 }
 
@@ -962,16 +972,45 @@ static void DspPadType(u_char alpha, u_char ttl)
 {
     int i;
     int typ;
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     int rev;
     int mov;
+#endif
     SPRT_DAT ssd;
     DISP_SPRT ds;
     short int pnt_stp3[12][3] = {
-        {    10,   135,   170 }, {    10,   170,   170 }, {    10,   235,   170 },
-        {    10,   295,   170 }, {    10,   350,   170 }, {   460,   135,   170 },
-        {   460,   170,   170 }, {   460,   235,   170 }, {   460,   295,   170 },
-        {   460,   350,   170 }, {   460,   380,   170 }, { 32767,     0,     0 },
+        {  10, 135, 170 }, {  10, 170, 170 }, {  10, 235, 170 }, {    10, 295, 170 },
+        {  10, 350, 170 }, { 460, 135, 170 }, { 460, 170, 170 }, {   460, 235, 170 },
+        { 460, 295, 170 }, { 460, 350, 170 }, { 460, 380, 170 }, { 32767,   0,   0 },
     };
+#if defined(BUILD_JP_VERSION)
+    short int pnt_stp4[62][2] = {
+        {    10, 135 }, {   180, 135 }, {   180, 145 }, {   230, 145 }, { 32752,   0 }, {    10, 170 },
+        {   180, 170 }, {   180, 160 }, {   230, 160 }, { 32752,   0 }, {    10, 235 }, {   180, 235 },
+        {   180, 225 }, {   230, 225 }, { 32752,   0 }, {    10, 295 }, {   180, 295 }, {   180, 285 },
+        {   285, 285 }, {   285, 270 }, { 32752,   0 }, {    10, 350 }, {   180, 350 }, {   180, 340 },
+        {   360, 340 }, {   360, 280 }, { 32752,   0 }, {   630, 135 }, {   460, 135 }, {   460, 145 },
+        {   410, 145 }, { 32752,   0 }, {   630, 170 }, {   460, 170 }, {   460, 160 }, {   410, 160 },
+        { 32752,   0 }, {   630, 235 }, {   460, 235 }, {   460, 205 }, {   410, 205 }, { 32752,   0 },
+        {   630, 295 }, {   460, 295 }, {   460, 275 }, {   428, 275 }, {   428, 242 }, { 32752,   0 },
+        {   630, 350 }, {   460, 350 }, {   460, 340 }, {   406, 340 }, {   406, 260 }, { 32752,   0 },
+        {   630, 380 }, {   460, 380 }, {   460, 370 }, {   380, 370 }, {   380, 240 }, { 32752,   0 },
+        { 32767,   0 }, {     0,   0 },
+    };
+    short int pnt_stp5[62][2] = {
+        {    10, 135 }, {   180, 135 }, {   180, 145 }, {   230, 145 }, { 32752,   0 }, {    10, 170 },
+        {   180, 170 }, {   180, 160 }, {   230, 160 }, { 32752,   0 }, {    10, 235 }, {   180, 235 },
+        {   180, 225 }, {   230, 225 }, { 32752,   0 }, {    10, 295 }, {   180, 295 }, {   180, 285 },
+        {   285, 285 }, {   285, 270 }, { 32752,   0 }, {    10, 350 }, {   180, 350 }, {   180, 340 },
+        {   360, 340 }, {   360, 280 }, { 32752,   0 }, {   630, 135 }, {   460, 135 }, {   460, 145 },
+        {   410, 145 }, { 32752,   0 }, {   630, 190 }, {   460, 190 }, {   460, 160 }, {   410, 160 },
+        { 32752,   0 }, {   630, 235 }, {   460, 235 }, {   460, 205 }, {   410, 205 }, { 32752, 0   },
+        {   630, 295 }, {   460, 295 }, {   460, 275 }, {   428, 275 }, {   428, 242 }, { 32752, 0   },
+        {   630, 350 }, {   460, 350 }, {   460, 340 }, {   406, 340 }, {   406, 260 }, { 32752, 0   },
+        {   630, 380 }, {   460, 380 }, {   460, 370 }, {   380, 370 }, {   380, 240 }, { 32752, 0   },
+        { 32767,   0 }, {     0,   0 },
+    };
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     short int pnt_stp4[62][2] = {
         {    10,   135 }, {   190,   135 }, {   190,   145 }, {   230,   145 }, { 32752,     0 }, {    10,   170 },
         {   190,   170 }, {   190,   160 }, {   230,   160 }, { 32752,     0 }, {    10,   235 }, {   190,   235 },
@@ -998,21 +1037,11 @@ static void DspPadType(u_char alpha, u_char ttl)
         {   630,   378 }, {   445,   378 }, {   445,   368 }, {   380,   368 }, {   380,   240 }, { 32752,     0 },
         { 32767,     0 }, {     0,     0 },
     };
+#endif
     short int pnt_stp6[5][2] = {
-        {    30,   190 }, {   460,   190 }, {   460,   160 }, {   410,   160 }, { 32752,     0 },
+        { 30, 190 }, { 460, 190 }, { 460, 160 }, { 410, 160 }, { 32752, 0 },
     };
-#ifdef BUILD_EU_VERSION
-    short int p_idx4[18][2] = {
-        {  15, 111 }, {  15, 147 }, {  15, 192 }, {  15, 212 }, {  15, 252 }, {  15, 272 }, {  15, 310 },
-        {  15, 330 }, { 445, 111 }, { 445, 147 }, { 445, 179 }, { 445, 199 }, { 445, 231 }, { 445, 251 },
-        { 445, 283 }, { 445, 303 }, { 445, 335 }, { 445, 355 },
-    };
-    short int p_idx5[18][2] = {
-        {  15, 111 }, {  15, 147 }, {  15, 192 }, {  15, 212 }, {  15, 252 }, {  15, 272 }, {  15, 310 },
-        {  15, 330 }, { 445, 111 }, { 445, 147 }, { 445, 167 }, { 445, 199 }, { 445, 219 }, { 445, 251 },
-        { 445, 283 }, { 445, 303 }, { 445, 335 }, { 445, 355 },
-    };
-#else
+#if defined(BUILD_US_VERSION)
     short int p_idx4[18][2] = {
         {  15, 113 }, {  15, 147 }, {  15, 192 }, {  15, 212 }, {  15, 252 }, {  15, 272 }, {  15, 310 },
         {  15, 330 }, { 445, 113 }, { 445, 147 }, { 445, 179 }, { 445, 199 }, { 445, 231 }, { 445, 251 },
@@ -1023,73 +1052,73 @@ static void DspPadType(u_char alpha, u_char ttl)
         {  15, 330 }, { 445, 113 }, { 445, 147 }, { 445, 167 }, { 445, 199 }, { 445, 219 }, { 445, 251 },
         { 445, 283 }, { 445, 303 }, { 445, 335 }, { 445, 355 },
     };
+#elif defined(BUILD_EU_VERSION)
+    short int p_idx4[18][2] = {
+        {  15, 111 }, {  15, 147 }, {  15, 192 }, {  15, 212 }, {  15, 252 }, {  15, 272 }, {  15, 310 },
+        {  15, 330 }, { 445, 111 }, { 445, 147 }, { 445, 179 }, { 445, 199 }, { 445, 231 }, { 445, 251 },
+        { 445, 283 }, { 445, 303 }, { 445, 335 }, { 445, 355 },
+    };
+    short int p_idx5[18][2] = {
+        {  15, 111 }, {  15, 147 }, {  15, 192 }, {  15, 212 }, {  15, 252 }, {  15, 272 }, {  15, 310 },
+        {  15, 330 }, { 445, 111 }, { 445, 147 }, { 445, 167 }, { 445, 199 }, { 445, 219 }, { 445, 251 },
+        { 445, 283 }, { 445, 303 }, { 445, 335 }, { 445, 355 },
+    };
 #endif
+#if defined(BUILD_JP_VERSION)
+    short int f_idx[3][17] = {
+        { FND_DM_NUM_02, FND_DM_NUM_00, FND_DM_NUM_00, FND_DM_NUM_03, FND_DM_NUM_03, FND_DM_NUM_04, FND_DM_NUM_04, FND_DM_NUM_01, FND_DM_NUM_01, FND_DM_NUM_07, FND_DM_NUM_07, FND_DM_NUM_08, FND_DM_NUM_08, FND_DM_NUM_09, FND_DM_NUM_09, FND_FNT_SPIRIT, FND_FNT_SPIRIT },
+        { FND_DM_NUM_02, FND_DM_NUM_00, FND_DM_NUM_00, FND_DM_NUM_03, FND_DM_NUM_03, FND_DM_NUM_04, FND_DM_NUM_04, FND_DM_NUM_01, FND_DM_NUM_01, FND_DM_NUM_07, FND_DM_NUM_07, FND_DM_NUM_08, FND_DM_NUM_08, FND_DM_NUM_09, FND_DM_NUM_09, FND_DM_NUM_09,  FND_FNT_SPIRIT },
+        { FND_DM_NUM_02, FND_DM_NUM_00, FND_DM_NUM_00, FND_DM_NUM_03, FND_DM_NUM_03, FND_DM_NUM_04, FND_DM_NUM_04, FND_DM_NUM_01, FND_DM_NUM_01, FND_DM_NUM_07, FND_DM_NUM_07, FND_DM_NUM_08, FND_DM_NUM_08, FND_DM_NUM_09, FND_DM_NUM_09, FND_DM_NUM_08,  FND_FNT_SPIRIT },
+    };
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     short int f_idx[3][18] = {
-        { 16, 14, 14, 17, 17, 18, 18, 15, 15, 21, 21, 22, 22, 23, 23, 24, 24, 16 },
-        { 14, 14, 17, 17, 18, 18, 15, 15, 21, 21, 22, 22, 23, 23, 23, 24, 16, 14 },
-        { 14, 17, 17, 18, 18, 15, 15, 21, 21, 22, 22, 23, 23, 22, 24,  0,  0,  0 }
-    };
-#ifdef BUILD_EU_VERSION
-    short int f_idx2[4][18] = {
-        {
-            MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_01,
-            MENU_OPT_KEY_WHT_01, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04,
-        },
-        {
-            MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_01,
-            MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04,
-        },
-        {
-            MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_01,
-            MENU_OPT_KEY_WHT_01, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_04,
-            MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04,
-        },
-        {
-            MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_01,
-            MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_04,
-            MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04,
-        }
-    };
-#else
-    short int f_idx2[4][18] = {
-        {
-            MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_01,
-            MENU_OPT_KEY_WHT_01, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04,
-        },
-        {
-            MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_01,
-            MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04,
-        },
-        {
-            MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_01,
-            MENU_OPT_KEY_WHT_01, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_04,
-            MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04,
-        },
-        {
-            MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_01,
-            MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_04,
-            MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_03,
-            MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04,
-        }
+        { FND_DM_NUM_02, FND_DM_NUM_00, FND_DM_NUM_00, FND_DM_NUM_03, FND_DM_NUM_03, FND_DM_NUM_04, FND_DM_NUM_04, FND_DM_NUM_01, FND_DM_NUM_01, FND_DM_NUM_07, FND_DM_NUM_07, FND_DM_NUM_08, FND_DM_NUM_08, FND_DM_NUM_09, FND_DM_NUM_09,  FND_FNT_SPIRIT, FND_FNT_SPIRIT, FND_DM_NUM_02 },
+        { FND_DM_NUM_00, FND_DM_NUM_00, FND_DM_NUM_03, FND_DM_NUM_03, FND_DM_NUM_04, FND_DM_NUM_04, FND_DM_NUM_01, FND_DM_NUM_01, FND_DM_NUM_07, FND_DM_NUM_07, FND_DM_NUM_08, FND_DM_NUM_08, FND_DM_NUM_09, FND_DM_NUM_09, FND_DM_NUM_09,  FND_FNT_SPIRIT, FND_DM_NUM_02,  FND_DM_NUM_00 },
+        { FND_DM_NUM_00, FND_DM_NUM_03, FND_DM_NUM_03, FND_DM_NUM_04, FND_DM_NUM_04, FND_DM_NUM_01, FND_DM_NUM_01, FND_DM_NUM_07, FND_DM_NUM_07, FND_DM_NUM_08, FND_DM_NUM_08, FND_DM_NUM_09, FND_DM_NUM_09, FND_DM_NUM_08, FND_FNT_SPIRIT, FND_FRAME_L,    FND_FRAME_L,    FND_FRAME_L   },
     };
 #endif
+#if defined(BUILD_JP_VERSION)
+    short int f_idx2[4][17] = {
+        { MENU_OPT_TYP_FNT00, MENU_OPT_TYP_FNT01, MENU_OPT_TYP_FNT02, MENU_OPT_TYP_FNT00, MENU_OPT_TYP_FNT02, MENU_OPT_TYP_FNT03, MENU_OPT_TYP_FNT06, MENU_OPT_TYP_FNT04, MENU_OPT_TYP_FNT00, MENU_OPT_TYP_FNT07, MENU_OPT_TYP_FNT08, MENU_OPT_TYP_FNT09, MENU_OPT_TYP_FNT07, MENU_OPT_TYP_FNT10, MENU_OPT_TYP_FNT15, MENU_OPT_TYP_FNT11, MENU_OPT_TYP_FNT14 },
+        { MENU_OPT_TYP_FNT00, MENU_OPT_TYP_FNT01, MENU_OPT_TYP_FNT02, MENU_OPT_TYP_FNT05, MENU_OPT_TYP_FNT02, MENU_OPT_TYP_FNT05, MENU_OPT_TYP_FNT06, MENU_OPT_TYP_FNT04, MENU_OPT_TYP_FNT00, MENU_OPT_TYP_FNT07, MENU_OPT_TYP_FNT08, MENU_OPT_TYP_FNT09, MENU_OPT_TYP_FNT07, MENU_OPT_TYP_FNT10, MENU_OPT_TYP_FNT15, MENU_OPT_TYP_FNT11, MENU_OPT_TYP_FNT14 },
+        { MENU_OPT_TYP_FNT00, MENU_OPT_TYP_FNT01, MENU_OPT_TYP_FNT02, MENU_OPT_TYP_FNT00, MENU_OPT_TYP_FNT02, MENU_OPT_TYP_FNT03, MENU_OPT_TYP_FNT06, MENU_OPT_TYP_FNT04, MENU_OPT_TYP_FNT00, MENU_OPT_TYP_FNT08, MENU_OPT_TYP_FNT09, MENU_OPT_TYP_FNT07, MENU_OPT_TYP_FNT07, MENU_OPT_TYP_FNT10, MENU_OPT_TYP_FNT15, MENU_OPT_TYP_FNT11, MENU_OPT_TYP_FNT14 },
+        { MENU_OPT_TYP_FNT00, MENU_OPT_TYP_FNT01, MENU_OPT_TYP_FNT02, MENU_OPT_TYP_FNT05, MENU_OPT_TYP_FNT02, MENU_OPT_TYP_FNT05, MENU_OPT_TYP_FNT06, MENU_OPT_TYP_FNT04, MENU_OPT_TYP_FNT00, MENU_OPT_TYP_FNT08, MENU_OPT_TYP_FNT09, MENU_OPT_TYP_FNT07, MENU_OPT_TYP_FNT07, MENU_OPT_TYP_FNT10, MENU_OPT_TYP_FNT15, MENU_OPT_TYP_FNT11, MENU_OPT_TYP_FNT14 },
+    };
+    short int p_idx[17][2] = {
+        {  30, 105 }, {  30, 145 }, {  30, 185 }, {  30, 210 }, {  30, 247 }, {  30, 270 }, {  30, 308 },
+        {  30, 328 }, { 460, 105 }, { 460, 145 }, { 460, 185 }, { 460, 210 }, { 460, 247 }, { 460, 270 },
+        { 460, 308 }, { 460, 328 }, { 460, 358 },
+    };
+#elif defined(BUILD_US_VERSION)
+    short int f_idx2[4][18] = {
+        { MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_01, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04 },
+        { MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04 },
+        { MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_01, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04 },
+        { MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04 },
+    };
+#elif defined(BUILD_EU_VERSION)
+    short int f_idx2[4][18] = {
+        { MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_01, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04 },
+        { MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04 },
+        { MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_01, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04 },
+        { MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_00, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_01, MENU_OPT_KEY_WHT_07, MENU_OPT_KEY_RED_02, MENU_OPT_KEY_WHT_02, MENU_OPT_KEY_RED_09, MENU_OPT_KEY_RED_04, MENU_OPT_KEY_WHT_06, MENU_OPT_KEY_RED_07, MENU_OPT_KEY_WHT_05, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_RED_03, MENU_OPT_KEY_WHT_03, MENU_OPT_KEY_RED_08, MENU_OPT_KEY_WHT_04 },
+    };
+#endif
+#if defined(BUILD_JP_VERSION)
+    short int f_col[4][17] = {
+        { 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0 },
+        { 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0 },
+        { 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0 },
+        { 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0 },
+    };
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     short int f_col[4][18] = {
         { 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0 },
         { 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0 },
         { 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0 },
         { 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0 }
     };
+#endif
 
     if (alpha == 0)
     {
@@ -1105,104 +1134,143 @@ static void DspPadType(u_char alpha, u_char ttl)
 
     if (opt_wrk.key_type == 0)
     {
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_JP_VERSION)
         typ = 0;
-        rev = 0;
-#else
+#elif defined(BUILD_US_VERSION)
         typ = 0;
         mov = 0;
+        rev = 0;
+#elif defined(BUILD_EU_VERSION)
+        typ = 0;
         rev = 0;
 #endif
     }
     else if (opt_wrk.key_type == 1)
     {
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_JP_VERSION)
         typ = 1;
-        rev = 0;
-#else
+#elif defined(BUILD_US_VERSION)
         typ = 1;
         mov = 0;
+        rev = 0;
+#elif defined(BUILD_EU_VERSION)
+        typ = 1;
         rev = 0;
 #endif
     }
     else if (opt_wrk.key_type == 2)
     {
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_JP_VERSION)
         typ = 2;
-        rev = 0;
-#else
+#elif defined(BUILD_US_VERSION)
         typ = 2;
         mov = 1;
+        rev = 0;
+#elif defined(BUILD_EU_VERSION)
+        typ = 2;
         rev = 0;
 #endif
     }
     else if (opt_wrk.key_type == 3)
     {
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_JP_VERSION)
         typ = 3;
-        rev = 0;
-#else
+#elif defined(BUILD_US_VERSION)
         typ = 3;
         mov = 1;
         rev = 0;
+#elif defined(BUILD_EU_VERSION)
+        typ = 3;
+        rev = 0;
 #endif
     }
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     else if (opt_wrk.key_type == 4)
     {
-#ifdef BUILD_EU_VERSION
-        typ = 0;
-        rev = 1;
-#else
+#if defined(BUILD_US_VERSION)
         typ = 0;
         mov = 0;
+        rev = 1;
+#elif defined(BUILD_EU_VERSION)
+        typ = 0;
         rev = 1;
 #endif
     }
     else if (opt_wrk.key_type == 5)
     {
-#ifdef BUILD_EU_VERSION
-        typ = 1;
-        rev = 1;
-#else
+#if defined(BUILD_US_VERSION)
         typ = 1;
         mov = 0;
+        rev = 1;
+#elif defined(BUILD_EU_VERSION)
+        typ = 1;
         rev = 1;
 #endif
     }
     else if (opt_wrk.key_type == 6)
     {
-#ifdef BUILD_EU_VERSION
-        typ = 2;
-        rev = 1;
-#else
+#if defined(BUILD_US_VERSION)
         typ = 2;
         mov = 1;
+        rev = 1;
+#elif defined(BUILD_EU_VERSION)
+        typ = 2;
         rev = 1;
 #endif
     }
     else if (opt_wrk.key_type == 7)
     {
-#ifdef BUILD_EU_VERSION
-        typ = 3;
-        rev = 1;
-#else
+#if defined(BUILD_US_VERSION)
         typ = 3;
         mov = 1;
         rev = 1;
+#elif defined(BUILD_EU_VERSION)
+        typ = 3;
+        rev = 1;
 #endif
     }
+#endif
     else
     {
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_JP_VERSION)
         typ = 0;
-        rev = 0;
-#else
+#elif defined(BUILD_US_VERSION)
         typ = 0;
         mov = 0;
+        rev = 0;
+#elif defined(BUILD_EU_VERSION)
+        typ = 0;
         rev = 0;
 #endif
     }
 
+#if defined(BUILD_JP_VERSION)
+    ssd = spr_dat[MENU_OPT_MOVE_TYPE];
+
+    ssd.alpha = alpha;
+
+    CopySprDToSpr(&ds, &ssd);
+    DispSprD(&ds);
+
+    ssd = spr_dat[MENU_OPT_KAKKO_L];
+
+    ssd.alpha = alpha;
+
+    CopySprDToSpr(&ds, &ssd);
+    DispSprD(&ds);
+
+    ssd = spr_dat[MENU_OPT_KAKKO_R];
+
+    ssd.alpha = alpha;
+
+    CopySprDToSpr(&ds, &ssd);
+
+    ds.att |= 2;
+
+    DispSprD(&ds);
+
+    ssd = spr_dat[MENU_OPT_TYPE_A + typ];
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     ssd = spr_dat[MENU_OPT_KAKKO_L];
 
     ssd.alpha = alpha;
@@ -1228,6 +1296,7 @@ static void DspPadType(u_char alpha, u_char ttl)
     DispSprD(&ds);
 
     ssd = spr_dat[MENU_OPT_TYPE_A + typ + rev * 4];
+#endif
 
     ssd.alpha = alpha;
 
@@ -1236,8 +1305,12 @@ static void DspPadType(u_char alpha, u_char ttl)
 
     PutSpriteYW(MENU_OPT_CNT00, MENU_OPT_CNT04, 0.0f, -82.0f, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
 
-#ifdef BUILD_EU_VERSION
-#else
+#if defined(BUILD_JP_VERSION)
+    DrawButtonTex(0x2d000, 1, 600.0f, 210.0f, alpha);
+    DrawButtonTex(0x2d000, 2, 600.0f, 267.0f, alpha);
+    DrawButtonTex(0x2d000, 3, 600.0f, 320.0f, alpha);
+    DrawButtonTex(0x2d000, 0, 600.0f, 353.0f, alpha);
+#elif defined(BUILD_US_VERSION)
     DrawButtonTex(0x2d000, 1, 600.0f, mov ? 215.0f : 195.0f, alpha);
     DrawButtonTex(0x2d000, 2, 600.0f, 247.0f, alpha);
     DrawButtonTex(0x2d000, 3, 600.0f, 299.0f, alpha);
@@ -1253,6 +1326,47 @@ static void DspPadType(u_char alpha, u_char ttl)
         StepLinesSimpleDraw(pnt_stp5, 166, 166, 166, alpha);
     }
 
+#if defined(BUILD_JP_VERSION)
+    ssd = spr_dat[MENU_OPT_CFG_CPT01];
+
+    ssd.alpha = alpha;
+
+    CopySprDToSpr(&ds, &ssd);
+    DispSprD(&ds);
+
+    ssd = spr_dat[MENU_OPT_CFG_CPT02];
+
+    ssd.y = 402;
+
+    ssd.alpha = alpha;
+
+    CopySprDToSpr(&ds, &ssd);
+    DispSprD(&ds);
+
+    ssd = spr_dat[MENU_OPT_CFG_CPT03];
+
+    ssd.y = 402;
+
+    ssd.alpha = alpha;
+
+    CopySprDToSpr(&ds, &ssd);
+    DispSprD(&ds);
+
+    ssd = spr_dat[MNU_OPT_SEL_TRI_L];
+
+    ssd.x += 230;
+    ssd.y += 90;
+
+    ssd.alpha = alpha;
+
+    CopySprDToSpr(&ds, &ssd);
+    DispSprD(&ds);
+
+    ssd = spr_dat[MNU_OPT_SEL_TRI_R];
+
+    ssd.x += 230;
+    ssd.y += 90;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     ssd = spr_dat[MENU_OPT_KEY_RED_05];
 
     ssd.alpha = alpha;
@@ -1273,6 +1387,7 @@ static void DspPadType(u_char alpha, u_char ttl)
     ssd.y += 90;
 
     ssd.alpha = alpha;
+
 
     CopySprDToSpr(&ds, &ssd);
     DispSprD(&ds);
@@ -1310,17 +1425,49 @@ static void DspPadType(u_char alpha, u_char ttl)
     DispSprD(&ds);
 
     ssd = spr_dat[MENU_OPT_KEY_KEY];
+
     ssd.alpha = alpha;
 
     CopySprDToSpr(&ds, &ssd);
     DispSprD(&ds);
 
     ssd = rev ? spr_dat[MENU_OPT_KEY_REVERSE] : spr_dat[MENU_OPT_KEY_NORMAL];
+#endif
     ssd.alpha = alpha;
 
     CopySprDToSpr(&ds, &ssd);
     DispSprD(&ds);
 
+#if defined(BUILD_JP_VERSION)
+    for (i = 0; i < 17; i++)
+    {
+        ssd = spr_dat[f_idx2[typ][i]];
+
+        ssd.x = p_idx[i][0];
+
+        if ((typ == 2 || typ == 3) && i == 10)
+        {
+            ssd.y = p_idx[i][1] - 20;
+        }
+        else
+        {
+            ssd.y = p_idx[i][1];
+        }
+
+        ssd.alpha = alpha;
+
+        CopySprDToSpr(&ds, &ssd);
+
+        if (f_col[typ][i] == 1)
+        {
+            ds.r = 0x80;
+            ds.g = 0x50;
+            ds.b = 0x14;
+        }
+
+        DispSprD(&ds);
+    }
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     for (i = 0; i < 18; i++)
     {
         ssd = spr_dat[f_idx2[typ][i]];
@@ -1341,8 +1488,11 @@ static void DspPadType(u_char alpha, u_char ttl)
         CopySprDToSpr(&ds, &ssd);
         DispSprD(&ds);
     }
+#endif
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     DispCaption(7, alpha);
+#endif
 }
 
 static void DspLgtScrn(u_char alpha, u_char ttl)
@@ -1373,5 +1523,10 @@ static void DspLgtScrn(u_char alpha, u_char ttl)
         PutStringYW(28, 4, 262, 37, 0x808080, alpha, 0xf000, 0);
     }
 
+#if defined(BUILD_JP_VERSION)
+    PutSpriteYW(BRGHT_TEN, BRGHT_TEN, 182.0f, 353.0f, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+    PutSpriteYW(BRGHT_TEN, BRGHT_TEN, 205.0f, 353.0f, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     DispCaption(6, alpha);
+#endif
 }
