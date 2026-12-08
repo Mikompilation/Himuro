@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 88.17128262869541,
+    "fuzzy_match_percent": 88.25538605187637,
     "total_code": "1165232",
-    "matched_code": "1027400",
-    "matched_code_percent": 88.17128262869541,
+    "matched_code": "1028380",
+    "matched_code_percent": 88.25538605187637,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3019,
-    "matched_functions_percent": 88.9510901591043,
+    "matched_functions": 3024,
+    "matched_functions_percent": 89.09840895698291,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -23369,9 +23369,14 @@
     {
       "name": "ingame/map/door_conte",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "980",
+        "matched_code": "980",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 5,
+        "matched_functions": 5,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -23379,14 +23384,17 @@
         {
           "name": ".text",
           "size": "992",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -23394,26 +23402,31 @@
         {
           "name": "DoorOpenConteInit",
           "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DoorConteInit",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DoorOpenConte",
           "size": "508",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrPosReSet",
           "size": "108",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlayerPosAdjust",
           "size": "200",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -25984,14 +25997,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 88.17128262869541,
+        "fuzzy_match_percent": 88.25538605187637,
         "total_code": "1165232",
-        "matched_code": "1027400",
-        "matched_code_percent": 88.17128262869541,
+        "matched_code": "1028380",
+        "matched_code_percent": 88.25538605187637,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3019,
-        "matched_functions_percent": 88.9510901591043,
+        "matched_functions": 3024,
+        "matched_functions_percent": 89.09840895698291,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

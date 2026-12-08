@@ -189,7 +189,7 @@ segments:
           - [0xf11d0,  c,   ingame/menu/ig_map]
           - [0xf4678,  c,   ingame/menu/ig_option]
           - [0xf7420,  c,   ingame/menu/sp_menu]
-          - [0xfd3e0,  asm, ingame/map/door_conte]
+          - [0xfd3e0,  c,   ingame/map/door_conte]
           - [0xfd7c0,  asm, ingame/photo/photo]
           - [0xfe240,  asm, ingame/photo/pht_main]
           - [0xfea78,  asm, ingame/photo/pht_make]
@@ -420,7 +420,7 @@ segments:
           - { start: 0x250960, type: .rodata, vram: 0x34f960, name: ingame/menu/ig_map            }
           - { start: 0x250a10, type: .rodata, vram: 0x34fa10, name: ingame/menu/ig_option         }
           - { start: 0x250e70, type: .rodata, vram: 0x34fe70, name: ingame/menu/sp_menu           }
-          - { start: 0x2510a0, type:  rodata, vram: 0x3500a0, name: ingame/map/door_conte         }
+          - { start: 0x2510a0, type: .rodata, vram: 0x3500a0, name: ingame/map/door_conte         }
           - { start: 0x2510c0, type:  rodata, vram: 0x3500c0, name: ingame/photo/pht_main         }
           - { start: 0x2510f0, type:  rodata, vram: 0x3500f0, name: ingame/photo/pht_make         }
           - { start: 0x2512c0, type:  rodata, vram: 0x3502c0, name: ingame/plyr/plyr_ctl          }
@@ -590,7 +590,7 @@ segments:
           - { start: 0x257150, type: .sdata,  vram: 0x356150, name: ingame/menu/ig_file           }
           - { start: 0x257170, type: .sdata,  vram: 0x356170, name: ingame/menu/ig_map            }
           - { start: 0x257180, type: .sdata,  vram: 0x356180, name: ingame/menu/sp_menu           }
-          - { start: 0x257198, type:  sdata,  vram: 0x356198, name: ingame/map/door_conte         }
+          - { start: 0x257198, type: .sdata,  vram: 0x356198, name: ingame/map/door_conte         }
           - { start: 0x2571a0, type:  sdata,  vram: 0x3561a0, name: ingame/photo/pht_main         }
           - { start: 0x2571c0, type:  sdata,  vram: 0x3561c0, name: ingame/photo/pht_make         }
           - { start: 0x257200, type:  sdata,  vram: 0x356200, name: ingame/plyr/plyr_ctl          }
@@ -724,7 +724,7 @@ segments:
           - { start: 0x257c00, type: .bss,    vram: 0x4004e0, name: ingame/menu/ig_glst           }
           - { start: 0x257c00, type: .bss,    vram: 0x4004f0, name: ingame/menu/ig_map            }
           - { start: 0x257c00, type: .bss,    vram: 0x400508, name: ingame/menu/sp_menu           }
-          - { start: 0x257c00, type:  bss,    vram: 0x400598, name: ingame/map/door_conte         }
+          - { start: 0x257c00, type: .bss,    vram: 0x400598, name: ingame/map/door_conte         }
           - { start: 0x257c00, type:  bss,    vram: 0x4005c0, name: ingame/event/wan_soul         }
           - { start: 0x257c00, type:  bss,    vram: 0x400610, name: outgame/sound_test            }
           - { start: 0x257c00, type:  bss,    vram: 0x400640, name: bss_rest                      }

@@ -4,14 +4,14 @@
 #include "typedefs.h"
 
 typedef enum {
-	DR_CNT_IDOL = 0,
-	DR_CNT_START = 1,
-	DR_CNT_LOAD_WAIT = 2,
-	DR_CNT_OPEN_STRT = 3,
-	DR_CNT_DOR_OPEN = 4,
-	DR_CNT_CLOSE_STRT = 5,
-	DR_CNT_DOR_CLOSE = 6,
-	DR_CNT_END = 7
+    DR_CNT_IDOL = 0,
+    DR_CNT_START = 1,
+    DR_CNT_LOAD_WAIT = 2,
+    DR_CNT_OPEN_STRT = 3,
+    DR_CNT_DOR_OPEN = 4,
+    DR_CNT_CLOSE_STRT = 5,
+    DR_CNT_DOR_CLOSE = 6,
+    DR_CNT_END = 7
 } ST_DOOR_CONTE;
 
 typedef struct {
