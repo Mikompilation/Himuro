@@ -49,6 +49,12 @@ typedef struct {
 // extern MAP_DOOR_POS map_door_pos[];
 extern MAP_SVP_POS map_svp_pos[];
 
+#if defined(BUILD_JP_VERSION)
+#define MAP_SVP_POS_N 5
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+#define MAP_SVP_POS_N 7
+#endif
+
 void NewgameMenuMapInit();
 void LoadgameMenuMapInit();
 void StartMapModeInit();

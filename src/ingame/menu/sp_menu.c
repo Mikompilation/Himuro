@@ -4,9 +4,12 @@
 #include "enums.h"
 #include "sp_menu.h"
 
+// gcc/src/newlib/libm/math/sf_sin.c
+float sinf(float x);
+
 #include "graphics/graph2d/effect_sub.h"
 #include "graphics/graph2d/message.h"
-// #include "graphics/graph2d/tim2.h" // CopySprDToSpr
+// #include "graphics/graph2d/tim2.h"
 #include "graphics/graph3d/sgdma.h"
 #include "graphics/graph3d/sglib.h"
 #include "graphics/motion/mdlwork.h"
@@ -55,13 +58,26 @@ static int AlbmDesignLoadInGame(u_char side, u_char type);
 static SAVE_CONTE sav_con;
 static FLSH_CORE flsh[3];
 static int sp_load_id;
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 static u_char btn_flsh_cnt;
+#endif
 
 static MIRACLE_LENZ mrcl_lnz;
 static SV_DSP_SW sv_dsp_sw;
 static DSP_SVP dsp_svp;
 static ALBM_MODE albm_mode;
 static BOOK book[6];
+
+#if defined(BUILD_JP_VERSION)
+#define PAD_ACTION_CONFIRM PAD_CIRCLE
+#define PAD_ACTION_CANCEL PAD_CROSS
+#elif defined(BUILD_US_VERSION)
+#define PAD_ACTION_CONFIRM PAD_CROSS
+#define PAD_ACTION_CANCEL PAD_TRIANGLE
+#elif defined(BUILD_EU_VERSION)
+#define PAD_ACTION_CONFIRM PAD_CROSS
+#define PAD_ACTION_CANCEL PAD_TRIANGLE
+#endif
 
 void SavePointMenuInit()
 {
@@ -112,9 +128,12 @@ void SavePointMenuOpenInit(u_char msn)
 
     sp_load_id = -1;
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     btn_flsh_cnt = 0;
+#endif
 }
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 void BtlModSaveInit()
 {
     sav_con = (SAVE_CONTE){0};
@@ -141,14 +160,21 @@ void BtlModSaveInit()
 
     btn_flsh_cnt = 0;
 }
+#endif
 
 char SavePointMenuMain(u_char msn)
 {
     u_char mode;
     u_char rtrn;
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     int is_btlmode;
+#endif
     u_char alp;
+#if defined(BUILD_JP_VERSION)
+    float msg_alpha;
+#endif
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     is_btlmode = 0;
 
     if (msn == 3)
@@ -157,6 +183,7 @@ char SavePointMenuMain(u_char msn)
 
         is_btlmode = 1;
     }
+#endif
 
     if (msn != 2)
     {
@@ -213,13 +240,13 @@ char SavePointMenuMain(u_char msn)
         }
     break;
     case 1:
-        if (*key_now[4] == 1)
+        if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
         {
             SeStartFix(3, 0, 0x1000, 0x1000, 0);
 
             spmenu_wrk.mode = 2;
         }
-        else if (*key_now[6] == 1 || *key_now[5] == 1)
+        else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
         {
             SeStartFix(1, 0, 0x1000, 0x1000, 0);
 
@@ -289,11 +316,15 @@ char SavePointMenuMain(u_char msn)
                 dsp_svp.top_alp = 0;
                 dsp_svp.bak_alp = 0x80;
 
+#if defined(BUILD_JP_VERSION)
+                if (msn == 0)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
                 if (is_btlmode)
                 {
                     mcInit(0, (u_int *)MC_WORK_ADDRESS, mc_header.game.msn_flg);
                 }
                 else if (msn == 0)
+#endif
                 {
                     mcInit(0, (u_int *)MC_WORK_ADDRESS, 0);
                 }
@@ -451,6 +482,21 @@ char SavePointMenuMain(u_char msn)
             }
             else
             {
+#if defined(BUILD_JP_VERSION)
+                mcInit(2, (u_int *)MC_WORK_ADDRESS, 0);
+
+                dsp_svp.atype_buf[0] = 5;
+                dsp_svp.atype_buf[1] = 5;
+
+                PhotoDataExchange();
+                MemAlbmInit(0, 0xff, 0, 0xff, 0, 0xff, 0, 0xff, 0);
+
+                NewAlbumInit(1);
+
+                mc_album_save = album_save_dat[1];
+
+                spmenu_wrk.mode = 15;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
                 dsp_svp.atype_buf[0] = 5;
 
                 PhotoDataExchange();
@@ -467,6 +513,7 @@ char SavePointMenuMain(u_char msn)
                 spmenu_wrk.mode = 12;
 
                 sp_load_id = VER_LOAD_REQ_LANG(PL_ALBM_PK2, LOAD_ADDRESS_33);
+#endif
             }
         break;
         }
@@ -486,11 +533,15 @@ char SavePointMenuMain(u_char msn)
             // do nothing ...
         break;
         case 1:
+#if defined(BUILD_JP_VERSION)
+            if (msn == 0)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             if (is_btlmode)
             {
                 mcInit(2, (u_int *)MC_WORK_ADDRESS, mc_header.game.msn_flg);
             }
             else if (msn == 0)
+#endif
             {
                 mcInit(2, (u_int *)MC_WORK_ADDRESS, 0);
             }
@@ -509,11 +560,15 @@ char SavePointMenuMain(u_char msn)
             dsp_svp.in_album = 1;
         break;
         case 2:
+#if defined(BUILD_JP_VERSION)
+            if (msn == 0)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             if (is_btlmode)
             {
                 mcInit(2, (u_int *)MC_WORK_ADDRESS, mc_header.game.msn_flg);
             }
             else if (msn == 0)
+#endif
             {
                 mcInit(2, (u_int *)MC_WORK_ADDRESS, 0);
             }
@@ -714,7 +769,7 @@ char SavePointMenuMain(u_char msn)
     {
         DrawMessageBox(0xf000, 56.0f, 304.0f, 528.0f, 106.0f, dsp_svp.msg_alp);
 
-        PutStringYW(9, 0, 78, 321, 0x808080, dsp_svp.msg_alp, 0x5000, 0);
+        PutStringYW(IGMSG_PRE_SV_MSG, 0, 78, 321, 0x808080, dsp_svp.msg_alp, 0x5000, 0);
 
         if (dsp_svp.btn_tmr < 60)
         {
@@ -725,9 +780,15 @@ char SavePointMenuMain(u_char msn)
             dsp_svp.btn_tmr = 0;
         }
 
+#if defined(BUILD_JP_VERSION)
+        msg_alpha = dsp_svp.msg_alp; alp = (VER_SINF(dsp_svp.btn_tmr * (PI * 2) / 60.0f) * msg_alpha + msg_alpha) * 0.5f;
+
+        DrawButtonTex(0xa000, 2, 536.0f, 368.0f, alp);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         alp = (SgSinf(dsp_svp.btn_tmr * (PI * 2) / 60.0f) * dsp_svp.msg_alp + dsp_svp.msg_alp) * 0.5f;
 
         DrawButtonTex(0xa000, 3, 536.0f, 368.0f, alp);
+#endif
     }
 
     return rtrn;
@@ -737,10 +798,15 @@ void SavePointMenuModeSlct(u_char msn, u_char mode)
 {
     if (dsp_svp.slct_mode == -1)
     {
-        if (*key_now[4] == 1)
+        if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
         {
             if (spmenu_wrk.csr[3] != 3)
             {
+#if defined(BUILD_JP_VERSION)
+                SeStartFix(3, 0, 0x1000, 0x1000, 0);
+
+                spmenu_wrk.csr[3] = 3;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
                 SeStartFix(1, 0, 0x1000, 0x1000, 0);
 
                 spmenu_wrk.csr[3] = 3;
@@ -748,11 +814,12 @@ void SavePointMenuModeSlct(u_char msn, u_char mode)
 
                 dsp_svp.slct_mode = 3;
                 dsp_svp.str_no = 3;
+#endif
             }
         }
-        else if (*key_now[6] == 1 || *key_now[5] == 1)
+        else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
         {
-            if (mode < 2 && spmenu_wrk.csr[3] == 2)
+            if ((mode == 0 || mode == 1) && spmenu_wrk.csr[3] == 2)
             {
                 SeStartFix(2, 0, 0x1000, 0x1000, 0);
             }
@@ -766,12 +833,7 @@ void SavePointMenuModeSlct(u_char msn, u_char mode)
                 dsp_svp.str_no = spmenu_wrk.csr[3];
             }
         }
-        else if (
-            *key_now[3] == 1 ||
-            (*key_now[3] > 25 && (*key_now[3] % 5) == 1) ||
-            Ana2PadDirCnt(1) == 1 ||
-            (Ana2PadDirCnt(1) > 25 && (Ana2PadDirCnt(1) % 5) == 1)
-        )
+        else if (PAD_BTN_REPEAT(PAD_DPAD_RIGHT) || PAD_LANA_REPEAT(PAD_LANA_RIGHT))
         {
             if (spmenu_wrk.csr[3] < 3)
             {
@@ -789,12 +851,7 @@ void SavePointMenuModeSlct(u_char msn, u_char mode)
 
             SeStartFix(0, 0, 0x1000, 0x1000, 0);
         }
-        else if (
-            *key_now[2] == 1 ||
-            (*key_now[2] > 25 && (*key_now[2] % 5) == 1) ||
-            Ana2PadDirCnt(3) == 1 ||
-            (Ana2PadDirCnt(3) > 25 && (Ana2PadDirCnt(3) % 5) == 1)
-        )
+        else if (PAD_BTN_REPEAT(PAD_DPAD_LEFT) || PAD_LANA_REPEAT(PAD_LANA_LEFT))
         {
             if (spmenu_wrk.csr[3] == 0)
             {
@@ -813,13 +870,13 @@ void SavePointMenuModeSlct(u_char msn, u_char mode)
             SeStartFix(0, 0, 0x1000, 0x1000, 0);
         }
     }
-    else if (*key_now[4] == 1)
+    else if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
     {
         SeStartFix(3, 0, 0x1000, 0x1000, 0);
 
         dsp_svp.slct_mode = -1;
     }
-    else if (*key_now[6] == 1 || *key_now[5] == 1)
+    else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
     {
         if (spmenu_wrk.csr[4] == 0)
         {
@@ -869,14 +926,14 @@ void SavePointMenuModeSlct(u_char msn, u_char mode)
             dsp_svp.slct_mode = -1;
         }
     }
-    else if (*key_now[3] == 1 || Ana2PadDirCnt(1) == 1)
+    else if (PAD_BTN_PRESSED(PAD_DPAD_RIGHT) || PAD_LANA_PRESSED(PAD_LANA_RIGHT))
     {
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
         spmenu_wrk.csr[4] = 1 - spmenu_wrk.csr[4];
 
     }
-    else if (*key_now[2] == 1 || Ana2PadDirCnt(3) == 1)
+    else if (PAD_BTN_PRESSED(PAD_DPAD_LEFT) || PAD_LANA_PRESSED(PAD_LANA_LEFT))
     {
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -893,25 +950,29 @@ void SavePointMenuModeSlctDisp(u_char msn, u_char csr3, u_char csr4, u_char alp_
     short int csr_x1[4] = { 25, 168, 319, 461 };
     short int csr_x2[4] = { 25, 168, 319, 461 };
     short int csr;
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     static short int adj_x = 0;
     static short int adj_y = 0;
+#endif
 
-    if (*key_now[0] != 0 || *key_now[8] == 1)
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+    if (PAD_BTN_HELD(PAD_DPAD_UP) || PAD_BTN_PRESSED(PAD_L1))
     {
         adj_y--;
     }
-    else if (*key_now[1] != 0 || *key_now[10] == 1)
+    else if (PAD_BTN_HELD(PAD_DPAD_DOWN) || PAD_BTN_PRESSED(PAD_R1))
     {
         adj_y++;
     }
-    else if (*key_now[2] != 0 || *key_now[9] == 1)
+    else if (PAD_BTN_HELD(PAD_DPAD_LEFT) || PAD_BTN_PRESSED(PAD_L2))
     {
         adj_x--;
     }
-    else if (*key_now[3] != 0 || *key_now[11] == 1)
+    else if (PAD_BTN_HELD(PAD_DPAD_RIGHT) || PAD_BTN_PRESSED(PAD_R2))
     {
         adj_x++;
     }
+#endif
 
     PutSpriteYW(PSP_FNT_SP, PSP_FNT_SP, 0.0f, 0.0f, 0.0f, 0x808080, alp_max, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
     PutSpriteYW(PSP_FNT_SAVE, PSP_FNT_SAVE, 0.0f, 0.0f, 0.0f, 0x808080, alp_max, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
@@ -996,68 +1057,115 @@ void SavePointMenuModeSlctDisp(u_char msn, u_char csr3, u_char csr4, u_char alp_
 
     if (dsp_svp.slct_mode != -1)
     {
-#ifdef BUILD_EU_VERSION
-        YesNoCrslOKR(0x14000, csr4 * 132 + 178, 372.0f, 0x808080, alp_max, 2.0f);
-#else
+#if defined(BUILD_JP_VERSION)
+        YesNoCrslOKR(0x14000, csr4 * 120 + 212, 372.0f, 0x808080, alp_max, 1.5f);
+#elif defined(BUILD_US_VERSION)
         YesNoCrslOKR(0x14000, csr4 * 132 + 178, 370.0f, 0x808080, alp_max, 2.0f);
+#elif defined(BUILD_EU_VERSION)
+        YesNoCrslOKR(0x14000, csr4 * 132 + 178, 372.0f, 0x808080, alp_max, 2.0f);
 #endif
 
+#if defined(BUILD_JP_VERSION)
+        if (dsp_svp.str_no == 3 && msn == 2)
+        {
+            PutStringYW(IGMSG_PRE_SV_MSG, 7, 320, 333, 0x808080, alp_max, 0xf000, 1);
+        }
+        else
+        {
+            PutStringYW(IGMSG_PRE_SV_MSG, dsp_svp.str_no + 3, 320, 333, 0x808080, alp_max, 0xf000, 1);
+        }
+
+        PutStringYW(IGMSG_PRE_SV_MSG, 1, 320, 375, 0x808080, alp_max, 0xf000, 1);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (dsp_svp.str_no == 3 && msn == 2)
         {
             if (ingame_wrk.game == 1)
             {
-                PutStringYW(9, 21, 320, 333, 0x808080, alp_max, 0xf000, 1);
+                PutStringYW(IGMSG_PRE_SV_MSG, 21, 320, 333, 0x808080, alp_max, 0xf000, 1);
             }
             else
             {
-                PutStringYW(9, 7, 320, 333, 0x808080, alp_max, 0xf000, 1);
+                PutStringYW(IGMSG_PRE_SV_MSG, 7, 320, 333, 0x808080, alp_max, 0xf000, 1);
             }
         }
         else
         {
-            PutStringYW(9, dsp_svp.str_no + 3, 320, 333, 0x808080, alp_max, 0xf000, 1);
+            PutStringYW(IGMSG_PRE_SV_MSG, dsp_svp.str_no + 3, 320, 333, 0x808080, alp_max, 0xf000, 1);
         }
-        PutStringYW(9, 1, 48, 375, 0x808080, alp_max, 0xf000, 0);
+
+        PutStringYW(IGMSG_PRE_SV_MSG, 1, 48, 375, 0x808080, alp_max, 0xf000, 0);
+#endif
     }
     else
     {
-        switch (spmenu_wrk.csr[3])
+#if defined(BUILD_JP_VERSION)
+        if (spmenu_wrk.csr[3] == 3 && msn == 2)
         {
-        case 0:
-            PutStringYW(9, 8, 320, 333, 0x808080, alp_max, 0xf000, 1);
-            PutStringYW(9, 16, 320, 359, 0x808080, alp_max, 0xf000, 1);
-            PutStringYW(9, 17, 320, 385, 0x808080, alp_max, 0xf000, 1);
-        break;
-        case 1:
-            PutStringYW(9, 9, 320, 333, 0x808080, alp_max, 0xf000, 1);
-            PutStringYW(9, 18, 320, 359, 0x808080, alp_max, 0xf000, 1);
-            PutStringYW(9, 19, 320, 385, 0x808080, alp_max, 0xf000, 1);
-        break;
-        case 2:
-            PutStringYW(9, 10, 320, 333, 0x808080, alp_max, 0xf000, 1);
-            PutStringYW(9, 20, 320, 359, 0x808080, alp_max, 0xf000, 1);
-        break;
-        case 3:
-            if (msn == 2)
+            PutStringYW(IGMSG_PRE_SV_MSG, 12, 320, 333, 0x808080, alp_max, 0xf000, 1);
+        }
+        else
+        {
+#endif
+            switch (spmenu_wrk.csr[3])
             {
-                if (ingame_wrk.game == 1)
+            case 0:
+                PutStringYW(IGMSG_PRE_SV_MSG, 8, 320, 333, 0x808080, alp_max, 0xf000, 1);
+#if defined(BUILD_JP_VERSION)
+                PutStringYW(IGMSG_PRE_SV_MSG, 16, 320, 354, 0x808080, alp_max, 0xf000, 1);
+                PutStringYW(IGMSG_PRE_SV_MSG, 17, 320, 375, 0x808080, alp_max, 0xf000, 1);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+                PutStringYW(IGMSG_PRE_SV_MSG, 16, 320, 359, 0x808080, alp_max, 0xf000, 1);
+                PutStringYW(IGMSG_PRE_SV_MSG, 17, 320, 385, 0x808080, alp_max, 0xf000, 1);
+#endif
+            break;
+            case 1:
+                PutStringYW(IGMSG_PRE_SV_MSG, 9, 320, 333, 0x808080, alp_max, 0xf000, 1);
+#if defined(BUILD_JP_VERSION)
+                PutStringYW(IGMSG_PRE_SV_MSG, 18, 320, 354, 0x808080, alp_max, 0xf000, 1);
+                PutStringYW(IGMSG_PRE_SV_MSG, 19, 320, 375, 0x808080, alp_max, 0xf000, 1);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+                PutStringYW(IGMSG_PRE_SV_MSG, 18, 320, 359, 0x808080, alp_max, 0xf000, 1);
+                PutStringYW(IGMSG_PRE_SV_MSG, 19, 320, 385, 0x808080, alp_max, 0xf000, 1);
+#endif
+            break;
+            case 2:
+                PutStringYW(IGMSG_PRE_SV_MSG, 10, 320, 333, 0x808080, alp_max, 0xf000, 1);
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+                PutStringYW(IGMSG_PRE_SV_MSG, 20, 320, 359, 0x808080, alp_max, 0xf000, 1);
+#endif
+            break;
+            case 3:
+#if defined(BUILD_JP_VERSION)
+                PutStringYW(IGMSG_PRE_SV_MSG, 11, 320, 333, 0x808080, alp_max, 0xf000, 1);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+                if (msn == 2)
                 {
-                    PutStringYW(9, 22, 320, 333, 0x808080, alp_max, 0xf000, 1);
+                    if (ingame_wrk.game == 1)
+                    {
+                        PutStringYW(IGMSG_PRE_SV_MSG, 22, 320, 333, 0x808080, alp_max, 0xf000, 1);
+                    }
+                    else
+                    {
+                        PutStringYW(IGMSG_PRE_SV_MSG, 12, 320, 333, 0x808080, alp_max, 0xf000, 1);
+                    }
                 }
                 else
                 {
-                    PutStringYW(9, 12, 320, 333, 0x808080, alp_max, 0xf000, 1);
+                    PutStringYW(IGMSG_PRE_SV_MSG, 11, 320, 333, 0x808080, alp_max, 0xf000, 1);
                 }
-            } else {
-                PutStringYW(9, 11, 320, 333, 0x808080, alp_max, 0xf000, 1);
+#endif
+            break;
             }
-        break;
         }
+#if defined(BUILD_JP_VERSION)
     }
+#endif
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     SetSprFile(LOAD_ADDRESS_31);
 
     DispCaption(2, alp_max);
+#endif
 }
 
 SAVE_POINT_MENU_WRK spmenu_wrk = {0};
@@ -1146,7 +1254,7 @@ static u_char SaveConte()
     case CNT_SLOT_SELECT:
         sv_dsp_sw.msg = 0;
 
-        if (*key_now[4] == 1)
+        if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
         {
             SeStartFix(3, 0, 0x1000, 0x1000, 0);
 
@@ -1156,7 +1264,7 @@ static u_char SaveConte()
 
             sav_con.step = CNT_BREAK;
         }
-        else if (*key_now[6] == 1 || *key_now[5] == 1)
+        else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
         {
             SeStartFix(1, 0, 0x1000, 0x1000, 0);
 
@@ -1165,12 +1273,7 @@ static u_char SaveConte()
 
             sav_con.step = CNT_FILE_SELECT;
         }
-        else if (
-            *key_now[1] == 1 ||
-            (*key_now[1] > 25 && (*key_now[1] % 5) == 1) ||
-            Ana2PadDirCnt(2) == 1 ||
-            (Ana2PadDirCnt(2) > 25 && (Ana2PadDirCnt(2) % 5) == 1)
-        )
+        else if (PAD_BTN_REPEAT(PAD_DPAD_DOWN) || PAD_LANA_REPEAT(PAD_LANA_DOWN))
         {
             SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -1183,12 +1286,7 @@ static u_char SaveConte()
                 spmenu_wrk.csr[1] = 0;
             }
         }
-        else if (
-            *key_now[0] == 1 ||
-            (*key_now[0] > 25 && (*key_now[0] % 5) == 1) ||
-            Ana2PadDirCnt(0) == 1 ||
-            (Ana2PadDirCnt(0) > 25 && (Ana2PadDirCnt(0) % 5) == 1)
-        )
+        else if (PAD_BTN_REPEAT(PAD_DPAD_UP) || PAD_LANA_REPEAT(PAD_LANA_UP))
         {
             SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -1205,7 +1303,7 @@ static u_char SaveConte()
     case CNT_FILE_SELECT:
         sv_dsp_sw.msg = 1;
 
-        if (*key_now[4] == 1)
+        if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
         {
             SeStartFix(3, 0, 0x1000, 0x1000, 0);
 
@@ -1214,7 +1312,7 @@ static u_char SaveConte()
 
             sav_con.step = CNT_SLOT_SELECT;
         }
-        else if (*key_now[6] == 1 || *key_now[5] == 1)
+        else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
         {
             sav_con.file = spmenu_wrk.csr[2];
 
@@ -1226,12 +1324,7 @@ static u_char SaveConte()
 
             SeStartFix(1, 0, 0x1000, 0x1000, 0);
         }
-        else if (
-            *key_now[1] == 1 ||
-            (*key_now[1] > 25 && (*key_now[1] % 5) == 1) ||
-            Ana2PadDirCnt(2) == 1 ||
-            (Ana2PadDirCnt(2) > 25 && (Ana2PadDirCnt(2) % 5) == 1)
-        )
+        else if (PAD_BTN_REPEAT(PAD_DPAD_DOWN) || PAD_LANA_REPEAT(PAD_LANA_DOWN))
         {
             SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -1244,12 +1337,7 @@ static u_char SaveConte()
                 spmenu_wrk.csr[2] = 0;
             }
         }
-        else if (
-            *key_now[0] == 1 ||
-            (*key_now[0] > 25 && (*key_now[0] % 5) == 1) ||
-            Ana2PadDirCnt(0) == 1 ||
-            (Ana2PadDirCnt(0) > 25 && (Ana2PadDirCnt(0) % 5) == 1)
-        )
+        else if (PAD_BTN_REPEAT(PAD_DPAD_UP) || PAD_LANA_REPEAT(PAD_LANA_UP))
         {
             SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -1266,7 +1354,7 @@ static u_char SaveConte()
     case CNT_FINAL_ANSWER:
         sv_dsp_sw.msg = 18;
 
-        if (*key_now[4] == 1)
+        if (PAD_BTN_PRESSED(PAD_ACTION_CANCEL))
         {
             SeStartFix(3, 0, 0x1000, 0x1000, 0);
 
@@ -1275,7 +1363,7 @@ static u_char SaveConte()
 
             sav_con.step = CNT_FILE_SELECT;
         }
-        else if ((*key_now[6] == 1) || (*key_now[5] == 1))
+        else if (PAD_BTN_PRESSED(PAD_SQUARE) || PAD_BTN_PRESSED(PAD_ACTION_CONFIRM))
         {
             if (spmenu_wrk.csr[0] == 0)
             {
@@ -1298,13 +1386,13 @@ static u_char SaveConte()
                 sav_con.step = CNT_BREAK;
             }
         }
-        else if (*key_now[3] == 1 || Ana2PadDirCnt(1) == 1)
+        else if (PAD_BTN_PRESSED(PAD_DPAD_RIGHT) || PAD_LANA_PRESSED(PAD_LANA_RIGHT))
         {
             SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
             spmenu_wrk.csr[0] = 1;
         }
-        else if (*key_now[2] == 1 || Ana2PadDirCnt(3) == 1)
+        else if (PAD_BTN_PRESSED(PAD_DPAD_LEFT) || PAD_LANA_PRESSED(PAD_LANA_LEFT))
         {
             SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -1381,7 +1469,7 @@ void DspMemSavePoint(u_char msk, u_char msg, u_char fdt, u_char svp, u_char alt,
 
     if (sv_dsp_sw.msk_alp != 0)
     {
-        PolySquareYW(0.0f, 0.0f, 640, 448, 0, sv_dsp_sw.msk_alp / 100.0f, 1.0f, 1.0f, 0x7d000, 0, 0, 0);
+        VER_POLY_SQUARE_YW(0.0f, 0.0f, 640, 448, 0, sv_dsp_sw.msk_alp / 100.0f, 1.0f, 1.0f, 0x7d000, 0, 0);
     }
 
     svp_add = (alp_max / 32) * 100;
@@ -1512,14 +1600,14 @@ void DspMemSavePoint(u_char msk, u_char msg, u_char fdt, u_char svp, u_char alt,
         {
             for (i = num; i < 3; i++)
             {
-                PolySquareYW(209.0f, i * 98 + 33, 376, 96, 0, alpha, 1.0f, 1.0f, 0xa000, 0, 0, 0);
+                VER_POLY_SQUARE_YW(209.0f, i * 98 + 33, 376, 96, 0, alpha, 1.0f, 1.0f, 0xa000, 0, 0);
             }
         }
         else
         {
             for (i = num; i < 5; i++)
             {
-                PolySquareYW(209.0f, i * 59 + 33, 376, 54, 0, alpha, 1.0f, 1.0f, 0xa000, 0, 0, 0);
+                VER_POLY_SQUARE_YW(209.0f, i * 59 + 33, 376, 54, 0, alpha, 1.0f, 1.0f, 0xa000, 0, 0);
             }
         }
     }
@@ -1535,31 +1623,40 @@ void DspMemSavePoint(u_char msk, u_char msg, u_char fdt, u_char svp, u_char alt,
 
     if (sv_dsp_sw.msg_alp != 0 && msg != 0xff && mc_ctrl.step == mc_ctrl.stepbak)
     {
+#if defined(BUILD_JP_VERSION)
+        if (csr0 != 0xff)
+        {
+            YesNoCrslOKR(0x14000, csr0 * 105 + 195, 378.0f, 0x808080, sv_dsp_sw.msg_alp / 100.0f, 1.5f);
+        }
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (csr0 != 0xff)
         {
             if (mc_ctrl.step == 2)
             {
-#ifdef BUILD_EU_VERSION
-                YesNoCrslOKR(0x14000, csr0 * 132 + 114, 379.0f, 0x808080, sv_dsp_sw.msg_alp / 100.0f, 2.0f);
-#else
+#if defined(BUILD_US_VERSION)
                 YesNoCrslOKR(0x14000, csr0 * 132 + 114, 378.0f, 0x808080, sv_dsp_sw.msg_alp / 100.0f, 2.0f);
+#elif defined(BUILD_EU_VERSION)
+                YesNoCrslOKR(0x14000, csr0 * 132 + 114, 379.0f, 0x808080, sv_dsp_sw.msg_alp / 100.0f, 2.0f);
 #endif
             }
             else
             {
-#ifdef BUILD_EU_VERSION
-                YesNoCrslOKR(0x14000, csr0 * 132 + 178, 379.0f, 0x808080, sv_dsp_sw.msg_alp / 100.0f, 2.0f);
-#else
+#if defined(BUILD_US_VERSION)
                 YesNoCrslOKR(0x14000, csr0 * 132 + 178, 376.0f, 0x808080, sv_dsp_sw.msg_alp / 100.0f, 2.0f);
+#elif defined(BUILD_EU_VERSION)
+                YesNoCrslOKR(0x14000, csr0 * 132 + 178, 379.0f, 0x808080, sv_dsp_sw.msg_alp / 100.0f, 2.0f);
 #endif
             }
         }
+#endif
 
         if (mc_ctrl.mode == 2 && mc_ctrl.step == 6)
         {
             if (mc_ctrl.album.sta[mc_ctrl.now_cur] == 3)
             {
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
+                PutStringYW(IGMSG_SV_PNT_MSG, 33, 48, 356, 0x808080, 0x80, 0xf000, 0);
+#elif defined(BUILD_EU_VERSION)
                 u_char alpha = sv_dsp_sw.fdt_alp / 100.0f;
 
                 if (alpha > 0x50)
@@ -1567,31 +1664,30 @@ void DspMemSavePoint(u_char msk, u_char msg, u_char fdt, u_char svp, u_char alt,
                     alpha = 0x50;
                 }
 
-                PolySquareYW(35.0f, 198.0f, 570, 144, 0, alpha, 1.0f, 1.0f, 0x4000, 0, 0, 0);
+                VER_POLY_SQUARE_YW(35.0f, 198.0f, 570, 144, 0, alpha, 1.0f, 1.0f, 0x4000, 0, 0);
                 DrawMessageBox(0x3000, 26.0f, 195.0f, 585.0f, 149.0f, 0x80);
-                PutStringYW(8, 33, 48, 208, 0x808080, 0x80, 0x2000, 0);
-#else
-                PutStringYW(8, 33, 48, 356, 0x808080, 0x80, 0xf000, 0);
+                PutStringYW(IGMSG_SV_PNT_MSG, 33, 48, 208, 0x808080, 0x80, 0x2000, 0);
 #endif
             }
             else
             {
-                PutStringYW(8, msg, 48, 356, 0x808080, sv_dsp_sw.msg_alp / 100.0f, 0xf000, 0);
+                PutStringYW(IGMSG_SV_PNT_MSG, msg, 48, 356, 0x808080, sv_dsp_sw.msg_alp / 100.0f, 0xf000, 0);
 
                 if (mcCheckEmpty(0) != 0 && mc_ctrl.album.file_num < 5)
                 {
-                    PutStringYW(8, 40, 38, 382, 0x808080, 0x80, 0xf000, 0);
+                    PutStringYW(IGMSG_SV_PNT_MSG, 40, 38, 382, 0x808080, 0x80, 0xf000, 0);
                 }
             }
         }
         else
         {
-            PutStringYW(8, msg, 48, 356, 0x808080, sv_dsp_sw.msg_alp / 100.0f, 0xf000, 0);
+            PutStringYW(IGMSG_SV_PNT_MSG, msg, 48, 356, 0x808080, sv_dsp_sw.msg_alp / 100.0f, 0xf000, 0);
         }
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (mcCheckDrawButton(msg) != 0)
         {
-            alpha = (SgSinf((btn_flsh_cnt * (PI * 2)) / 60.0f) + 1.0f) * 128.0f * 0.5f;
+            alpha = (VER_SINF((btn_flsh_cnt * (PI * 2)) / 60.0f) + 1.0f) * 128.0f * 0.5f;
 
             DrawButtonTex(0xf000, 3, 552.0f, 380.0f, alpha);
 
@@ -1604,6 +1700,7 @@ void DspMemSavePoint(u_char msk, u_char msg, u_char fdt, u_char svp, u_char alt,
                 btn_flsh_cnt = 0;
             }
         }
+#endif
     }
 
     if (alt != 0xff)
@@ -1626,9 +1723,11 @@ void DspMemSavePoint(u_char msk, u_char msg, u_char fdt, u_char svp, u_char alt,
 
     WarningMsg(alt, csr0, sv_dsp_sw.alt_alp / 100.0f, sv_dsp_sw.yno_alp / 100.0f);
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     SetSprFile(LOAD_ADDRESS_31);
 
     DispCaption(9, alp_max);
+#endif
 }
 
 static void WarningMsg(u_char msg, u_char csr0, u_char alp, u_char ha)
@@ -1647,100 +1746,108 @@ static void WarningMsg(u_char msg, u_char csr0, u_char alp, u_char ha)
             sv_dsp_sw.alt_bak_alp = 0;
         }
 
-        PolySquareYW(0.0f, 0.0f, 640, 448, 0, sv_dsp_sw.alt_bak_alp, 1.0f, 1.0f, 0x5000, 0, 0, 0);
+        VER_POLY_SQUARE_YW(0.0f, 0.0f, 640, 448, 0, sv_dsp_sw.alt_bak_alp, 1.0f, 1.0f, 0x5000, 0, 0);
+
+        return;
+    }
+
+    if (sv_dsp_sw.alt_bak_alp + 8 < 96)
+    {
+        sv_dsp_sw.alt_bak_alp += 8;
     }
     else
     {
-        if (sv_dsp_sw.alt_bak_alp + 8 < 96)
-        {
-            sv_dsp_sw.alt_bak_alp += 8;
-        }
-        else
-        {
-            sv_dsp_sw.alt_bak_alp = 96;
-        }
+        sv_dsp_sw.alt_bak_alp = 96;
+    }
 
-        PolySquareYW(0.0f, 0.0f, 640, 448, 0, sv_dsp_sw.alt_bak_alp, 1.0f, 1.0f, 0x5000, 0, 0, 0);
-#ifdef BUILD_EU_VERSION
-        PolySquareYW(35.0f, 198.0f, 570, 144, 0, alp, 1.0f, 1.0f, 0x4000, 0, 0, 0);
-        DrawMessageBox(0x3000, 26.0f, 195.0f, 585.0f, 149.0f, alp);
-#else
-        PolySquareYW(35.0f, 198.0f, 570, 120, 0, alp, 1.0f, 1.0f, 0x4000, 0, 0, 0);
-        DrawMessageBox(0x3000, 26.0f, 195.0f, 585.0f, 125.0f, alp);
+    VER_POLY_SQUARE_YW(0.0f, 0.0f, 640, 448, 0, sv_dsp_sw.alt_bak_alp, 1.0f, 1.0f, 0x5000, 0, 0);
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
+    VER_POLY_SQUARE_YW(35.0f, 198.0f, 570, 120, 0, alp, 1.0f, 1.0f, 0x4000, 0, 0);
+
+    DrawMessageBox(0x3000, 26.0f, 195.0f, 585.0f, 125.0f, alp);
+#elif defined(BUILD_EU_VERSION)
+    VER_POLY_SQUARE_YW(35.0f, 198.0f, 570, 144, 0, alp, 1.0f, 1.0f, 0x4000, 0, 0);
+
+    DrawMessageBox(0x3000, 26.0f, 195.0f, 585.0f, 149.0f, alp);
 #endif
 
-        if (msg == 12)
-        {
-#ifdef BUILD_EU_VERSION
-            pos_y = 303.0f;
-#else
-            pos_y = 281.0f;
+    if (msg == 12)
+    {
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
+        pos_y = 281.0f;
+#elif defined(BUILD_EU_VERSION)
+        pos_y = 303.0f;
 #endif
-        }
-        else if (msg == 37)
-        {
-            pos_y = 229.0f;
-        }
-        else if (msg == 39)
-        {
-            pos_y = 229.0f;
-        }
-#ifdef BUILD_EU_VERSION
-        else if (msg == 16)
-        {
-            pos_y = 303.0f;
-        }
+    }
+    else if (msg == 37)
+    {
+        pos_y = 229.0f;
+    }
+    else if (msg == 39)
+    {
+        pos_y = 229.0f;
+    }
+#if defined(BUILD_EU_VERSION)
+    else if (msg == 16)
+    {
+        pos_y = 303.0f;
+    }
 #endif
-        else
-        {
-            pos_y = 255.0f;
-        }
+    else
+    {
+        pos_y = 255.0f;
+    }
 
-        if (mc_ctrl.step == 2)
-        {
-#ifdef BUILD_EU_VERSION
-            YesNoCrslOKR(0x2000, csr0 * 132 + 114, pos_y + 3.0f, 0x808080, ha, 2.0f);
-#else
-            YesNoCrslOKR(0x2000, csr0 * 132 + 114, pos_y + 1.0f, 0x808080, ha, 2.0f);
+#if defined(BUILD_JP_VERSION)
+    YesNoCrslOKR(0x2000, csr0 * 105 + 194, pos_y + 1.0f, 0x808080, ha, 1.5f);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+    if (mc_ctrl.step == 2)
+    {
+#if defined(BUILD_US_VERSION)
+        YesNoCrslOKR(0x2000, csr0 * 132 + 114, pos_y + 1.0f, 0x808080, ha, 2.0f);
+#elif defined(BUILD_EU_VERSION)
+        YesNoCrslOKR(0x2000, csr0 * 132 + 114, pos_y + 3.0f, 0x808080, ha, 2.0f);
 #endif
-        }
-        else
-        {
-#ifdef BUILD_EU_VERSION
-            YesNoCrslOKR(0x2000, csr0 * 132 + 184, pos_y - 1.0f, 0x808080, ha, 2.0f);
-#else
-            YesNoCrslOKR(0x2000, csr0 * 132 + 184, pos_y + 1.0f, 0x808080, ha, 2.0f);
+    }
+    else
+    {
+#if defined(BUILD_US_VERSION)
+        YesNoCrslOKR(0x2000, csr0 * 132 + 184, pos_y + 1.0f, 0x808080, ha, 2.0f);
+#elif defined(BUILD_EU_VERSION)
+        YesNoCrslOKR(0x2000, csr0 * 132 + 184, pos_y - 1.0f, 0x808080, ha, 2.0f);
 #endif
-        }
-
-        if (msg != 0xff)
-        {
-#ifdef BUILD_EU_VERSION
-            PutStringYW(8, msg, 48, 209, 0x808080, alp, 0x1000, 0);
-#else
-            PutStringYW(8, msg, 48, 211, 0x808080, alp, 0x1000, 0);
+    }
 #endif
 
-            if (mcCheckDrawButton(msg) != 0)
+    if (msg != 0xff)
+    {
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
+        PutStringYW(IGMSG_SV_PNT_MSG, msg, 48, 211, 0x808080, alp, 0x1000, 0);
+#elif defined(BUILD_EU_VERSION)
+        PutStringYW(IGMSG_SV_PNT_MSG, msg, 48, 209, 0x808080, alp, 0x1000, 0);
+#endif
+
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+        if (mcCheckDrawButton(msg) != 0)
+        {
+            alpha = (SgSinf((btn_flsh_cnt * (PI * 2)) / 60.0f) + 1.0f) * 128.0f * 0.5f;
+
+#if defined(BUILD_US_VERSION)
+            DrawButtonTex(0x2000, 3, 552.0f, 280.0f, alpha);
+#elif defined(BUILD_EU_VERSION)
+            DrawButtonTex(0x2000, 3, 552.0f, 304.0f, alpha);
+#endif
+
+            if (btn_flsh_cnt < 60)
             {
-                alpha = (SgSinf((btn_flsh_cnt * (PI * 2)) / 60.0f) + 1.0f) * 128.0f * 0.5f;
-
-#ifdef BUILD_EU_VERSION
-                DrawButtonTex(0x2000, 3, 552.0f, 304.0f, alpha);
-#else
-                DrawButtonTex(0x2000, 3, 552.0f, 280.0f, alpha);
-#endif
-
-                if (btn_flsh_cnt < 60)
-                {
-                    btn_flsh_cnt++;
-                }
-                else
-                {
-                    btn_flsh_cnt = 0;
-                }
+                btn_flsh_cnt++;
+            }
+            else
+            {
+                btn_flsh_cnt = 0;
             }
         }
+#endif
     }
 }
 
@@ -1756,7 +1863,7 @@ static void GetSvpNo(u_char *no)
 
     svp_no = 0xff;
 
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < MAP_SVP_POS_N; i++)
     {
         if (map_svp_pos[i].room == room_from)
         {
@@ -1776,9 +1883,15 @@ static void DspSavePoint(u_char csr1, u_char csr2, u_char alp, u_char type)
 {
     FlashStarYW(&flsh[1], 96, 64, 90, 0);
     DspSpLenz(csr1, alp);
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     DspSpData(csr2, alp, type);
     DspSpCate(csr1, csr2, alp);
+#endif
     SpMsgWin(alp);
+#if defined(BUILD_JP_VERSION)
+    DspSpData(csr2, alp, type);
+    DspSpCate(csr1, csr2, alp);
+#endif
     DspSaveTitle(type, 0, 0, alp, 5);
 }
 
@@ -1914,11 +2027,21 @@ static void DspSpLenz(u_char dsp_no, u_char alp)
 
 static void DspSpCate(u_char csr1, u_char csr2, u_char alp)
 {
+#if defined(BUILD_JP_VERSION)
+    WakuWaku(0xfff0, 186, alp, 3, 20);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     WakuWaku(0xfff0, 186, alp, 3, 30);
+#endif
 
+#if defined(BUILD_JP_VERSION)
+    PutSpriteYW(SV_LNZ_SLT1, SV_LNZ_SLT1, 34.0f, 221.0f, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+    PutSpriteYW(SV_LNZ_SLT2, SV_LNZ_SLT2, 34.0f, 260.0f, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+    PutSpriteYW(SV_LNZ_HDD3, SV_LNZ_HDD3, 34.0f, 296.0f, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     PutSpriteYW(SV_LNZ_SLT1, SV_LNZ_SLT1, 36.0f, 218.0f, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
     PutSpriteYW(SV_LNZ_SLT2, SV_LNZ_SLT2, 36.0f, 256.0f, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
     PutSpriteYW(SV_LNZ_HDD3, SV_LNZ_HDD3, 36.0f, 295.0f, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#endif
 
     if (csr2 == 0xff)
     {
@@ -1930,8 +2053,8 @@ static void DspSpCate(u_char csr1, u_char csr2, u_char alp)
     }
 }
 
-#ifdef BUILD_EU_VERSION
-#ifdef MATCHING_DECOMP
+#if defined(BUILD_EU_VERSION)
+#if defined(MATCHING_DECOMP)
 static void DspSpData(u_char csr2, u_char alp, u_char type)
 {
     int i;
@@ -2214,7 +2337,7 @@ static void DspSpInfo(u_char file_no, u_char pos_y, u_char alp, u_char type)
 
     if (mc_header_buf[file_no].game.map_flg == 0)
     {
-        PutStringYW(8, 100, 250, pos_y + 70, 0x808080, alp, 0xa000, 0);
+        PutStringYW(IGMSG_SV_PNT_MSG, 100, 250, pos_y + 70, 0x808080, alp, 0xa000, 0);
     }
     else
     {
@@ -2222,30 +2345,30 @@ static void DspSpInfo(u_char file_no, u_char pos_y, u_char alp, u_char type)
         {
             if (mc_header_buf[file_no].game.difficult == 0)
             {
-#ifdef BUILD_EU_VERSION
-                PutStringYW(8, mc_header_buf[file_no].game.msn_no + 101, 244, pos_y + 44, 0x808080, alp, 0xa000, 0);
-#else
-                PutStringYW(8, mc_header_buf[file_no].game.msn_no + 101, 250, pos_y + 46, 0x808080, alp, 0xa000, 0);
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
+                PutStringYW(IGMSG_SV_PNT_MSG, mc_header_buf[file_no].game.msn_no + 101, 250, pos_y + 46, 0x808080, alp, 0xa000, 0);
+#elif defined(BUILD_EU_VERSION)
+                PutStringYW(IGMSG_SV_PNT_MSG, mc_header_buf[file_no].game.msn_no + 101, 244, pos_y + 44, 0x808080, alp, 0xa000, 0);
 #endif
             }
             else
             {
-#ifdef BUILD_EU_VERSION
-                PutStringYW(8, mc_header_buf[file_no].game.msn_no + 101, 244, pos_y + 44, 0x800000, alp, 0xa000, 0);
-#else
-                PutStringYW(8, mc_header_buf[file_no].game.msn_no + 101, 250, pos_y + 46, 0x800000, alp, 0xa000, 0);
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
+                PutStringYW(IGMSG_SV_PNT_MSG, mc_header_buf[file_no].game.msn_no + 101, 250, pos_y + 46, 0x800000, alp, 0xa000, 0);
+#elif defined(BUILD_EU_VERSION)
+                PutStringYW(IGMSG_SV_PNT_MSG, mc_header_buf[file_no].game.msn_no + 101, 244, pos_y + 44, 0x800000, alp, 0xa000, 0);
 #endif
             }
 
-#ifdef BUILD_EU_VERSION
-            PutStringYW(30, mc_header_buf[file_no].game.room_no, 244, pos_y + 66, 0x808080, alp, 0xa000, 0);
-#else
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
             PutStringYW(30, mc_header_buf[file_no].game.room_no, 250, pos_y + 70, 0x808080, alp, 0xa000, 0);
+#elif defined(BUILD_EU_VERSION)
+            PutStringYW(30, mc_header_buf[file_no].game.room_no, 244, pos_y + 66, 0x808080, alp, 0xa000, 0);
 #endif
             PutNumberYW(NUM_NORMAL, mc_header_buf[file_no].game.hour, 0xff, pos_y + 91, 1.0f, 1.0f, 0x808080, alp, 0xa000, 2, 1);
-            PutStringYW(8, 108, 306, pos_y + 91, 0x808080, alp, 0xa000, 0);
+            PutStringYW(IGMSG_SV_PNT_MSG, 108, 306, pos_y + 91, 0x808080, alp, 0xa000, 0);
             PutNumberYW(NUM_NORMAL, mc_header_buf[file_no].game.minute, 325, pos_y + 91, 1.0f, 1.0f, 0x808080, alp, 0xa000, 2, 1);
-            PutStringYW(8, 108, 376, pos_y + 91, 0x808080, alp, 0xa000, 0);
+            PutStringYW(IGMSG_SV_PNT_MSG, 108, 376, pos_y + 91, 0x808080, alp, 0xa000, 0);
             PutNumberYW(NUM_NORMAL, mc_header_buf[file_no].game.sec, 395, pos_y + 91, 1.0f, 1.0f, 0x808080, alp, 0xa000, 2, 1);
 
             switch(mc_header_buf[file_no].game.room_no)
@@ -2280,12 +2403,12 @@ static void DspSpInfo(u_char file_no, u_char pos_y, u_char alp, u_char type)
             {
                 SetSprFile(LOAD_ADDRESS_35);
 
-#ifdef BUILD_EU_VERSION
-                PutSpriteYW(SP_R000 + sv_pht, SP_R000 + sv_pht, 471.0f, pos_y + 50, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
-                PutSpriteYW(SV_PHT_V01, SV_PHT_H04, 468.0f, pos_y + 47, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
-#else
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
                 PutSpriteYW(SP_R000 + sv_pht, SP_R000 + sv_pht, 459.0f, pos_y + 50, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
                 PutSpriteYW(SV_PHT_V01, SV_PHT_H04, 456.0f, pos_y + 47, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#elif defined(BUILD_EU_VERSION)
+                PutSpriteYW(SP_R000 + sv_pht, SP_R000 + sv_pht, 471.0f, pos_y + 50, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+                PutSpriteYW(SV_PHT_V01, SV_PHT_H04, 468.0f, pos_y + 47, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
 #endif
             }
         }
@@ -2300,25 +2423,25 @@ static void DspSpInfo(u_char file_no, u_char pos_y, u_char alp, u_char type)
 
             if (mc_header_buf[file_no].game.difficult == 0)
             {
-#ifdef BUILD_EU_VERSION
-                PutStringYW(8, end_showzo + 101, 244, pos_y + 44, 0x808080, alp, 0xa000, 0);
-#else
-                PutStringYW(8, end_showzo + 101, 250, pos_y + 46, 0x808080, alp, 0xa000, 0);
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
+                PutStringYW(IGMSG_SV_PNT_MSG, end_showzo + 101, 250, pos_y + 46, 0x808080, alp, 0xa000, 0);
+#elif defined(BUILD_EU_VERSION)
+                PutStringYW(IGMSG_SV_PNT_MSG, end_showzo + 101, 244, pos_y + 44, 0x808080, alp, 0xa000, 0);
 #endif
             }
             else
             {
-#ifdef BUILD_EU_VERSION
-                PutStringYW(8, end_showzo + 101, 244, pos_y + 44, 0x800000, alp, 0xa000, 0);
-#else
-                PutStringYW(8, end_showzo + 101, 250, pos_y + 46, 0x800000, alp, 0xa000, 0);
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
+                PutStringYW(IGMSG_SV_PNT_MSG, end_showzo + 101, 250, pos_y + 46, 0x800000, alp, 0xa000, 0);
+#elif defined(BUILD_EU_VERSION)
+                PutStringYW(IGMSG_SV_PNT_MSG, end_showzo + 101, 244, pos_y + 44, 0x800000, alp, 0xa000, 0);
 #endif
             }
 
             PutNumberYW(NUM_NORMAL, mc_header_buf[file_no].game.hour, 0xff, pos_y + 91, 1.0f, 1.0f, 0x808080, alp, 0xa000, 2, 1);
-            PutStringYW(8, 108, 306, pos_y + 91, 0x808080, alp, 0xa000, 0);
+            PutStringYW(IGMSG_SV_PNT_MSG, 108, 306, pos_y + 91, 0x808080, alp, 0xa000, 0);
             PutNumberYW(NUM_NORMAL, mc_header_buf[file_no].game.minute, 325, pos_y + 91, 1.0f, 1.0f, 0x808080, alp, 0xa000, 2, 1);
-            PutStringYW(8, 108, 376, pos_y + 91, 0x808080, alp, 0xa000, 0);
+            PutStringYW(IGMSG_SV_PNT_MSG, 108, 376, pos_y + 91, 0x808080, alp, 0xa000, 0);
             PutNumberYW(NUM_NORMAL, mc_header_buf[file_no].game.sec, 395, pos_y + 91, 1.0f, 1.0f, 0x808080, alp, 0xa000, 2, 1);
 
             switch(end_showzo)
@@ -2350,22 +2473,22 @@ static void DspSpInfo(u_char file_no, u_char pos_y, u_char alp, u_char type)
             {
                 SetSprFile(LOAD_ADDRESS_35);
 
-#ifdef BUILD_EU_VERSION
-                PutSpriteYW(SP_R042 + sv_pht, SP_R042 + sv_pht, 471.0f, pos_y + 50, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
-                PutSpriteYW(SV_PHT_V01, SV_PHT_H04, 468.0f, pos_y + 47, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
-#else
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
                 PutSpriteYW(SP_R042 + sv_pht, SP_R042 + sv_pht, 459.0f, pos_y + 50, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
                 PutSpriteYW(SV_PHT_V01, SV_PHT_H04, 456.0f, pos_y + 47, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#elif defined(BUILD_EU_VERSION)
+                PutSpriteYW(SP_R042 + sv_pht, SP_R042 + sv_pht, 471.0f, pos_y + 50, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+                PutSpriteYW(SV_PHT_V01, SV_PHT_H04, 468.0f, pos_y + 47, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
 #endif
             }
         }
 
         if (mc_header_buf[file_no].game.clear_flg != 0)
         {
-#ifdef BUILD_EU_VERSION
-            PutSpriteYW(SV_PHT_V01R, SV_PHT_H04R, 468.0f, pos_y + 47, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
-#else
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
             PutSpriteYW(SV_PHT_V01R, SV_PHT_H04R, 456.0f, pos_y + 47, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#elif defined(BUILD_EU_VERSION)
+            PutSpriteYW(SV_PHT_V01R, SV_PHT_H04R, 468.0f, pos_y + 47, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
 #endif
         }
     }
@@ -2376,6 +2499,10 @@ static void DspSpFile2(u_char file_no, u_char pos_y, u_char alp, u_char type)
     CmnWindow(28, 0, pos_y, alp, 0x80);
 
     PutSpriteYW(OA_LD_FNT2_SLSH, OA_LD_FNT2_SLSH, -7.0f, pos_y + 2, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+
+#if defined(BUILD_JP_VERSION)
+    PutSpriteYW(OA_LD_FNT2_MAI, OA_LD_FNT2_MAI, 2.0f, pos_y, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+#endif
 }
 
 static void DspSpInfo2(u_char csr_no, u_char pos_y, u_char alp, u_char type)
@@ -2394,10 +2521,10 @@ static void DspSpInfo2(u_char csr_no, u_char pos_y, u_char alp, u_char type)
         PutSpriteYW(OA_LD_OUT_SIR + mc_header_buf[no].game.room_no, OA_LD_OUT_SIR + mc_header_buf[no].game.room_no, 313.0f, pos_y + 1, 0.0f, 0x808080, alp, 0.25f, 0.25f, 0, 0xff, 1, 0, 0);
     break;
     case 3:
-        PutStringYW(8, 107, 271, pos_y + 47, 0x808080, alp, 0xa000, 0);
+        PutStringYW(IGMSG_SV_PNT_MSG, 107, 271, pos_y + 47, 0x808080, alp, 0xa000, 0);
     break;
     case 9:
-        PutStringYW(8, 107, 271, pos_y + 47, 0x808080, alp, 0xa000, 0);
+        PutStringYW(IGMSG_SV_PNT_MSG, 107, 271, pos_y + 47, 0x808080, alp, 0xa000, 0);
     break;
     case 0xff:
         PutSpriteYW(OA_LD_FNT2_NEW, OA_LD_FNT2_NEW, 0.0f, pos_y, 0.0f, 0x808080, alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
@@ -2526,7 +2653,7 @@ char AlbmSlct(u_char csr3, u_char step, u_char alp_max, u_char ini)
         return -1;
     }
 
-    PolySquareYW(80.0f, 54.0f, 0x1e0, 0x100, 0, back_alp * 0.5f, 1.0f, 1.0f, 0x5000, 0, 0, 0);
+    VER_POLY_SQUARE_YW(80.0f, 54.0f, 0x1e0, 0x100, 0, back_alp * 0.5f, 1.0f, 1.0f, 0x5000, 0, 0);
 
     for (i = 0; i < 6; i++)
     {
@@ -2547,11 +2674,7 @@ static void OpenBook(int i, BOOK *book)
     u_char alp;
     u_char rgb;
 
-#ifdef BUILD_EU_VERSION
-    no = i + 714;
-#else
-    no = i + 713;
-#endif
+    no = OA_LD_OUT_SIR + i;
 
     CopySprDToSpr(&ds, &spr_dat[no]);
 
@@ -2589,6 +2712,21 @@ static void OpenBook(int i, BOOK *book)
     ds.tex1 = SCE_GS_SET_TEX1_1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR_MIPMAP_LINEAR, 0, 0, 0);
 
     DispSprD(&ds);
+
+#if defined(BUILD_JP_VERSION)
+    no = OA_LD_DGN_SIR + i;
+
+    CopySprDToSpr(&ds, &spr_dat[no]);
+
+    ds.alpha = book->ttl;
+
+    ds.pri = 0x1000;
+    ds.z = 0x0fffffff - ds.pri;
+
+    ds.tex1 = SCE_GS_SET_TEX1_1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR_MIPMAP_LINEAR, 0, 0, 0);
+
+    DispSprD(&ds);
+#endif
 }
 
 static void SpMsgWin(u_char alpha)
@@ -2602,10 +2740,12 @@ static void SpSideBar(short int pos_x, short int pos_y, u_char alpha)
     PutSpriteYW(SV_LNZ_SCRBAR_BASE_D, SV_LNZ_SCRBAR_BASE_D, pos_x, pos_y, 0.0f, 0x808080, alpha, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
     PutSpriteYW(SV_LNZ_SCRBAR_BASE_M, SV_LNZ_SCRBAR_BASE_M, pos_x, pos_y, 0.0f, 0x808080, alpha, 1.0f, 26.4f, 0, 0xff, 1, 0, 0);
 
-#ifdef BUILD_EU_VERSION
-    SideBar(3, 3, 282, 0, 662, alpha, 0, 0);
-#else
+#if defined(BUILD_JP_VERSION)
+    SideBar(3, 3, 282, 0, 652, alpha, 0, 0);
+#elif defined(BUILD_US_VERSION)
     SideBar(3, 3, 282, 0, 661, alpha, 0, 0);
+#elif defined(BUILD_EU_VERSION)
+    SideBar(3, 3, 282, 0, 662, alpha, 0, 0);
 #endif
 
     SpTrFlsh(pos_x, pos_y, alpha);
@@ -2751,21 +2891,28 @@ char AlbumModeInGameOver()
             // do nothing ...
         break;
         case 1:
-            if (albm_mode.in_album != 0) {
+            if (albm_mode.in_album != 0)
+            {
                 album_save_dat[1] = mc_album_save;
                 albm_mode.type[1] = mc_album_type;
+
                 MemAlbmInit2(1, mc_photo_num, mc_album_type, mc_ctrl.port + 1, mc_ctrl.sel_file + 1);
+
                 albm_mode.load_id = AlbmDesignLoadInGame(0, albm_mode.type[0]);
                 albm_mode.load_id = AlbmDesignLoadInGame(1, mc_album_type);
                 albm_mode.load_id = VER_LOAD_REQ_LANG(PL_ALBM_PK2, LOAD_ADDRESS_33);
                 albm_mode.step = ALBM_MODE_PRE;
-
-            } else {
+            }
+            else
+            {
                 PhotoDataExchange();
+
                 albm_mode.type[0] = 5;
                 album_save_dat[1] = mc_album_save;
                 albm_mode.type[1] = mc_album_type;
+
                 MemAlbmInit(0, 0xff, mc_photo_num, 0xff, mc_album_type, 0xff, mc_ctrl.port + 1, 0xff, (u_char)(mc_ctrl.sel_file + 1));
+
                 albm_mode.load_id = AlbmDesignLoadInGame(0, 5);
                 albm_mode.load_id = AlbmDesignLoadInGame(1, mc_album_type);
                 albm_mode.load_id = VER_LOAD_REQ_LANG(PL_ALBM_PK2, LOAD_ADDRESS_33);
@@ -2798,7 +2945,24 @@ char AlbumModeInGameOver()
                 albm_mode.load_id = AlbmDesignLoadInGame(1, 5);
                 albm_mode.load_id = VER_LOAD_REQ_LANG(PL_ALBM_PK2, LOAD_ADDRESS_33);
                 albm_mode.step = ALBM_MODE_PRE;
-            } else {
+            }
+            else
+            {
+#if defined(BUILD_JP_VERSION)
+                mcInit(2, (u_int *)MC_WORK_ADDRESS, 0);
+
+                albm_mode.type[0] = 0x5;
+                albm_mode.type[1] = 0x5;
+
+                PhotoDataExchange();
+
+                MemAlbmInit(0, 0xff, 0, 0xff, 0, 0xff, 0, 0xff, 0);
+                NewAlbumInit(1);
+
+                mc_album_save = album_save_dat[1];
+
+                albm_mode.step = ALBM_MODE_DATA_SAVE;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
                 albm_mode.type[0] = 5;
 
                 PhotoDataExchange();
@@ -2813,6 +2977,7 @@ char AlbumModeInGameOver()
                 albm_mode.load_id = AlbmDesignLoadInGame(1, 5);
                 albm_mode.step = ALBM_MODE_PRE;
                 albm_mode.load_id = VER_LOAD_REQ_LANG(PL_ALBM_PK2, LOAD_ADDRESS_33);
+#endif
             }
         break;
         }
@@ -2935,7 +3100,7 @@ char AlbumModeInGameOver()
     case ALBM_MODE_OUT:
         if (albm_mode.load_id == -1)
         {
-            ingame_wrk.stts&= ~0x20;
+            ingame_wrk.stts &= ~0x20;
 
             InitialDmaBuffer();
 
@@ -2949,10 +3114,14 @@ char AlbumModeInGameOver()
 
 int SavePointLightJudge()
 {
+#if defined(BUILD_JP_VERSION)
+    return EnemyUseJudge(0) == 0;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     if (EnemyUseJudge(0) != 0)
     {
         return 0;
     }
 
     return ev_wrk.btl_lock < 1;
+#endif
 }

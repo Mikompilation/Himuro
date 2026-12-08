@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 86.07178656267592,
+    "fuzzy_match_percent": 88.17128262869541,
     "total_code": "1165232",
-    "matched_code": "1002936",
-    "matched_code_percent": 86.07178656267592,
+    "matched_code": "1027400",
+    "matched_code_percent": 88.17128262869541,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 2987,
-    "matched_functions_percent": 88.0082498526812,
+    "matched_functions": 3019,
+    "matched_functions_percent": 88.9510901591043,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -23137,9 +23137,14 @@
     {
       "name": "ingame/menu/sp_menu",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "24464",
+        "matched_code": "24464",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 32,
+        "matched_functions": 32,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -23147,14 +23152,17 @@
         {
           "name": ".text",
           "size": "24512",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -23162,161 +23170,193 @@
         {
           "name": "SavePointMenuInit",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SavePointMenuOpen",
           "size": "44",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SavePointLightJudge",
           "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SavePointMenuOpenInit",
           "size": "268",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SavePointMenuMain",
           "size": "3912",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SavePointMenuModeSlct",
           "size": "1320",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "AlbmDesignLoadInGame",
           "size": "220",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoDataExchange",
           "size": "108",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SavePointMenuModeSlctDisp",
           "size": "2240",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SavePointMenuAlbum",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SavePointMenuSave",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SaveConte",
           "size": "2008",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspMemSavePoint",
           "size": "2116",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspSavePoint",
           "size": "164",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspSpInfo",
           "size": "1840",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspSpInfo2",
           "size": "996",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "WarningMsg",
           "size": "568",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetSvpNo",
           "size": "176",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SaveCamChk",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspSpLenz",
           "size": "1064",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SpMsgWin",
           "size": "48",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspSpData",
           "size": "808",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspSpCate",
           "size": "488",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspSaveTitle",
           "size": "828",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SpSideBar",
           "size": "380",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspSpFile",
           "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DspSpFile2",
           "size": "248",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "AlbmSlct",
           "size": "1192",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "OpenBook",
           "size": "572",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SpTrFlsh",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "AlbumModeInGameOverInit",
           "size": "52",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "AlbumModeInGameOver",
           "size": "2380",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -25944,14 +25984,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 86.07178656267592,
+        "fuzzy_match_percent": 88.17128262869541,
         "total_code": "1165232",
-        "matched_code": "1002936",
-        "matched_code_percent": 86.07178656267592,
+        "matched_code": "1027400",
+        "matched_code_percent": 88.17128262869541,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 2987,
-        "matched_functions_percent": 88.0082498526812,
+        "matched_functions": 3019,
+        "matched_functions_percent": 88.9510901591043,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

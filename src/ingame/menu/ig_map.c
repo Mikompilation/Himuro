@@ -64,8 +64,6 @@ static FLSH_CORE flsh[3];
 
 static MAP_CTRL map;
 
-#define MAP_SVP_POS_N (int)(sizeof(map_svp_pos) / sizeof(MAP_SVP_POS))
-
 #if defined(BUILD_JP_VERSION)
 #define PAD_ACTION_CONFIRM PAD_CIRCLE
 #define PAD_ACTION_CANCEL PAD_CROSS
