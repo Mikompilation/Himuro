@@ -7,33 +7,33 @@
 #include "graphics/scene/scene.h"
 #include "graphics/scene/fod.h"
 
-typedef struct { // 0x20
-	/* 0x00 */ FOD_EFF_DATA eff_data;
-	/* 0x10 */ u_int eff_flg;
-	/* 0x14 */ int eff_no;
-	/* 0x18 */ int param_num;
-	/* 0x1c */ char *eff_name;
+typedef struct {
+    FOD_EFF_DATA eff_data;
+    u_int eff_flg;
+    int eff_no;
+    int param_num;
+    char *eff_name;
 } SCN_EFF_CTRL;
 
 typedef struct {
-	SgLIGHT light_tmp[36];
-	SCENE_FOG fog_tmp;
-	sceVu0FVECTOR amb_tmp[6];
-	u_int mode;
-	u_int init;
-	u_int load_status;
-	int scene_no;
-	int main_menu_csr;
-	int now_menu;
-	int menu_csr;
-	int l_menu_csr;
-	int l_sel_csr;
-	int effect_csr;
-	int db_flg;
-	int light_no;
-	int effect_id;
-	int loop_flg;
-	int ene_mdl_no;
+    SgLIGHT light_tmp[36];
+    SCENE_FOG fog_tmp;
+    sceVu0FVECTOR amb_tmp[6];
+    u_int mode;
+    u_int init;
+    u_int load_status;
+    int scene_no;
+    int main_menu_csr;
+    int now_menu;
+    int menu_csr;
+    int l_menu_csr;
+    int l_sel_csr;
+    int effect_csr;
+    int db_flg;
+    int light_no;
+    int effect_id;
+    int loop_flg;
+    int ene_mdl_no;
 } SCN_TEST_WRK;
 
 extern SCN_TEST_WRK scn_test_wrk;

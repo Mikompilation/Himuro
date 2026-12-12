@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 93.27756189325387,
+    "fuzzy_match_percent": 94.9774808793442,
     "total_code": "1165232",
-    "matched_code": "1086900",
-    "matched_code_percent": 93.27756189325387,
+    "matched_code": "1106708",
+    "matched_code_percent": 94.9774808793442,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3183,
-    "matched_functions_percent": 93.78314672952268,
+    "matched_functions": 3219,
+    "matched_functions_percent": 94.84384207424867,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -24633,9 +24633,14 @@
     {
       "name": "outgame/scn_test",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "19808",
+        "matched_code": "19808",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 36,
+        "matched_functions": 36,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -24643,14 +24648,17 @@
         {
           "name": ".text",
           "size": "19872",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -24658,181 +24666,217 @@
         {
           "name": "SceneTestCtrl",
           "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestInit",
           "size": "200",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestMain",
           "size": "132",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestSelect",
           "size": "476",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestPlay",
           "size": "256",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestMenu",
           "size": "212",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ScnLRCtrl",
           "size": "124",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestSetDefEffect",
           "size": "320",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestLoad",
           "size": "512",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestDraw",
           "size": "632",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestLoopManage",
           "size": "460",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ScnTestMdlLoadReq",
           "size": "376",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ScnTestMdlLoadWait",
           "size": "412",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestMainMenu",
           "size": "452",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ScnUDCtrl",
           "size": "124",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneFileSaveBin",
           "size": "600",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestLightSelect",
           "size": "452",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestLightData",
           "size": "1216",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ScnValueCtrl",
           "size": "192",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ScnDispPrintVector",
           "size": "196",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestAmbient",
           "size": "764",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "RotVectorY",
           "size": "180",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestPadCamera",
           "size": "728",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestCameraMode",
           "size": "236",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestFogData",
           "size": "936",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestEffect",
           "size": "568",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ScnValueCtrlI",
           "size": "160",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestEffectData",
           "size": "2176",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ScnValueCtrlC",
           "size": "216",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestEneEffect",
           "size": "620",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestEneEffFire",
           "size": "1016",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestEneEffPDeform",
           "size": "1164",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestEneEffOthers",
           "size": "792",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestEffectTest",
           "size": "672",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneTestVibrate",
           "size": "608",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SceneFileSaveText",
           "size": "1540",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26204,14 +26248,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 93.27756189325387,
+        "fuzzy_match_percent": 94.9774808793442,
         "total_code": "1165232",
-        "matched_code": "1086900",
-        "matched_code_percent": 93.27756189325387,
+        "matched_code": "1106708",
+        "matched_code_percent": 94.9774808793442,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3183,
-        "matched_functions_percent": 93.78314672952268,
+        "matched_functions": 3219,
+        "matched_functions_percent": 94.84384207424867,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

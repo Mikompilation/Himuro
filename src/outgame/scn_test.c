@@ -7,13 +7,19 @@
 // newlib/libm/math/wf_fmod.c
 float fmodf(float x, float y);
 
+// gcc/src/newlib/libm/math/sf_cos.c
+float cosf(float x);
+
+// gcc/src/newlib/libm/math/wf_sqrt.c
+float sqrtf(float x);
+
 #include "sce/sifdev.h"
 #include "sce/libvu0.h"
 
 #include "os/eeiop/adpcm/ea_scene.h"
 #include "os/eeiop/cdvd/eecdvd.h"
 #include "outgame/outgame.h"
-// #include "os/pad.h" // VibrateRequest, VibrateRequest1, VibrateRequest2
+// #include "os/pad.h"
 #include "main/glob.h"
 #include "ingame/ig_init.h"
 #include "graphics/motion/mdlwork.h"
@@ -26,9 +32,9 @@ float fmodf(float x, float y);
 #include "graphics/graph2d/effect_obj.h"
 #include "graphics/graph2d/effect_oth.h"
 #include "graphics/graph2d/g2d_debug.h"
-#include "graphics/graph2d/g2d_main.h" // gra2dDraw
+#include "graphics/graph2d/g2d_main.h"
 #include "graphics/graph2d/message.h"
-// #include "graphics/graph2d/tim2.h" // SetETIM2File
+// #include "graphics/graph2d/tim2.h"
 #include "graphics/graph3d/gra3d.h"
 #include "graphics/graph3d/libsg.h"
 #include "graphics/graph3d/load3d.h"
@@ -60,7 +66,7 @@ static char *scene_name[100] = {
     NULL,
     NULL,
 };
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
 static char *scene_name_staff[5] = {
     "900e movie", "900f movie", "900g movie", "900s movie", "900i movie"
 };
@@ -215,7 +221,9 @@ void SceneTestSelect()
     SetASCIIString(70.0f, 70.0f, str_title);
     SetASCIIString(118.0f, 340.0f, str_press);
 
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
+    sprintf(str_scene_no, "SCENE No. %s", scene_name[scn_test_wrk.scene_no]);
+#elif defined(BUILD_EU_VERSION)
     if (scn_test_wrk.scene_no == 96)
     {
         sprintf(str_scene_no,"SCENE No. %s", scene_name_staff[sys_wrk.language]);
@@ -224,8 +232,6 @@ void SceneTestSelect()
     {
         sprintf(str_scene_no,"SCENE No. %s", scene_name[scn_test_wrk.scene_no]);
     }
-#else
-    sprintf(str_scene_no, "SCENE No. %s", scene_name[scn_test_wrk.scene_no]);
 #endif
     SetASCIIString(94.0f, 150.0f, str_scene_no);
 }
@@ -378,6 +384,7 @@ int SceneTestLoad()
 
         ret = 1;
     }
+
     return ret;
 }
 
@@ -678,7 +685,7 @@ void SceneTestLightData()
     }
     else if (ScnValueCtrl(&cone_deg, 90.0f, 1.0f, 0.1f, 10.0f) == 1)
     {
-        cc = SgCosf(DEG2RAD(cone_deg));
+        cc = VER_COSF(DEG2RAD(cone_deg));
 
         light->intens = cc * cc;
         light->ambient[1] = cone_deg;
@@ -694,6 +701,7 @@ void SceneTestLightData()
     {
         sprintf(tmp_str, "  %s : %.3f", col_str[i], color[i]);
         SetASCIIString2(1, 48.0f, yofs + 48, 1, 0x80, 0x80, 0x80, tmp_str);
+
         yofs += 14;
     }
 
@@ -849,10 +857,10 @@ void SceneTestPadCamera()
 
     sceVu0SubVector(dir, cam->i, cam->p);
 
-    dist = SgSqrtf(dir[0] * dir[0] + dir[2] * dir[2]);
+    dist = VER_SQRTF(dir[0] * dir[0] + dir[2] * dir[2]);
 
     dir[1] = 0.0f;
-    dir[3] = 1.0f; // accel ?
+    dir[3] = 1.0f;
 
     sceVu0Normalize(dir, dir);
     sceVu0CopyVector(xz_dir, dir);
@@ -908,12 +916,14 @@ void SceneTestPadCamera()
         if (pad[0].now & 0x2000)
         {
             RotVectorY(vec, xz_dir, 0.03f);
+
             cam->i[0] = cam->p[0] + vec[0] * dist;
             cam->i[2] = cam->p[2] + vec[2] * dist;
         }
         else if (pad[0].now & 0x8000)
         {
             RotVectorY(vec, xz_dir, -0.03f);
+
             cam->i[0] = cam->p[0] + vec[0] * dist;
             cam->i[2] = cam->p[2] + vec[2] * dist;
         }
@@ -1954,18 +1964,18 @@ int ScnLRCtrl(int *csr, int max, int min)
             *csr = max - 1;
         }
     }
-#ifdef BUILD_EU_VERSION
-    else if (pad[0].one & 0x40)
-#else
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
     else if (pad[0].one & 0x20)
+#elif defined(BUILD_EU_VERSION)
+    else if (pad[0].one & 0x40)
 #endif
     {
         ret = 1;
     }
-#ifdef BUILD_EU_VERSION
-    else if (pad[0].one & 0x10)
-#else
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
     else if (pad[0].one & 0x40)
+#elif defined(BUILD_EU_VERSION)
+    else if (pad[0].one & 0x10)
 #endif
     {
         ret = -1;
