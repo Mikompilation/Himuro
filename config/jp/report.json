@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 88.25538605187637,
+    "fuzzy_match_percent": 88.48503988905213,
     "total_code": "1165232",
-    "matched_code": "1028380",
-    "matched_code_percent": 88.25538605187637,
+    "matched_code": "1031056",
+    "matched_code_percent": 88.48503988905213,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3024,
-    "matched_functions_percent": 89.09840895698291,
+    "matched_functions": 3031,
+    "matched_functions_percent": 89.30465527401296,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -23439,9 +23439,14 @@
     {
       "name": "ingame/photo/photo",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "2676",
+        "matched_code": "2676",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 7,
+        "matched_functions": 7,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -23449,14 +23454,17 @@
         {
           "name": ".text",
           "size": "2688",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -23464,36 +23472,43 @@
         {
           "name": "PhotoScoreCount",
           "size": "724",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SubjectScoreCount",
           "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SpecialPhotoMakeJudge",
           "size": "552",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "AddPhotoData",
           "size": "436",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetRecordSubject",
           "size": "672",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetSavePhotoNo",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DeletePhotoData",
           "size": "156",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -25997,14 +26012,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 88.25538605187637,
+        "fuzzy_match_percent": 88.48503988905213,
         "total_code": "1165232",
-        "matched_code": "1028380",
-        "matched_code_percent": 88.25538605187637,
+        "matched_code": "1031056",
+        "matched_code_percent": 88.48503988905213,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3024,
-        "matched_functions_percent": 89.09840895698291,
+        "matched_functions": 3031,
+        "matched_functions_percent": 89.30465527401296,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

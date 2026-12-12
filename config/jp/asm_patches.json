@@ -1,1 +1,9 @@
-{}
+{
+    "photo.c.S": {
+        "PhotoScoreCount": [
+            [152, "lui $4,%hi(ingame_wrk) # high",     "lui $2,%hi(ingame_wrk) # high"    ],
+            [153, "lbu $3,%lo(ingame_wrk)($4)",        "lbu $3,%lo(ingame_wrk)($2)"       ],
+            [156, "addiu $5,$4,%lo(ingame_wrk) # low", "addiu $5,$2,%lo(ingame_wrk) # low"]
+        ]
+    }
+}

@@ -16,9 +16,9 @@ long int PhotoScoreCount()
 {
     long int score;
     int i;
+    int j;
     float point;
     float point_2d;
-    int j;
 
     point = 0.0f;
     point_2d = 0.0f;
@@ -41,7 +41,7 @@ long int PhotoScoreCount()
 
         point += photo_wrk.ene[i].score;
 
-#ifdef MATCHING_DECOMP
+#if defined(MATCHING_DECOMP)
         {
             int ii = i;
 

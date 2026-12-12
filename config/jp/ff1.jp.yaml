@@ -190,7 +190,7 @@ segments:
           - [0xf4678,  c,   ingame/menu/ig_option]
           - [0xf7420,  c,   ingame/menu/sp_menu]
           - [0xfd3e0,  c,   ingame/map/door_conte]
-          - [0xfd7c0,  asm, ingame/photo/photo]
+          - [0xfd7c0,  c,   ingame/photo/photo]
           - [0xfe240,  asm, ingame/photo/pht_main]
           - [0xfea78,  asm, ingame/photo/pht_make]
           - [0x102928, asm, ingame/plyr/plyr_ctl]
@@ -307,7 +307,7 @@ segments:
           - { start: 0x23f138, type: .data,   vram: 0x33e138, name: ingame/menu/ig_rank           }
           - { start: 0x23f258, type: .data,   vram: 0x33e258, name: ingame/menu/ig_glst           }
           - { start: 0x23f6a8, type: .data,   vram: 0x33e6a8, name: ingame/menu/ig_map            }
-          - { start: 0x23f968, type:  data,   vram: 0x33e968, name: ingame/photo/photo            }
+          - { start: 0x23f968, type: .data,   vram: 0x33e968, name: ingame/photo/photo            }
           - { start: 0x23fa90, type:  data,   vram: 0x33ea90, name: ingame/photo/pht_make         }
           - { start: 0x240f10, type:  data,   vram: 0x33ff10, name: ingame/plyr/plyr_ctl          }
           - { start: 0x240fe0, type:  data,   vram: 0x33ffe0, name: edit/test_2d                  }
