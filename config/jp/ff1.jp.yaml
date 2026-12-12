@@ -194,7 +194,7 @@ segments:
           - [0xfe240,  c,   ingame/photo/pht_main]
           - [0xfea78,  c,   ingame/photo/pht_make]
           - [0x102928, c,   ingame/plyr/plyr_ctl]
-          - [0x10b418, asm, ingame/plyr/unit_ctl]
+          - [0x10b418, c,   ingame/plyr/unit_ctl]
           - [0x10bba0, asm, edit/test_2d]
           - [0x10bd70, asm, outgame/scn_test]
           - [0x110b10, asm, outgame/title]
@@ -504,7 +504,7 @@ segments:
           - { start: 0x255fbc, type: .lit4,   vram: 0x354fbc, name: ingame/menu/sp_menu           }
           - { start: 0x255ff0, type: .lit4,   vram: 0x354ff0, name: ingame/photo/pht_make         }
           - { start: 0x256000, type: .lit4,   vram: 0x355000, name: ingame/plyr/plyr_ctl          }
-          - { start: 0x2561e0, type:  lit4,   vram: 0x3551e0, name: ingame/plyr/unit_ctl          }
+          - { start: 0x2561e0, type: .lit4,   vram: 0x3551e0, name: ingame/plyr/unit_ctl          }
           - { start: 0x256210, type:  lit4,   vram: 0x355210, name: outgame/scn_test              }
           - { start: 0x25625c, type:  lit4,   vram: 0x35525c, name: outgame/title                 }
           - { start: 0x256264, type:  lit4,   vram: 0x355264, name: graphics/graph2d/takep_pe     }

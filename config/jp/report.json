@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 93.07331072267154,
+    "fuzzy_match_percent": 93.23808477625056,
     "total_code": "1165232",
-    "matched_code": "1084520",
-    "matched_code_percent": 93.07331072267154,
+    "matched_code": "1086440",
+    "matched_code_percent": 93.23808477625056,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3169,
-    "matched_functions_percent": 93.37065409546258,
+    "matched_functions": 3180,
+    "matched_functions_percent": 93.69475545079553,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -24469,9 +24469,14 @@
     {
       "name": "ingame/plyr/unit_ctl",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1920",
+        "matched_code": "1920",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 11,
+        "matched_functions": 11,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -24479,14 +24484,17 @@
         {
           "name": ".text",
           "size": "1928",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -24494,56 +24502,67 @@
         {
           "name": "RotLimitChk",
           "size": "72",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetTrgtRotY",
           "size": "48",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetTrgtRotFromPlyr",
           "size": "192",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetTrgtRot",
           "size": "184",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetRndSP",
           "size": "128",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ConvertRot2Dir",
           "size": "360",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "HitChkSegment2AllChk",
           "size": "192",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "OutSightChk",
           "size": "164",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "RotRngChk",
           "size": "92",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetPointHeightChk",
           "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ReqEneStop",
           "size": "336",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26174,14 +26193,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 93.07331072267154,
+        "fuzzy_match_percent": 93.23808477625056,
         "total_code": "1165232",
-        "matched_code": "1084520",
-        "matched_code_percent": 93.07331072267154,
+        "matched_code": "1086440",
+        "matched_code_percent": 93.23808477625056,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3169,
-        "matched_functions_percent": 93.37065409546258,
+        "matched_functions": 3180,
+        "matched_functions_percent": 93.69475545079553,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

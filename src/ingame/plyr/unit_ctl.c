@@ -30,7 +30,7 @@ void RotLimitChk(sceVu0FVECTOR rot)
 
 float GetTrgtRotY(sceVu0FVECTOR p0, sceVu0FVECTOR p1)
 {
-    return SgAtan2f(p1[0] - p0[0], p1[2] - p0[2]);
+    return VER_ATAN2F(p1[0] - p0[0], p1[2] - p0[2]);
 }
 
 void GetTrgtRotFromPlyr(sceVu0FVECTOR p, sceVu0FVECTOR rot, int id)
@@ -50,12 +50,12 @@ void GetTrgtRotFromPlyr(sceVu0FVECTOR p, sceVu0FVECTOR rot, int id)
     {
         dist[3] = GetDistV(p,plyr_wrk.move_box.pos);
 
-        rot[0] = SgAtan2f(dist[1], dist[3]);
+        rot[0] = VER_ATAN2F(dist[1], dist[3]);
     }
 
     if (id & 0x2)
     {
-        rot[1] = SgAtan2f(dist[0],dist[2]);
+        rot[1] = VER_ATAN2F(dist[0],dist[2]);
     }
 }
 
@@ -74,14 +74,14 @@ void GetTrgtRot(sceVu0FVECTOR p0, sceVu0FVECTOR p1, sceVu0FVECTOR rot, int id)
     {
         dist[3] = GetDistV(p0, p1);
 
-        rot[0] = SgAtan2f(-dist[1], dist[3]);
+        rot[0] = VER_ATAN2F(-dist[1], dist[3]);
 
         RotLimitChk(rot);
     }
 
     if (id & 0x2)
     {
-        rot[1] = SgAtan2f(dist[0], dist[2]);
+        rot[1] = VER_ATAN2F(dist[0], dist[2]);
 
         RotLimitChk(&rot[1]);
     }

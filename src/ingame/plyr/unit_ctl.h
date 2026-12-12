@@ -13,9 +13,8 @@ u_char HitChkSegment2AllChk(sceVu0FVECTOR f, sceVu0FVECTOR t, float deg);
 u_char OutSightChk(sceVu0FVECTOR tp, sceVu0FVECTOR vp, float rot, float sight, float dist);
 int RotRngChk(sceVu0FVECTOR vp, sceVu0FVECTOR tp, float rot, float rng);
 int GetPointHeightChk(sceVu0FVECTOR tv);
-
-// fix for `ReqEneStop` needing to be undeclared in `ev_main.c`
 #ifndef INCLUDING_FROM_EV_MAIN_C
+// fix for `ReqEneStop` needing to be undeclared in `ev_main.c`
 void ReqEneStop(u_char req, u_char except);
 #endif
 
