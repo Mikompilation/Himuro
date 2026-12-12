@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 90.03563238908646,
+    "fuzzy_match_percent": 93.07331072267154,
     "total_code": "1165232",
-    "matched_code": "1049124",
-    "matched_code_percent": 90.03563238908646,
+    "matched_code": "1084520",
+    "matched_code_percent": 93.07331072267154,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3073,
-    "matched_functions_percent": 90.54213317619329,
+    "matched_functions": 3169,
+    "matched_functions_percent": 93.37065409546258,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -23853,9 +23853,14 @@
     {
       "name": "ingame/plyr/plyr_ctl",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "35396",
+        "matched_code": "35396",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 96,
+        "matched_functions": 96,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -23863,14 +23868,17 @@
         {
           "name": ".text",
           "size": "35568",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -23878,481 +23886,577 @@
         {
           "name": "PlyrCtrlMain",
           "size": "352",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrLightSet",
           "size": "416",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrSpotLightOnChk",
           "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrBattleChk",
           "size": "208",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrTrembleChk",
           "size": "996",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrDmgChk",
           "size": "400",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrVibCtrl",
           "size": "64",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrHPdwonCtrl",
           "size": "384",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrDoorOpenChk",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrCondChk",
           "size": "332",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ShortPauseChk",
           "size": "84",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrFinderModeChk",
           "size": "340",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ClrEneSta",
           "size": "92",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrNormalCtrl",
           "size": "72",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrFinderCtrl",
           "size": "100",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrDmgCtrl",
           "size": "428",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrFinderEnd",
           "size": "48",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrMessageDisp",
           "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrSpeAnimeCtrl",
           "size": "124",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "LeverGachaChk",
           "size": "80",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ReqPlyrHPdown",
           "size": "72",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrLeverInputChk",
           "size": "252",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "FinderInSet",
           "size": "704",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "FinderEndSet",
           "size": "172",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetPlyrAnime",
           "size": "40",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrChargeCtrl",
           "size": "700",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrHeightCtrl",
           "size": "472",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrActionChk",
           "size": "40",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrNModeMoveCtrl",
           "size": "200",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrNAnimeCtrl",
           "size": "860",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrDWalkTmCtrl",
           "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrSpotMoveCtrl",
           "size": "640",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "FModeScreenEffect",
           "size": "488",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "EneFrameHitChk",
           "size": "916",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrPhotoChk",
           "size": "520",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrSubAtkChk",
           "size": "496",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrFModeMoveCtrl",
           "size": "160",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "EneHPchk",
           "size": "252",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrMoveHitChk",
           "size": "224",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrPosSet",
           "size": "248",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetFurnHintPos",
           "size": "344",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetPlyrSpotLight",
           "size": "1372",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PSAchk0",
           "size": "300",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PSAchk1",
           "size": "316",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PSAchk2",
           "size": "324",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PSAchk3",
           "size": "344",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PSAchk4",
           "size": "828",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PSAchk5",
           "size": "460",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoFlyChk",
           "size": "272",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoDmgChk",
           "size": "216",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoPointSet",
           "size": "68",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "FrameInsideChk",
           "size": "252",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "FrameInsideChkFurn",
           "size": "604",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "FrameInsideChkRare",
           "size": "784",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoDmgChkSub",
           "size": "356",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "InitPhotoWrk",
           "size": "208",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoPointChkEne",
           "size": "204",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoPointChkFurn",
           "size": "472",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoPointChkRare",
           "size": "184",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoPointCulcEne",
           "size": "1436",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoPointCulcFurn",
           "size": "348",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoPointCulcRare",
           "size": "344",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrMpRecoverChk",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrMovePadFind",
           "size": "272",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrKonwakuMove",
           "size": "36",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrMovePadV",
           "size": "700",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrMovePad",
           "size": "1452",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrHitTurnChk",
           "size": "368",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrSpecialMoveChk",
           "size": "2488",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrSpecialMoveChk2",
           "size": "576",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetMovePad",
           "size": "420",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrMoveStaChk",
           "size": "288",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetMoveSpeed",
           "size": "72",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PadInfoTmpSave",
           "size": "204",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CngPlyrRotRapid",
           "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MovePadEnableChk",
           "size": "60",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "InitSubjectWrk",
           "size": "24",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ReqPlyrSpeAnime",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetEnePowerDegree",
           "size": "1668",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ChkPhotoAble",
           "size": "244",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CulcEP",
           "size": "220",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CulcEP2",
           "size": "132",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SearchRareEne",
           "size": "400",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SearchFurnHint",
           "size": "600",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetPlyrSpd",
           "size": "212",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrNeckDirectionChk",
           "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "NeckTargetEneChk",
           "size": "300",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "NeckTargetItemChk",
           "size": "348",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "NeckTargetDoorChk",
           "size": "476",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlyrNoticeObjectChk",
           "size": "184",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ReqPlayerStop",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlayerWarpReq",
           "size": "48",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlayerWarpCtrl",
           "size": "456",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlayerWarpRoomLoadReq",
           "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ShutterChanceChk",
           "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PlayerWarpReq2",
           "size": "112",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26070,14 +26174,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 90.03563238908646,
+        "fuzzy_match_percent": 93.07331072267154,
         "total_code": "1165232",
-        "matched_code": "1049124",
-        "matched_code_percent": 90.03563238908646,
+        "matched_code": "1084520",
+        "matched_code_percent": 93.07331072267154,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3073,
-        "matched_functions_percent": 90.54213317619329,
+        "matched_functions": 3169,
+        "matched_functions_percent": 93.37065409546258,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

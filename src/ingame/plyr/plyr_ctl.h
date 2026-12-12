@@ -56,7 +56,9 @@ void PlyrHeightCtrl(sceVu0FVECTOR tv);
 void PlyrNormalCtrl();
 void PlyrSpotMoveCtrl();
 void PlyrFinderCtrl();
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 void PlyrCamRotCngChk();
+#endif
 void EneHPchk();
 void FModeScreenEffect();
 void PlyrDmgCtrl();

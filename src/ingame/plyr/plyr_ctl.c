@@ -3,6 +3,9 @@
 #include "enums.h"
 #include "plyr_ctl.h"
 
+// gcc/src/newlib/libm/math/sf_sin.c
+float sinf(float x);
+
 #include "sce/libvu0.h"
 
 #include "os/eeiop/eese.h"
@@ -80,9 +83,26 @@ static u_char dmg_step = 0;
 static u_char avoid_chk;
 static u_short hp_down_deg;
 
+#if defined(BUILD_JP_VERSION)
+#define PAD_ACTION_1 PAD_TRIANGLE
+#define PAD_ACTION_2 PAD_R1
+#define PAD_ACTION_3 PAD_CIRCLE
+#define PAD_ACTION_4 PAD_CROSS
+#elif defined(BUILD_US_VERSION)
+#define PAD_ACTION_1 PAD_CIRCLE
+#define PAD_ACTION_2 PAD_R1
+#define PAD_ACTION_3 PAD_CROSS
+#define PAD_ACTION_4 PAD_SQUARE
+#elif defined(BUILD_EU_VERSION)
+#define PAD_ACTION_1 PAD_CIRCLE
+#define PAD_ACTION_2 PAD_R1
+#define PAD_ACTION_3 PAD_CROSS
+#define PAD_ACTION_4 PAD_SQUARE
+#endif
+
 void PlyrCtrlMain()
 {
-    if (dbg_wrk.high_speed_mode != 0 && *key_now[6] != 0)
+    if (dbg_wrk.high_speed_mode != 0 && PAD_BTN_HELD(PAD_ACTION_4))
     {
         plyr_wrk.spd = 27.5f;
     }
@@ -322,23 +342,31 @@ void PlyrFinderModeChk()
 
     if (plyr_wrk.mode == PMODE_NORMAL)
     {
+#if defined(BUILD_JP_VERSION)
+        if (opt_wrk.key_type == 0 || opt_wrk.key_type == 1)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (opt_wrk.key_type == 0 || opt_wrk.key_type == 1 || opt_wrk.key_type == 4 || opt_wrk.key_type == 5)
+#endif
         {
-            pad_finder = *key_now[7];
+            pad_finder = *key_now[PAD_ACTION_1];
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             if (pad_finder != 0 && pad[0].push[5] < 7)
             {
                 pad_finder = 0;
             }
+#endif
         }
         else
         {
-            pad_finder = *key_now[10];
+            pad_finder = *key_now[PAD_ACTION_2];
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             if (pad_finder != 0 && pad[0].push[9] < 7)
             {
                 pad_finder = 0;
             }
+#endif
         }
 
         if (
@@ -353,12 +381,16 @@ void PlyrFinderModeChk()
     }
     else if (plyr_wrk.mode == PMODE_FINDER && (plyr_wrk.sta & 0x1000) == 0)
     {
+#if defined(BUILD_JP_VERSION)
+        if (opt_wrk.key_type == 0 || opt_wrk.key_type == 1)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (opt_wrk.key_type == 0 || opt_wrk.key_type == 1 || opt_wrk.key_type == 4 || opt_wrk.key_type == 5)
+#endif
         {
-            pad_finder = *key_now[7];
-            pad_finder_bk = *key_bak[7];
-#ifdef BUILD_EU_VERSION
+            pad_finder = *key_now[PAD_ACTION_1];
+            pad_finder_bk = *key_bak[PAD_ACTION_1];
 
+#if defined(BUILD_EU_VERSION)
             if (pad_finder != 0 && pad[0].push[5] < 7)
             {
                 pad_finder = 0;
@@ -367,10 +399,10 @@ void PlyrFinderModeChk()
         }
         else
         {
-            pad_finder = *key_now[10];
-            pad_finder_bk = *key_bak[10];
-#ifdef BUILD_EU_VERSION
+            pad_finder = *key_now[PAD_ACTION_2];
+            pad_finder_bk = *key_bak[PAD_ACTION_2];
 
+#if defined(BUILD_EU_VERSION)
             if (pad_finder != 0 && pad[0].push[9] < 7)
             {
                 pad_finder = 0;
@@ -380,9 +412,14 @@ void PlyrFinderModeChk()
 
         if (plyr_wrk.cond != 1)
         {
+#if defined(BUILD_JP_VERSION)
+            if (pad_finder == 1 || PAD_BTN_PRESSED(PAD_CROSS) || (pad_finder_bk > 19 && pad_finder == 0))
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             if (pad_finder == 1 || (pad_finder_bk > 19 && pad_finder == 0))
+#endif
             {
                 FinderEndSet();
+
                 plyr_wrk.mode = PMODE_FINDER_END;
             }
         }
@@ -727,17 +764,20 @@ void PlyrFinderCtrl()
     EneFrameHitChk();
     PlyrPhotoChk();
     PlyrSubAtkChk();
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     PlyrCamRotCngChk();
+#endif
     PlyrFModeMoveCtrl();
     PlyrDWalkTmCtrl();
     EneHPchk();
 }
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 void PlyrCamRotCngChk()
 {
     if (
-        *key_now[4] == 1 &&
-#ifdef BUILD_EU_VERSION
+        PAD_BTN_PRESSED(PAD_TRIANGLE) &&
+#if defined(BUILD_EU_VERSION)
         plyr_wrk.cond != 1 &&
 #endif
         (plyr_wrk.sta & (0x8000000 | 0x1000 | 0x400)) == 0
@@ -748,6 +788,7 @@ void PlyrCamRotCngChk()
         plyr_wrk.move_box.rspd[1] = DEG2RAD(6.0f);
     }
 }
+#endif
 
 void EneHPchk()
 {
@@ -1303,7 +1344,7 @@ void SetPlyrSpotLight(u_char id)
     SPOT_WRK ts1;
     sceVu0FVECTOR tv;
     sceVu0FVECTOR rv;
-    u_char i;
+    u_char i = 0;
 
     if (id != 0)
     {
@@ -1387,8 +1428,6 @@ void SetPlyrSpotLight(u_char id)
             ts0.diffuse[1] = 0.20999999f;
             ts0.diffuse[2] = 0.2f;
             ts0.diffuse[3] = 255.0f;
-
-            ts0.diffuse[2] += 0.0f; // HACK: fixes stack
 
             ts1.diffuse[0] = 0.176f;
             ts1.diffuse[1] = 0.168f;
@@ -1482,7 +1521,7 @@ void PlyrSubAtkChk()
     u_char hit = 0xff;
     int sub_se_tbl[4] = { 13, 24, 9, 24 };
 
-    if (*key_now[8] == 1 && cam_custom_wrk.set_sub != 0xff && poss_item[5] != 0)
+    if (PAD_BTN_PRESSED(PAD_L1) && cam_custom_wrk.set_sub != 0xff && poss_item[5] != 0)
     {
         if (plyr_wrk.cond != 1)
         {
@@ -1529,7 +1568,7 @@ void PlyrSubAtkChk()
         }
         else if (cam_custom_wrk.set_spe == 1)
         {
-            if (*key_now[9] != 0 || *key_now[11] != 0)
+            if (PAD_BTN_HELD(PAD_L2) || PAD_BTN_HELD(PAD_R2))
             {
                 if (plyr_wrk.cond != 1)
                 {
@@ -1692,7 +1731,7 @@ void PSAchk4(u_char id)
     sceVu0FVECTOR rv;
     ENE_WRK *ew;
     float dist[2]; float x;
-    float rot;    /* s0 16 */
+    float rot;
     u_char i;
     u_char j;
     u_char trgt;
@@ -1725,7 +1764,7 @@ void PSAchk4(u_char id)
     {
         ew = &ene_wrk[trgt];
 
-        rot = SgAtan2f(-15.0f, 224.0f / SgSinf(camera.fov * 0.5f));
+        rot = VER_ATAN2F(-15.0f, 224.0f / VER_SINF(camera.fov * 0.5f));
 
         GetTrgtRot(camera.p, ew->mpos.p0, tr, 3);
 
@@ -1862,27 +1901,31 @@ void PSAchk5()
 void PlyrPhotoChk()
 {
     u_short pad_shutter;
-    int se_no;
 
     pad_shutter = 0;
 
     if (no_photo_tm != 0)
     {
-        no_photo_tm -= 1;
+        no_photo_tm--;
 
         return;
     }
 
-    if (opt_wrk.key_type < 2 || opt_wrk.key_type == 4 || opt_wrk.key_type == 5)
+
+#if defined(BUILD_JP_VERSION)
+    if (opt_wrk.key_type == 0 || opt_wrk.key_type == 1)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+    if (opt_wrk.key_type == 0 || opt_wrk.key_type == 1 || opt_wrk.key_type == 4 || opt_wrk.key_type == 5)
+#endif
     {
-        pad_shutter = *key_now[10];
+        pad_shutter = *key_now[PAD_ACTION_2];
     }
     else
     {
-        pad_shutter = *key_now[7];
+        pad_shutter = *key_now[PAD_ACTION_1];
     }
 
-    if (*key_now[5] != 1 && pad_shutter != 1)
+    if (PAD_BTN_NOT_PRESSED(PAD_ACTION_3) && pad_shutter != 1)
     {
         return;
     }
@@ -1896,6 +1939,7 @@ void PlyrPhotoChk()
         PhotoDmgChk();
         PhotoPointSet();
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (plyr_wrk.sta & 0x8000000)
         {
             plyr_wrk.move_box.rspd[0] = 0.0f;
@@ -1906,6 +1950,7 @@ void PlyrPhotoChk()
             plyr_wrk.sta &= ~0x8000000;
             plyr_wrk.move_box.loop = 0;
         }
+#endif
 
         switch(plyr_wrk.charge_num)
         {
@@ -2952,7 +2997,7 @@ void PlyrFModeMoveCtrl()
 
 void PlyrActionChk()
 {
-    if (*key_now[5] == 1)
+    if (PAD_BTN_PRESSED(PAD_ACTION_3))
     {
         DoorCheckOn(0);
     }
@@ -2971,7 +3016,11 @@ void PlyrNModeMoveCtrl()
         {
             PlyrKonwakuMove(mb, tv);
         }
+#if defined(BUILD_JP_VERSION)
+        else if (opt_wrk.key_type == 1 || opt_wrk.key_type == 3)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         else if (opt_wrk.key_type == 1 || opt_wrk.key_type == 3 || opt_wrk.key_type == 5 || opt_wrk.key_type == 7)
+#endif
         {
             PlyrMovePadV(mb, tv);
         }
@@ -2998,7 +3047,11 @@ void PlyrHitTurnChk(MOVE_BOX *mb, sceVu0FVECTOR tv)
 {
     float rot;
 
-    if (opt_wrk.key_type == 1 || opt_wrk.key_type == 3 || opt_wrk.key_type == 5 || opt_wrk.key_type == 7)
+#if defined(BUILD_JP_VERSION)
+        if (opt_wrk.key_type == 1 || opt_wrk.key_type == 3)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+        if (opt_wrk.key_type == 1 || opt_wrk.key_type == 3 || opt_wrk.key_type == 5 || opt_wrk.key_type == 7)
+#endif
     {
         return;
     }
@@ -3008,7 +3061,7 @@ void PlyrHitTurnChk(MOVE_BOX *mb, sceVu0FVECTOR tv)
         return;
     }
 
-    rot = SgAtan2f(tv[0], tv[2]) - plyr_wrk.move_box.rot[1];
+    rot = VER_ATAN2F(tv[0], tv[2]) - plyr_wrk.move_box.rot[1];
 
     RotLimitChk(&rot);
 
@@ -3821,7 +3874,7 @@ void GetMoveSpeed(sceVu0FVECTOR tv)
             tv[2] = plyr_wrk.spd;
         }
 
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
         if ((plyr_wrk.mvsta & 0xfff0) == 0)
         {
             tv[2] *= sys_wrk.move_conv;
@@ -3985,12 +4038,12 @@ void PlyrMovePadFind(MOVE_BOX *mb, sceVu0FVECTOR tv)
     {
         plyr_wrk.mvsta |= 0x4;
 
-#ifdef BUILD_EU_VERSION
-        tv[0] = wrk->spd * sys_wrk.move_conv * SgSinf(rot);
-        tv[2] = wrk->spd * sys_wrk.move_conv * SgCosf(rot);
-#else
-        tv[0] = wrk->spd * SgSinf(rot);
-        tv[2] = wrk->spd * SgCosf(rot);
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
+        tv[0] = wrk->spd * VER_SINF(rot);
+        tv[2] = wrk->spd * VER_COSF(rot);
+#elif defined(BUILD_EU_VERSION)
+        tv[0] = wrk->spd * sys_wrk.move_conv * VER_SINF(rot);
+        tv[2] = wrk->spd * sys_wrk.move_conv * VER_COSF(rot);
 #endif
 
         RotFvector(mb->rot, tv);
@@ -4039,18 +4092,22 @@ float GetMovePad(u_char id)
     }
     else if (id == 0)
     {
+#if defined(BUILD_JP_VERSION)
+        if (opt_wrk.key_type == 1 || opt_wrk.key_type == 3)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (opt_wrk.key_type == 1 || opt_wrk.key_type == 3 || opt_wrk.key_type == 5 || opt_wrk.key_type == 7)
+#endif
         {
-            if (*key_now[0] != 0)
+            if (PAD_BTN_HELD(PAD_DPAD_UP))
             {
                 dir = 4;
             }
-            else if (*key_now[1] != 0)
+            else if (PAD_BTN_HELD(PAD_DPAD_DOWN))
             {
                 dir = 0;
             }
 
-            if (*key_now[2] != 0)
+            if (PAD_BTN_HELD(PAD_DPAD_LEFT))
             {
                 if (dir == 0xff)
                 {
@@ -4061,7 +4118,7 @@ float GetMovePad(u_char id)
                     dir = (dir + 2) / 2;
                 }
             }
-            else if (*key_now[3] != 0)
+            else if (PAD_BTN_HELD(PAD_DPAD_RIGHT))
             {
                 if (dir == 0xff)
                 {
@@ -4166,8 +4223,8 @@ u_char PlyrMoveStaChk(float pad_chk)
     psta = 0;
 
     if (
-        (plyr_wrk.mvsta & (0x8 | 0x4 | 0x2 | 0x1) && *key_now[6] != 0) ||
-        ((plyr_wrk.mvsta & (0x8 | 0x4 | 0x2 | 0x1)) == 0 && *key_now[6] == 1)
+        (plyr_wrk.mvsta & (0x8 | 0x4 | 0x2 | 0x1) && PAD_BTN_HELD(PAD_ACTION_4)) ||
+        ((plyr_wrk.mvsta & (0x8 | 0x4 | 0x2 | 0x1)) == 0 && PAD_BTN_PRESSED(PAD_ACTION_4))
     )
     {
         psta = 1;
@@ -4213,7 +4270,7 @@ u_int PlyrLeverInputChk()
 
     result = 0;
 
-    if (*key_now[0] != 0 || *key_now[1] != 0 || *key_now[3] != 0 || *key_now[2] != 0)
+    if (PAD_BTN_HELD(0) || PAD_BTN_HELD(1) || PAD_BTN_HELD(3) || PAD_BTN_HELD(2))
     {
         result = 1;
     }

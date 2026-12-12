@@ -4,6 +4,9 @@
 #include "enums.h"
 #include "pht_make.h"
 
+// gcc/src/newlib/libm/math/sf_sin.c
+float sinf(float x);
+
 #include "ee/kernel.h"
 #include "sce/libgraph.h"
 

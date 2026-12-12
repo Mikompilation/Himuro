@@ -193,7 +193,7 @@ segments:
           - [0xfd7c0,  c,   ingame/photo/photo]
           - [0xfe240,  c,   ingame/photo/pht_main]
           - [0xfea78,  c,   ingame/photo/pht_make]
-          - [0x102928, asm, ingame/plyr/plyr_ctl]
+          - [0x102928, c,   ingame/plyr/plyr_ctl]
           - [0x10b418, asm, ingame/plyr/unit_ctl]
           - [0x10bba0, asm, edit/test_2d]
           - [0x10bd70, asm, outgame/scn_test]
@@ -309,7 +309,7 @@ segments:
           - { start: 0x23f6a8, type: .data,   vram: 0x33e6a8, name: ingame/menu/ig_map            }
           - { start: 0x23f968, type: .data,   vram: 0x33e968, name: ingame/photo/photo            }
           - { start: 0x23fa90, type: .data,   vram: 0x33ea90, name: ingame/photo/pht_make         }
-          - { start: 0x240f10, type:  data,   vram: 0x33ff10, name: ingame/plyr/plyr_ctl          }
+          - { start: 0x240f10, type: .data,   vram: 0x33ff10, name: ingame/plyr/plyr_ctl          }
           - { start: 0x240fe0, type:  data,   vram: 0x33ffe0, name: edit/test_2d                  }
           - { start: 0x241220, type:  data,   vram: 0x340220, name: outgame/scn_test              }
           - { start: 0x242b40, type:  data,   vram: 0x341b40, name: outgame/title                 }
@@ -423,7 +423,7 @@ segments:
           - { start: 0x2510a0, type: .rodata, vram: 0x3500a0, name: ingame/map/door_conte         }
           - { start: 0x2510c0, type: .rodata, vram: 0x3500c0, name: ingame/photo/pht_main         }
           - { start: 0x2510f0, type: .rodata, vram: 0x3500f0, name: ingame/photo/pht_make         }
-          - { start: 0x2512c0, type:  rodata, vram: 0x3502c0, name: ingame/plyr/plyr_ctl          }
+          - { start: 0x2512c0, type: .rodata, vram: 0x3502c0, name: ingame/plyr/plyr_ctl          }
           - { start: 0x2514d0, type:  rodata, vram: 0x3504d0, name: outgame/scn_test              }
           - { start: 0x251f80, type:  rodata, vram: 0x350f80, name: outgame/title                 }
           - { start: 0x252130, type:  rodata, vram: 0x351130, name: graphics/graph2d/takep_pe     }
@@ -503,7 +503,7 @@ segments:
           - { start: 0x255f88, type: .lit4,   vram: 0x354f88, name: ingame/menu/ig_option         }
           - { start: 0x255fbc, type: .lit4,   vram: 0x354fbc, name: ingame/menu/sp_menu           }
           - { start: 0x255ff0, type: .lit4,   vram: 0x354ff0, name: ingame/photo/pht_make         }
-          - { start: 0x256000, type:  lit4,   vram: 0x355000, name: ingame/plyr/plyr_ctl          }
+          - { start: 0x256000, type: .lit4,   vram: 0x355000, name: ingame/plyr/plyr_ctl          }
           - { start: 0x2561e0, type:  lit4,   vram: 0x3551e0, name: ingame/plyr/unit_ctl          }
           - { start: 0x256210, type:  lit4,   vram: 0x355210, name: outgame/scn_test              }
           - { start: 0x25625c, type:  lit4,   vram: 0x35525c, name: outgame/title                 }
@@ -593,7 +593,7 @@ segments:
           - { start: 0x257198, type: .sdata,  vram: 0x356198, name: ingame/map/door_conte         }
           - { start: 0x2571a0, type: .sdata,  vram: 0x3561a0, name: ingame/photo/pht_main         }
           - { start: 0x2571c0, type: .sdata,  vram: 0x3561c0, name: ingame/photo/pht_make         }
-          - { start: 0x257200, type:  sdata,  vram: 0x356200, name: ingame/plyr/plyr_ctl          }
+          - { start: 0x257200, type: .sdata,  vram: 0x356200, name: ingame/plyr/plyr_ctl          }
           - { start: 0x2572b0, type:  sdata,  vram: 0x3562b0, name: outgame/scn_test              }
           - { start: 0x257640, type:  sdata,  vram: 0x356640, name: outgame/title                 }
           - { start: 0x257668, type:  sdata,  vram: 0x356668, name: graphics/graph2d/takep_pe     }
@@ -663,7 +663,7 @@ segments:
           - { start: 0x257800, type: .sbss,   vram: 0x356b28, name: ingame/menu/sp_menu           }
           - { start: 0x257800, type: .sbss,   vram: 0x356b44, name: ingame/photo/pht_main         }
           - { start: 0x257800, type: .sbss,   vram: 0x356b4c, name: ingame/photo/pht_make         }
-          - { start: 0x257800, type:  sbss,   vram: 0x356b4e, name: ingame/plyr/plyr_ctl          }
+          - { start: 0x257800, type: .sbss,   vram: 0x356b4e, name: ingame/plyr/plyr_ctl          }
           - { start: 0x257800, type:  sbss,   vram: 0x356b54, name: outgame/scn_test              }
           - { start: 0x257800, type:  sbss,   vram: 0x356b60, name: outgame/title                 }
           - { start: 0x257800, type:  sbss,   vram: 0x356b84, name: graphics/graph2d/takep_pe     }
