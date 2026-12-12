@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 93.23808477625056,
+    "fuzzy_match_percent": 93.27756189325387,
     "total_code": "1165232",
-    "matched_code": "1086440",
-    "matched_code_percent": 93.23808477625056,
+    "matched_code": "1086900",
+    "matched_code_percent": 93.27756189325387,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3180,
-    "matched_functions_percent": 93.69475545079553,
+    "matched_functions": 3183,
+    "matched_functions_percent": 93.78314672952268,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -24575,9 +24575,14 @@
     {
       "name": "edit/test_2d",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "460",
+        "matched_code": "460",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 3,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -24585,14 +24590,17 @@
         {
           "name": ".text",
           "size": "464",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -24600,16 +24608,19 @@
         {
           "name": "LayoutTestInit",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "LayoutTestMain",
           "size": "64",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "LayoutTestDisp",
           "size": "384",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26193,14 +26204,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 93.23808477625056,
+        "fuzzy_match_percent": 93.27756189325387,
         "total_code": "1165232",
-        "matched_code": "1086440",
-        "matched_code_percent": 93.23808477625056,
+        "matched_code": "1086900",
+        "matched_code_percent": 93.27756189325387,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3180,
-        "matched_functions_percent": 93.69475545079553,
+        "matched_functions": 3183,
+        "matched_functions_percent": 93.78314672952268,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

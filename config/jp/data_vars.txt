@@ -1773,3 +1773,7 @@ hintdat                        = 0x33ea90; // type:SPRT_DAT numel:97 nosize
 hintreadat                     = 0x33f6b0; // type:SPRT_DAT numel:51 nosize
 pazene_load_tbl                = 0x33fd10; // type:int numel:48 nosize
 phtdat                         = 0x33fdd0; // type:SPRT_DAT numel:10 static
+
+// edit/test_2d.c
+test_tex0                      = 0x33ffe0; // type:SPRT_DAT numel:5 nosize
+test_tex1                      = 0x340080; // type:SPRT_DAT numel:13 nosize

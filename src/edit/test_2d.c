@@ -22,9 +22,10 @@ void LayoutTestInit()
 void LayoutTestMain()
 {
     SetSprFile(LOAD_ADDRESS_52);
+
     LayoutTestDisp();
 
-    if (*key_now[5] != 0)
+    if (PAD_BTN_HELD(PAD_CROSS))
     {
         OutGameModeChange(OUTGAME_MODE_TITLE);
     }
@@ -34,30 +35,37 @@ void LayoutTestDisp()
 {
     DISP_SPRT ds;
 
-    CopySprDToSpr(&ds,test_tex0);
+    CopySprDToSpr(&ds, test_tex0);
     DispSprD(&ds);
+
     CopySprDToSpr(&ds, &test_tex0[1]);
     DispSprD(&ds);
+
     CopySprDToSpr(&ds, &test_tex0[2]);
 
     ds.att |= 1;
 
     DispSprD(&ds);
+
     CopySprDToSpr(&ds, &test_tex0[3]);
 
     ds.att |= 2;
 
     DispSprD(&ds);
+
     CopySprDToSpr(&ds, &test_tex0[4]);
 
     ds.att |= 3;
 
     DispSprD(&ds);
+
     CopySprDToSpr(&ds, test_tex1);
     DispSprD(&ds);
+
     CopySprDToSpr(&ds, &test_tex1[1]);
     DispSprD(&ds);
-    NumberDisp(0xeb,0x140,100,0,0xff,0xff,0xff,0x80,0,5,0);
-    NumberDisp(0xeb,0x140,0x96,0,0xff,0xff,0xff,0x80,0,5,1);
-    NumberDisp(0xeb,0x140,200,0,0xff,0xff,0xff,0x80,0,5,2);
+
+    NumberDisp(235, 320, 100, 0, 0xff, 0xff, 0xff, 0x80, 0, 5, 0);
+    NumberDisp(235, 320, 150, 0, 0xff, 0xff, 0xff, 0x80, 0, 5, 1);
+    NumberDisp(235, 320, 200, 0, 0xff, 0xff, 0xff, 0x80, 0, 5, 2);
 }
