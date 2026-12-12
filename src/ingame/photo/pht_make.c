@@ -22,11 +22,10 @@
 #include "ingame/menu/ig_menu.h"
 #include "ingame/menu/ig_rank.h"
 #include "ingame/photo/photo.h"
-// #include "ingame/plyr/plyr_ctl.h" // FModeScreenEffect
+// #include "ingame/plyr/plyr_ctl.h"
 #include "main/glob.h"
-
 #define INCLUDING_FROM_PHT_MAKE_C
-#include "ingame/map/furn_ctl.h" // SetFurnAttrEve
+#include "ingame/map/furn_ctl.h"
 #undef INCLUDING_FROM_PHT_MAKE_C
 
 #include "data/hintdat.h" // SPRT_DAT hintdat[];
@@ -913,13 +912,12 @@ int DispPhotoFrame1(int fl)
     static int flash_fr = 0;
     static int fl_cnt = 0;
     u_char a;
-    int i;
-    int j;
-    int x;
-    int y;
+    int i = 0;
+    int j = 0;
+    int x = 0;
+    int y = 0;
     int ret;
-    int one; // not in STAB, fix a stack swap
-    int pri; // not in STAB, fix a stack swap
+    int pri = 0; // not in STAB, fix a stack swap
     u_int xx; // not in STAB, fix a stack swap
 
     x = 128;
@@ -1049,8 +1047,8 @@ int DispPhotoFrame1(int fl)
 
         if (fl == 1 && fl_cnt > 0)
         {
-            i = SgSinf((int)(fl_cnt * 90 / flash_fr) * PI / 180.0f) * 160.0f;
-            j = SgSinf((int)(fl_cnt * 90 / flash_fr) * PI / 180.0f) * 56.0f;
+            i = VER_SINF((int)(fl_cnt * 90 / flash_fr) * PI / 180.0f) * 160.0f;
+            j = VER_SINF((int)(fl_cnt * 90 / flash_fr) * PI / 180.0f) * 56.0f;
 
             SubBlur(1, j, 1.0f, 180.0f, 320.0f, 112.0f);
             SubContrast2(i, i);
@@ -1058,8 +1056,6 @@ int DispPhotoFrame1(int fl)
             fl_cnt--;
         }
     }}
-
-    one = 1; // HACK: fixes a stack swap
 
     if (fl == 2 && hint_3d != 0)
     {
@@ -1087,13 +1083,13 @@ int DispPhotoFrame1(int fl)
         ds.z = 0xfffffff - ds.pri;
 
         ds.x = -0.5f;
-        ds.y = (sys_wrk.count + 1 & one) * 0.5f + -1.0f;
+        ds.y = (sys_wrk.count + 1 & 1) * 0.5f + -1.0f;
 
         ds.scw = 1.0f;
         ds.sch = 2.0f;
 
         ds.csx = -0.5f;
-        ds.csy = (sys_wrk.count + 1 & one) * 0.5f + -1.0f;
+        ds.csy = (sys_wrk.count + 1 & 1) * 0.5f + -1.0f;
 
         ds.alpha = alp1;
 
@@ -1140,13 +1136,13 @@ int DispPhotoFrame1(int fl)
         ds.z = 0xfffffff - ds.pri;
 
         ds.x = -0.5f;
-        ds.y = (sys_wrk.count + 1 & one) * 0.5f + -1.0f;
+        ds.y = (sys_wrk.count + 1 & 1) * 0.5f + -1.0f;
 
         ds.scw = 1.0f;
         ds.sch = 2.0f;
 
         ds.csx = -0.5f;
-        ds.csy = (sys_wrk.count + 1 & one) * 0.5f + -1.0f;
+        ds.csy = (sys_wrk.count + 1 & 1) * 0.5f + -1.0f;
 
         ds.r = 0x40;
         ds.g = 0x40;
@@ -1205,7 +1201,7 @@ int DispPhotoFrame1(int fl)
 
             szw = 384.0f;
             szh = 256.0f;
-            szhc = (sys_wrk.count & one) * 0.5f;
+            szhc = (sys_wrk.count & 1) * 0.5f;
 
             pri = 0x3c0; // HACK: fixes a stack swap
             xx = x; // HACK: fixes a stack swap
@@ -1919,7 +1915,6 @@ void SetNegaFilter(int type)
     }
 }
 
-void SetFurnAttrEve(int id, u_short flg, int on_flg);
 void PhotoMake()
 {
     int num2;
@@ -2007,11 +2002,19 @@ void PhotoMake()
                         pfile_wrk.pic[pfile_wrk.pic_num - 1].subject[0][1],
                         pfile_wrk.pic[pfile_wrk.pic_num - 1].msn_no);
 
+#if defined(BUILD_JP_VERSION)
+                    num = GetStrLength(sd.str);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
                     num = GetStrWidth(sd.str);
+#endif
 
                     CopyStrDToStr(&ds, &sd);
 
+#if defined(BUILD_JP_VERSION)
+                    ds.pos_x = 320 - num * 12;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
                     ds.pos_x = 320 - num / 2;
+#endif
                     ds.pos_y = 360;
 
                     ds.r = 0x80;
@@ -2062,12 +2065,19 @@ void PhotoMake()
                         pfile_wrk.pic[pfile_wrk.pic_num - 1].subject[0][0],
                         pfile_wrk.pic[pfile_wrk.pic_num - 1].subject[0][1],
                         pfile_wrk.pic[pfile_wrk.pic_num - 1].msn_no);
-
+#if defined(BUILD_JP_VERSION)
+                    num = GetStrLength(sd.str);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
                     num = GetStrWidth(sd.str);
+#endif
 
                     CopyStrDToStr(&ds, &sd);
 
+#if defined(BUILD_JP_VERSION)
+                    ds.pos_x = 320 - num * 12;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
                     ds.pos_x = 320 - num / 2;
+#endif
                     ds.pos_y = 360;
 
                     ds.r = 0x80;
@@ -2312,7 +2322,6 @@ void PhotoMakeSave2()
 
         switch (photo_wrk.mode)
         {
-
         case 8:
             RankingChkMem(pfile_wrk.pic[pfile_wrk.pic_num - 1]);
 

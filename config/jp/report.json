@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 88.66491823087591,
+    "fuzzy_match_percent": 90.03563238908646,
     "total_code": "1165232",
-    "matched_code": "1033152",
-    "matched_code_percent": 88.66491823087591,
+    "matched_code": "1049124",
+    "matched_code_percent": 90.03563238908646,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3034,
-    "matched_functions_percent": 89.39304655274013,
+    "matched_functions": 3073,
+    "matched_functions_percent": 90.54213317619329,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -23579,9 +23579,14 @@
     {
       "name": "ingame/photo/pht_make",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "15972",
+        "matched_code": "15972",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 39,
+        "matched_functions": 39,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -23589,14 +23594,17 @@
         {
           "name": ".text",
           "size": "16048",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -23604,196 +23612,235 @@
         {
           "name": "InitPhotoMake",
           "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CopyScreenToBuffer",
           "size": "416",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawPhotoBuffer",
           "size": "1136",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CompressData",
           "size": "256",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "UncompressData",
           "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "TakePhotoFromScreen",
           "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MakeSPhotoFromWorkArea",
           "size": "124",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MakeSPhotoFromCompress",
           "size": "148",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawSPhotoFromSmallPhotoArea",
           "size": "92",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawSPhotoFromSmallPhotoAreaAD",
           "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawSPhotoFromSmallPhotoArea2",
           "size": "84",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawSPhotoFromSmallPhotoArea2AD",
           "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CompPhotoFromWorkArea",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawPhotoFromWorkArea",
           "size": "92",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawPhotoFromCompress",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "UncompressPhoto",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "UncompressPhotoAD",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawPhotoFromPhotoWrk",
           "size": "68",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CopyPhoto",
           "size": "60",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CopySPhoto",
           "size": "60",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawPhotoHinttex",
           "size": "220",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawPhotoHinttex2",
           "size": "1216",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawPhotoEffect",
           "size": "660",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawPhotoFilter",
           "size": "280",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DispPhotoFrame0",
           "size": "512",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DispPhotoFrame00",
           "size": "576",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DispPhotoFrame1",
           "size": "2744",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DispPhotoFrame2",
           "size": "880",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DispPhotoFrame2_2",
           "size": "940",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetNegaFilter",
           "size": "1108",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DispPhotoFrame2_3",
           "size": "1376",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoMake",
           "size": "1448",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoMake_EneDead",
           "size": "756",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoMakeSaveInit",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "DrawPicture",
           "size": "52",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CopyPicture",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ReqSavePicture",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoMakeSave",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoMakeSave2",
           "size": "180",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26023,14 +26070,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 88.66491823087591,
+        "fuzzy_match_percent": 90.03563238908646,
         "total_code": "1165232",
-        "matched_code": "1033152",
-        "matched_code_percent": 88.66491823087591,
+        "matched_code": "1049124",
+        "matched_code_percent": 90.03563238908646,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3034,
-        "matched_functions_percent": 89.39304655274013,
+        "matched_functions": 3073,
+        "matched_functions_percent": 90.54213317619329,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

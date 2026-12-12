@@ -1767,3 +1767,9 @@ glist_order                    = 0x33e258; // type:GLIST_ORDER numel:109 nosize 
 // ingame/menu/ig_map.c
 map_door_pos                   = 0x33e6d8; // type:MAP_DOOR_POS numel:77 nosize
 map_svp_pos                    = 0x33e940; // type:MAP_SVP_POS numel:5 nosize
+
+// ingame/photo/pht_make.c
+hintdat                        = 0x33ea90; // type:SPRT_DAT numel:97 nosize
+hintreadat                     = 0x33f6b0; // type:SPRT_DAT numel:51 nosize
+pazene_load_tbl                = 0x33fd10; // type:int numel:48 nosize
+phtdat                         = 0x33fdd0; // type:SPRT_DAT numel:10 static
