@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 88.48503988905213,
+    "fuzzy_match_percent": 88.66491823087591,
     "total_code": "1165232",
-    "matched_code": "1031056",
-    "matched_code_percent": 88.48503988905213,
+    "matched_code": "1033152",
+    "matched_code_percent": 88.66491823087591,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3031,
-    "matched_functions_percent": 89.30465527401296,
+    "matched_functions": 3034,
+    "matched_functions_percent": 89.39304655274013,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -23521,9 +23521,14 @@
     {
       "name": "ingame/photo/pht_main",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "2096",
+        "matched_code": "2096",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 3,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -23531,14 +23536,17 @@
         {
           "name": ".text",
           "size": "2104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -23546,16 +23554,19 @@
         {
           "name": "PhotoCtrlInit",
           "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "InitPazEneTexLoad",
           "size": "56",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "PhotoCtrl",
           "size": "2012",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26012,14 +26023,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 88.48503988905213,
+        "fuzzy_match_percent": 88.66491823087591,
         "total_code": "1165232",
-        "matched_code": "1031056",
-        "matched_code_percent": 88.48503988905213,
+        "matched_code": "1033152",
+        "matched_code_percent": 88.66491823087591,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3031,
-        "matched_functions_percent": 89.30465527401296,
+        "matched_functions": 3034,
+        "matched_functions_percent": 89.39304655274013,
         "complete_data_percent": 100.0,
         "total_units": 154
       }
