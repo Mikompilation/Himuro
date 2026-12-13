@@ -201,7 +201,7 @@ segments:
           - [0x113888, c,   graphics/graph2d/takep_pe]
           - [0x114680, c,   mc/mc]
           - [0x114680, c,   mc/mc_main]
-          - [0x116500, asm, mc/mc_acs]
+          - [0x116500, c,   mc/mc_acs]
           - [0x116e58, asm, mc/mc_album]
           - [0x117990, asm, mc/mc_exec]
           - [0x118d60, asm, mc/mc_start]
@@ -316,7 +316,7 @@ segments:
           - { start: 0x242f30, type: .data,   vram: 0x341f30, name: graphics/graph2d/takep_pe     }
           - { start: 0x242ff0, type: .data,   vram: 0x341ff0, name: mc/mc                         }
           - { start: 0x243140, type: .data,   vram: 0x342140, name: mc/mc_main                    }
-          - { start: 0x243e20, type:  data,   vram: 0x342e20, name: mc/mc_acs                     }
+          - { start: 0x243e20, type: .data,   vram: 0x342e20, name: mc/mc_acs                     }
           - { start: 0x243e48, type:  data,   vram: 0x342e48, name: mc/mc_start                   }
           - { start: 0x243e68, type:  data,   vram: 0x342e68, name: mc/mc_icon                    }
           - { start: 0x243e80, type:  data,   vram: 0x342e80, name: outgame/btl_mode/btl_menu     }
@@ -428,7 +428,7 @@ segments:
           - { start: 0x251f80, type: .rodata, vram: 0x350f80, name: outgame/title                 }
           - { start: 0x252130, type: .rodata, vram: 0x351130, name: graphics/graph2d/takep_pe     }
           - { start: 0x252150, type: .rodata, vram: 0x351150, name: mc/mc_main                    }
-          - { start: 0x2523c0, type:  rodata, vram: 0x3513c0, name: mc/mc_acs                     }
+          - { start: 0x2523c0, type: .rodata, vram: 0x3513c0, name: mc/mc_acs                     }
           - { start: 0x252400, type:  rodata, vram: 0x351400, name: mc/mc_album                   }
           - { start: 0x252560, type:  rodata, vram: 0x351560, name: mc/mc_exec                    }
           - { start: 0x252648, type:  rodata, vram: 0x351648, name: mc/mc_icon                    }

@@ -299,12 +299,14 @@ char mcSyncNB()
                 if (mc_ctrl.card[0].format == 1 && mc_ctrl.card[0].type == 2)
                 {
                     mc_ctrl.acs.sta = 0;
+
                     break;
                 }
 
                 if (--mc_ctrl.acs.retry_cnt < 1)
                 {
                     mcSyncErrWork(cmd, result);
+
                     return 2;
                 }
             }
