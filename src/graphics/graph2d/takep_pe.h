@@ -3,8 +3,7 @@
 
 #include "typedefs.h"
 
-typedef enum
-{
+typedef enum {
     ST_WAIT1 = 0,
     ST_GO_AROUND = 1,
     ST_WAIT2 = 2,

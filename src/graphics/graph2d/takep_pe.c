@@ -2,6 +2,9 @@
 #include "typedefs.h"
 #include "takep_pe.h"
 
+// gcc/src/newlib/libm/math/wf_sqrt.c
+float sqrtf(float x);
+
 #include "sce/libvu0.h"
 #include "ee/eestruct.h"
 
@@ -10,9 +13,9 @@
 #include "graphics/graph2d/tim2.h"
 #include "graphics/graph2d/tim2_new.h"
 
-sceVu0IVECTOR particle_eff_col = {100, 100, 200, 0};
-sceVu0FVECTOR l_eye_pos = {23087.0f, -687.0f, 12135.0f, 0.0f};
-sceVu0FVECTOR r_eye_pos = {23104.0f, -687.0f, 12103.0f, 0.0f};
+sceVu0IVECTOR particle_eff_col = { 100, 100, 200, 0 };
+sceVu0FVECTOR l_eye_pos = { 23087.0f, -687.0f, 12135.0f, 0.0f };
+sceVu0FVECTOR r_eye_pos = { 23104.0f, -687.0f, 12103.0f, 0.0f };
 PARTICLE_EFF_OBJ dummy_pe_obj = {0};
 
 static int pe_active_time;
@@ -39,7 +42,7 @@ void GetBetweenABVecUnitLen(sceVu0FVECTOR out_a2bv, sceVu0FVECTOR out_unit_a2bv,
 
     if (out_len != NULL)
     {
-        *out_len = SgSqrtf(sceVu0InnerProduct(out_a2bv, out_a2bv));
+        *out_len = VER_SQRTF(sceVu0InnerProduct(out_a2bv, out_a2bv));
     }
 
     if (out_unit_a2bv != NULL)
@@ -118,7 +121,7 @@ int SetPEObjPos(PARTICLE_EFF_OBJ *obj)
 
     sceVu0ScaleVector(c2sv_move, obj->c2sv_unit, scale);
 
-    SgSqrtf(c2sv_move[0] * c2sv_move[0] + c2sv_move[1] * c2sv_move[1] + c2sv_move[2] * c2sv_move[2]);
+    VER_SQRTF(c2sv_move[0] * c2sv_move[0] + c2sv_move[1] * c2sv_move[1] + c2sv_move[2] * c2sv_move[2]);
 
     sceVu0AddVector(obj->pos, c2sv_move, obj->c2ov_move);
 
@@ -187,7 +190,7 @@ void InitPEObj(PARTICLE_EFF_OBJ *obj, sceVu0FVECTOR ov, sceVu0FVECTOR sv, sceVu0
 
     sceVu0ScaleVector(o2cv, o2gv_unit, inner * o2slen);
 
-    obj->c2olen = SgSqrtf(sceVu0InnerProduct(o2cv, o2cv));
+    obj->c2olen = VER_SQRTF(sceVu0InnerProduct(o2cv, o2cv));
 
     sceVu0AddVector(cv, ov, o2cv);
     sceVu0CopyVector(obj->c2ov_move, cv);
@@ -435,9 +438,9 @@ void SetParticleEffect() {
     start_pktaddr = (u_int)&pbuf[ndpkt];
 
     pbuf[ndpkt].ul64[0] = SCE_GIF_SET_TAG(1, SCE_GS_FALSE, SCE_GS_FALSE, 0, SCE_GIF_PACKED, 3);
-    pbuf[ndpkt++].ul64[1] = 0 \
-        | SCE_GS_TEX0_1     << (4 * 0) \
-        | SCE_GS_TEX0_2     << (4 * 1) \
+    pbuf[ndpkt++].ul64[1] = 0
+        | SCE_GS_TEX0_1     << (4 * 0)
+        | SCE_GS_TEX0_2     << (4 * 1)
         | SCE_GIF_PACKED_AD << (4 * 2);
 
     pbuf[ndpkt++].ul64[0] = effdat[46].tex0;
@@ -524,9 +527,9 @@ void EyeLightCtrl() {
         qd = (Q_WORDDATA *)start_pktaddr;
 
         qd->ul64[0] = SCE_GIF_SET_TAG(1, SCE_GS_FALSE, SCE_GS_FALSE, 0, SCE_GIF_PACKED, 3);
-        qd->ul64[1] = 0 \
-            | SCE_GS_TEX0_1     << (4 * 0) \
-            | SCE_GS_TEX0_2     << (4 * 1) \
+        qd->ul64[1] = 0
+            | SCE_GS_TEX0_1     << (4 * 0)
+            | SCE_GS_TEX0_2     << (4 * 1)
             | SCE_GIF_PACKED_AD << (4 * 2);
         qd++;
 
@@ -541,12 +544,12 @@ void EyeLightCtrl() {
         qd++;
 
         qd->ul64[0] = SCE_GIF_SET_TAG(2, SCE_GS_TRUE, SCE_GS_TRUE, SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 1, 0, 1, 0, 0), SCE_GIF_PACKED, 6);
-        qd->ul64[1] = 0 \
-            | SCE_GS_UV    << (4 * 0) \
-            | SCE_GS_RGBAQ << (4 * 1) \
-            | SCE_GS_XYZ2  << (4 * 2) \
-            | SCE_GS_UV    << (4 * 3) \
-            | SCE_GS_RGBAQ << (4 * 4) \
+        qd->ul64[1] = 0
+            | SCE_GS_UV    << (4 * 0)
+            | SCE_GS_RGBAQ << (4 * 1)
+            | SCE_GS_XYZ2  << (4 * 2)
+            | SCE_GS_UV    << (4 * 3)
+            | SCE_GS_RGBAQ << (4 * 4)
             | SCE_GS_XYZ2  << (4 * 5);
         qd++;
 

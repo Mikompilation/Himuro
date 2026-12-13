@@ -198,7 +198,7 @@ segments:
           - [0x10bba0, c,   edit/test_2d]
           - [0x10bd70, c,   outgame/scn_test]
           - [0x110b10, c,   outgame/title]
-          - [0x113888, asm, graphics/graph2d/takep_pe]
+          - [0x113888, c,   graphics/graph2d/takep_pe]
         # - [0x114680, asm, mc/mc]
           - [0x114680, asm, mc/mc_main]
           - [0x116500, asm, mc/mc_acs]
@@ -313,7 +313,7 @@ segments:
           - { start: 0x240fe0, type: .data,   vram: 0x33ffe0, name: edit/test_2d                  }
           - { start: 0x241220, type: .data,   vram: 0x340220, name: outgame/scn_test              }
           - { start: 0x242b40, type: .data,   vram: 0x341b40, name: outgame/title                 }
-          - { start: 0x242f30, type:  data,   vram: 0x341f30, name: graphics/graph2d/takep_pe     }
+          - { start: 0x242f30, type: .data,   vram: 0x341f30, name: graphics/graph2d/takep_pe     }
           - { start: 0x242ff0, type:  data,   vram: 0x341ff0, name: mc/mc                         }
           - { start: 0x243140, type:  data,   vram: 0x342140, name: mc/mc_main                    }
           - { start: 0x243e20, type:  data,   vram: 0x342e20, name: mc/mc_acs                     }
@@ -426,7 +426,7 @@ segments:
           - { start: 0x2512c0, type: .rodata, vram: 0x3502c0, name: ingame/plyr/plyr_ctl          }
           - { start: 0x2514d0, type: .rodata, vram: 0x3504d0, name: outgame/scn_test              }
           - { start: 0x251f80, type: .rodata, vram: 0x350f80, name: outgame/title                 }
-          - { start: 0x252130, type:  rodata, vram: 0x351130, name: graphics/graph2d/takep_pe     }
+          - { start: 0x252130, type: .rodata, vram: 0x351130, name: graphics/graph2d/takep_pe     }
           - { start: 0x252150, type:  rodata, vram: 0x351150, name: mc/mc_main                    }
           - { start: 0x2523c0, type:  rodata, vram: 0x3513c0, name: mc/mc_acs                     }
           - { start: 0x252400, type:  rodata, vram: 0x351400, name: mc/mc_album                   }
@@ -507,7 +507,7 @@ segments:
           - { start: 0x2561e0, type: .lit4,   vram: 0x3551e0, name: ingame/plyr/unit_ctl          }
           - { start: 0x256210, type: .lit4,   vram: 0x355210, name: outgame/scn_test              }
           - { start: 0x25625c, type: .lit4,   vram: 0x35525c, name: outgame/title                 }
-          - { start: 0x256264, type:  lit4,   vram: 0x355264, name: graphics/graph2d/takep_pe     }
+          - { start: 0x256264, type: .lit4,   vram: 0x355264, name: graphics/graph2d/takep_pe     }
           - { start: 0x25626c, type:  lit4,   vram: 0x35526c, name: mc/mc_start                   }
           - { start: 0x256270, type:  lit4,   vram: 0x355270, name: mc/mc_disp                    }
           - { start: 0x256278, type:  lit4,   vram: 0x355278, name: ingame/event/wan_soul         }
@@ -596,7 +596,7 @@ segments:
           - { start: 0x257200, type: .sdata,  vram: 0x356200, name: ingame/plyr/plyr_ctl          }
           - { start: 0x2572b0, type: .sdata,  vram: 0x3562b0, name: outgame/scn_test              }
           - { start: 0x257640, type: .sdata,  vram: 0x356640, name: outgame/title                 }
-          - { start: 0x257668, type:  sdata,  vram: 0x356668, name: graphics/graph2d/takep_pe     }
+          - { start: 0x257668, type: .sdata,  vram: 0x356668, name: graphics/graph2d/takep_pe     }
           - { start: 0x257670, type:  sdata,  vram: 0x356670, name: mc/mc                         }
           - { start: 0x257680, type:  sdata,  vram: 0x356680, name: mc/mc_main                    }
           - { start: 0x2576a8, type:  sdata,  vram: 0x3566a8, name: mc/mc_album                   }
@@ -666,7 +666,7 @@ segments:
           - { start: 0x257800, type: .sbss,   vram: 0x356b4e, name: ingame/plyr/plyr_ctl          }
           - { start: 0x257800, type: .sbss,   vram: 0x356b54, name: outgame/scn_test              }
           - { start: 0x257800, type: .sbss,   vram: 0x356b60, name: outgame/title                 }
-          - { start: 0x257800, type:  sbss,   vram: 0x356b84, name: graphics/graph2d/takep_pe     }
+          - { start: 0x257800, type: .sbss,   vram: 0x356b84, name: graphics/graph2d/takep_pe     }
           - { start: 0x257800, type:  sbss,   vram: 0x356b94, name: mc/mc_main                    }
           - { start: 0x257800, type:  sbss,   vram: 0x356ba4, name: mc/mc_album                   }
           - { start: 0x257800, type:  sbss,   vram: 0x356ba8, name: mc/mc_start                   }

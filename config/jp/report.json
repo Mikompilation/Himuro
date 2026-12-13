@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 95.97402062421904,
+    "fuzzy_match_percent": 96.27850934406196,
     "total_code": "1165232",
-    "matched_code": "1118320",
-    "matched_code_percent": 95.97402062421904,
+    "matched_code": "1121868",
+    "matched_code_percent": 96.27850934406196,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3230,
-    "matched_functions_percent": 95.16794342958161,
+    "matched_functions": 3250,
+    "matched_functions_percent": 95.75721862109606,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -24995,9 +24995,14 @@
     {
       "name": "graphics/graph2d/takep_pe",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "3548",
+        "matched_code": "3548",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 20,
+        "matched_functions": 20,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -25005,14 +25010,17 @@
         {
           "name": ".text",
           "size": "3576",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -25020,101 +25028,121 @@
         {
           "name": "GetBetweenABVecUnitLen",
           "size": "160",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetPrePEImage",
           "size": "192",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "InitPrePEImage",
           "size": "44",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetPEObjPos",
           "size": "220",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "MakeRandomVec",
           "size": "320",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "InitPEObj",
           "size": "712",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetPEObjSprSize",
           "size": "64",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetPEObjAlphaBl",
           "size": "52",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CtrlPEObj",
           "size": "236",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SortRegisterPEObj",
           "size": "116",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ParticleEffectInTakingPicture",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetPESpritePacket",
           "size": "216",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetCenterGravOfFVECTOR",
           "size": "188",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetA2BLoadVector",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CallParticleEffect",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "StopParticleEffect",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetParticleEffect",
           "size": "296",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CallEyeLight",
           "size": "36",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "StopEyeLight",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "EyeLightCtrl",
           "size": "560",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26267,14 +26295,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 95.97402062421904,
+        "fuzzy_match_percent": 96.27850934406196,
         "total_code": "1165232",
-        "matched_code": "1118320",
-        "matched_code_percent": 95.97402062421904,
+        "matched_code": "1121868",
+        "matched_code_percent": 96.27850934406196,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3230,
-        "matched_functions_percent": 95.16794342958161,
+        "matched_functions": 3250,
+        "matched_functions_percent": 95.75721862109606,
         "complete_data_percent": 100.0,
         "total_units": 154
       }
