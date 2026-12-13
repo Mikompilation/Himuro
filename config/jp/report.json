@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 94.9774808793442,
+    "fuzzy_match_percent": 95.97402062421904,
     "total_code": "1165232",
-    "matched_code": "1106708",
-    "matched_code_percent": 94.9774808793442,
+    "matched_code": "1118320",
+    "matched_code_percent": 95.97402062421904,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3219,
-    "matched_functions_percent": 94.84384207424867,
+    "matched_functions": 3230,
+    "matched_functions_percent": 95.16794342958161,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -24889,9 +24889,14 @@
     {
       "name": "outgame/title",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "11612",
+        "matched_code": "11612",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 11,
+        "matched_functions": 11,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -24899,14 +24904,17 @@
         {
           "name": ".text",
           "size": "11640",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -24914,56 +24922,67 @@
         {
           "name": "TitleCtrl",
           "size": "4716",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "TitleWaitMode",
           "size": "372",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "TitleStartSlctYW",
           "size": "1580",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "TitleStartSlct",
           "size": "1440",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "LoadGameInit",
           "size": "100",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "TitleSelectModeYW",
           "size": "1224",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "TitleSelectMode",
           "size": "832",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "TitleSelectDifficultyYW",
           "size": "1036",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "AlbmDesignLoad",
           "size": "220",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "NewGameInit",
           "size": "84",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "TitleLoadCtrl",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26248,14 +26267,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 94.9774808793442,
+        "fuzzy_match_percent": 95.97402062421904,
         "total_code": "1165232",
-        "matched_code": "1106708",
-        "matched_code_percent": 94.9774808793442,
+        "matched_code": "1118320",
+        "matched_code_percent": 95.97402062421904,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3219,
-        "matched_functions_percent": 94.84384207424867,
+        "matched_functions": 3230,
+        "matched_functions_percent": 95.16794342958161,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

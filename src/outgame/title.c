@@ -4,15 +4,17 @@
 #include "enums.h"
 #include "title.h"
 
+// gcc/src/newlib/libm/math/s_sin.c
+double sin(double x);
+
 // #include <cstdlib.h>
 // RAND_MAX = (2**31-1)
 #define RAND_MAX 2147483647
 
 #include "ee/eestruct.h"
 #include "ee/kernel.h"
-
 #include "sce/libgraph.h"
-#ifdef BUID_EU_VERSION
+#if defined(BUILD_EU_VERSION)
 #include "sce/libdma.h"
 #endif
 
@@ -20,7 +22,7 @@
 #include "main/gamemain.h"
 #include "mc/mc_at.h"
 #include "mc/mc_main.h"
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
 #include "os/system.h"
 #endif
 #include "os/eeiop/eese.h"
@@ -48,9 +50,9 @@
 
 static int AlbmDesignLoad(u_char side, u_char type);
 
-#include "data/title_sprt.h" // data 342c90 */ SPRT_DAT title_sprt[11];
-#include "data/font_sprt.h" // data 342df0 */ SPRT_DAT font_sprt[20];
-#ifdef BUILD_EU_VERSION
+#include "data/title_sprt.h" // SPRT_DAT title_sprt[11];
+#include "data/font_sprt.h" // SPRT_DAT font_sprt[20];
+#if defined(BUILD_EU_VERSION)
 #include "data/logotex.h" // static SPRT_DAT logotex[];
 #endif
 TITLE_WRK title_wrk = {0};
@@ -59,12 +61,25 @@ int opening_movie_type = 0;
 
 static TTL_DSP_WRK ttl_dsp;
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 static OUT_DITHER_STR out_dither;
-#ifdef BUILD_EU_VERSION
+#endif
+#if defined(BUILD_EU_VERSION)
 static TITLE_SYS title_sys;
 #endif
 
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_JP_VERSION)
+#define PAD_ACTION_1 PAD_CIRCLE
+#define PAD_ACTION_2 PAD_CROSS
+#elif defined(BUILD_US_VERSION)
+#define PAD_ACTION_1 PAD_CROSS
+#define PAD_ACTION_2 PAD_TRIANGLE
+#elif defined(BUILD_EU_VERSION)
+#define PAD_ACTION_1 PAD_CROSS
+#define PAD_ACTION_2 PAD_TRIANGLE
+#endif
+
+#if defined(BUILD_EU_VERSION)
 void ChangeTVMode(int mode)
 {
     if (sys_wrk.pal_disp_mode == mode)
@@ -135,12 +150,13 @@ void TitleCtrl()
 
         title_wrk.load_id = VER_LOAD_REQ_LANG(TITLE_PK2, LOAD_ADDRESS_06);
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         InitOutDither();
         MakeOutDither();
+#endif
 
         title_wrk.mode = TITLE_WAIT;
     break;
-
     case TITLE_WAIT:
         if (IsLoadEnd(title_wrk.load_id) == 0)
         {
@@ -153,15 +169,20 @@ void TitleCtrl()
         ttl_dsp.timer = 0;
         title_wrk.mode = TITLE_TITLE_WAIT;
         title_cnt = 0;
+    // case fall-through
     case TITLE_TITLE_WAIT:
         title_wrk.mode = TITLE_TITLE_WAIT2;
 
-        EAdpcmFadeOut(0x3c);
+        EAdpcmFadeOut(60);
+    // case fall-through
     case TITLE_TITLE_WAIT2:
         SetSprFile(LOAD_ADDRESS_06);
 
         TitleWaitMode();
+
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         DispOutDither();
+#endif
 
         if (IsEndAdpcmFadeOut() != 0)
         {
@@ -176,12 +197,15 @@ void TitleCtrl()
 
         SetSprFile(LOAD_ADDRESS_06);
         TitleWaitMode();
+
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         DispOutDither();
+#endif
 
         if (title_cnt >= 60*46 && title_wrk.mode != TITLE_TITLE_SEL_INIT)
         {
             title_wrk.mode = TITLE_MOVIE_STEP1;
-            EAdpcmFadeOut(0x3c);
+            EAdpcmFadeOut(60);
         }
     break;
     case TITLE_MOVIE_STEP1:
@@ -235,6 +259,7 @@ void TitleCtrl()
 
         title_wrk.csr = 0;
         title_wrk.mode = TITLE_TITLE_SEL;
+    // case fall-through
     case TITLE_TITLE_SEL_BGMREQ:
         if (IsEndAdpcmFadeOut() != 0)
         {
@@ -246,6 +271,7 @@ void TitleCtrl()
     case TITLE_TITLE_SEL_INIT:
         title_wrk.csr = 1;
         title_wrk.mode = TITLE_TITLE_SEL;
+    // case fall-through
     case TITLE_TITLE_SEL:
         SetSprFile(LOAD_ADDRESS_06);
 
@@ -259,12 +285,15 @@ void TitleCtrl()
             TitleStartSlct();
         }
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         DispOutDither();
+#endif
     break;
     case TITLE_LOAD_PRE:
         if (IsLoadEnd(title_wrk.load_id) != 0)
         {
             sys_wrk.load = 1;
+
             title_wrk.mode = TITLE_MEMCA_LOAD_WAIT;
             title_wrk.sub_mode = 0;
         }
@@ -281,6 +310,7 @@ void TitleCtrl()
         if (title_wrk.sub_mode == 0)
         {
             mcInit(1, (u_int *)MC_WORK_ADDRESS, 0);
+
             title_wrk.sub_mode = 7;
         }
 
@@ -294,6 +324,11 @@ void TitleCtrl()
                 // do nothing ...
             break;
             case 1:
+#if defined(BUILD_JP_VERSION)
+                SeSetMVol(opt_wrk.bgm_vol);
+                SeSetSteMono(opt_wrk.sound_mode);
+#endif
+
                 ingame_wrk.stts &= (0x80 | 0x40 | 0x10 | 0x8 | 0x4 | 0x2 | 0x1);
 
                 InitialDmaBuffer();
@@ -306,7 +341,7 @@ void TitleCtrl()
                 }
                 else
                 {
-                    EAdpcmFadeOut(0x3c);
+                    EAdpcmFadeOut(60);
 
                     LoadGameInit();
 
@@ -316,7 +351,7 @@ void TitleCtrl()
                 }
             break;
             case 2:
-                EAdpcmFadeOut(0x3c);
+                EAdpcmFadeOut(60);
 
                 title_wrk.mode = TITLE_TITLE_SEL_BGMREQ;
 
@@ -347,7 +382,9 @@ void TitleCtrl()
             TitleSelectMode();
         }
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         DispOutDither();
+#endif
     break;
     case TITLE_DIFF_SEL:
         TitleSelectDifficultyYW();
@@ -393,17 +430,32 @@ void TitleCtrl()
             mc_slot1 = mc_ctrl.port + 1;
             mc_file1 = mc_ctrl.sel_file + 1;
 
-            memcpy((void *)0xE80000, (void *)0x5a0000, 0x180000);
+            memcpy((void *)0xe80000, (void *)0x5a0000, 0x180000);
 
             mcInit(6, (u_int *)MC_WORK_ADDRESS, 0);
 
             title_wrk.mode = TITLE_ALBM_LOAD2;
         break;
         case 3:
+#if defined(BUILD_JP_VERSION)
+            mc_pnum1 = 0;
+            mc_atyp1 = 5;
+            mc_slot1 = 0;
+            mc_file1 = 0;
+
+            memcpy((void *)0xe80000, (void *)0x5a0000, 0x180000);
+
+            mcInit(6, (u_int *)MC_WORK_ADDRESS, 0);
+
+            NewAlbumInit(0);
+
+            title_wrk.mode = TITLE_ALBM_LOAD2;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             printf("ここに来るわけがない！\n");
+#endif
         break;
         case 2:
-            EAdpcmFadeOut(0x3c);
+            EAdpcmFadeOut(60);
 
             title_wrk.mode = TITLE_TITLE_SEL_BGMREQ;
         break;
@@ -456,7 +508,7 @@ void TitleCtrl()
             title_wrk.mode = TITLE_ALBM_MAIN_PRE;
         break;
         case 2:
-            EAdpcmFadeOut(0x3c);
+            EAdpcmFadeOut(60);
 
             title_wrk.mode = TITLE_TITLE_SEL_BGMREQ;
         break;
@@ -526,7 +578,7 @@ void TitleCtrl()
             title_wrk.mode = TITLE_ALBM_LOAD_MODE_PRE;
         break;
         case 5:
-            EAdpcmFadeOut(0x3c);
+            EAdpcmFadeOut(60);
 
             title_wrk.mode = TITLE_TITLE_SEL_BGMREQ;
             title_wrk.csr = 0;
@@ -725,13 +777,13 @@ void TitleWaitMode()
         DispSprD(&ds);
     }
 
-    if (title_wrk.mode == 3)
+    if (title_wrk.mode == TITLE_TITLE_WAIT)
     {
         return;
     }
 
     f = ttl_dsp.timer % 120;
-    alp = (SgSinf(f / 120.0f * (PI * 2)) + 1.0f) * 64.0f;
+    alp = (VER_SIN(f / 120.0f * (PI * 2)) + 1.0f) * 64.0f;
 
     CopySprDToSpr(&ds, &font_sprt[17]);
 
@@ -743,11 +795,11 @@ void TitleWaitMode()
 
     ttl_dsp.mode = 0;
 
-    if (*key_now[5] == 1 || *key_now[12] == 1)
+    if (PAD_BTN_PRESSED(PAD_ACTION_1) || PAD_BTN_PRESSED(PAD_START))
     {
         ttl_dsp.mode = 1;
 
-        title_wrk.mode = 23;
+        title_wrk.mode = TITLE_TITLE_SEL_INIT;
         title_wrk.csr = 0;
 
         SeStartFix(1, 0, 0x1000, 0x1000, 0);
@@ -774,21 +826,11 @@ void TitleStartSlct()
 
     SetASCIIString(120.0f, title_wrk.csr * 40 + 190, csr0);
 
-    if (
-        *key_now[3] == 1 ||
-        (*key_now[3] > 25 && (*key_now[3] % 5) == 1) ||
-        Ana2PadDirCnt(1) == 1 ||
-        (Ana2PadDirCnt(1) > 25 && (Ana2PadDirCnt(1) % 5) == 1)
-    )
+    if (PAD_BTN_REPEAT(PAD_DPAD_RIGHT) || PAD_LANA_REPEAT(PAD_LANA_RIGHT))
     {
         ingame_wrk.msn_no++;
     }
-    else if (
-        *key_now[2] == 1 ||
-        (*key_now[2] > 25 && (*key_now[2] % 5) == 1) ||
-        Ana2PadDirCnt(3) == 1 ||
-        (Ana2PadDirCnt(3) > 25 && (Ana2PadDirCnt(3) % 5) == 1)
-    )
+    else if (PAD_BTN_REPEAT(PAD_DPAD_LEFT) || PAD_LANA_REPEAT(PAD_LANA_LEFT))
     {
         if (ingame_wrk.msn_no != 0)
         {
@@ -796,7 +838,7 @@ void TitleStartSlct()
         }
     }
 
-    if (*key_now[5] == 1 || *key_now[12] == 1)
+    if (PAD_BTN_PRESSED(PAD_ACTION_1) || PAD_BTN_PRESSED(PAD_START))
     {
         if (title_wrk.csr != 0x0)
         {
@@ -806,290 +848,42 @@ void TitleStartSlct()
             title_wrk.load_id = VER_LOAD_REQ_LANG(PL_SAVE_PK2, LOAD_ADDRESS_33);
             title_wrk.load_id = LoadReq(SV_PHT_PK2, LOAD_ADDRESS_35);
 
-            title_wrk.mode = 6;
+            title_wrk.mode = TITLE_LOAD_PRE;
 
-            EAdpcmFadeOut(0x3c);
+            EAdpcmFadeOut(60);
         }
         else
         {
             NewGameInit();
 
-            title_wrk.mode = 9;
+            title_wrk.mode = TITLE_MODE_SEL;
             title_wrk.csr = 0;
         }
 
         SeStartFix(1, 0, 0x1000, 0x1000, 0);
     }
-    else if (*key_now[4] == 1)
+    else if (PAD_BTN_PRESSED(PAD_ACTION_2))
     {
         ttl_dsp.timer = 0;
-        title_wrk.mode = 2;
+        title_wrk.mode = TITLE_TITLE;
+
         SeStartFix(3, 0, 0x1000, 0x1000, 0);
     }
-    else if (
-        *key_now[0] == 1 ||
-        (*key_now[0] > 25 && (*key_now[0] % 5) == 1) ||
-        Ana2PadDirCnt(0) == 1 ||
-        (Ana2PadDirCnt(0) > 25 && (Ana2PadDirCnt(0) % 5) == 1)
-    )
+    else if (PAD_BTN_REPEAT(PAD_DPAD_UP) || PAD_LANA_REPEAT(PAD_LANA_UP))
     {
         title_wrk.csr = 0;
+
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
     }
-    else if (
-        *key_now[1] == 1 ||
-        (*key_now[1] > 25 && (*key_now[1] % 5) == 1) ||
-        Ana2PadDirCnt(2) == 1 ||
-        (Ana2PadDirCnt(2) > 25 && (Ana2PadDirCnt(2) % 5) == 1)
-    )
+    else if (PAD_BTN_REPEAT(PAD_DPAD_DOWN) || PAD_LANA_REPEAT(PAD_LANA_DOWN))
     {
         title_wrk.csr = 1;
+
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
     }
 }
 
-#ifdef BUILD_EU_VERSION
-void TitleStartSlctYW(u_char pad_off, u_char alp_max)
-{
-    int i;
-    u_char mode;
-    int adj;
-    u_char dsp;
-    u_char rgb;
-    u_char chr;
-    u_char alp;
-    u_int textbl[4] = { 8, 0, 7, 20 };
-    DISP_SPRT ds;
-
-    adj = 28;
-
-    if (
-        title_wrk.csr == 3 && (
-            *key_now[3] == 1 ||
-            (*key_now[3] > 25 && (*key_now[3] % 5) == 1) ||
-            Ana2PadDirCnt(1) == 1 ||
-            (Ana2PadDirCnt(1) > 25 && (Ana2PadDirCnt(1) % 5) == 1)
-        )
-    )
-    {
-        ChangeTVMode(1);
-        SeStartFix(0, 0, 0x1000, 0x1000, 0);
-    } else if (
-        title_wrk.csr == 3 && (
-            *key_now[2] == 1 ||
-            (*key_now[2] > 25 && (*key_now[2] % 5) == 1) ||
-            Ana2PadDirCnt(3) == 1 ||
-            (Ana2PadDirCnt(3) > 25 && (Ana2PadDirCnt(3) % 5) == 1)
-        )
-    )
-    {
-        ChangeTVMode(0);
-        SeStartFix(0, 0, 0x1000, 0x1000, 0);
-    }
-
-    if (ttl_dsp.no_disp == 0)
-    {
-        for (i = 0; i < 11; i++)
-        {
-            CopySprDToSpr(&ds, &title_sprt[i]);
-
-            ds.alpha = alp_max;
-
-            DispSprD(&ds);
-        }
-    }
-
-    for (mode = 0; mode < 4; mode++)
-    {
-        if (ttl_dsp.no_disp == 0)
-        {
-            chr = textbl[mode];
-            dsp = mode == title_wrk.csr ? 1 : 0;
-
-            CopySprDToSpr(&ds, &font_sprt[chr]);
-
-            ds.y += mode * adj;
-
-            alp = rgb = dsp * (alp_max / 2) + (alp_max / 2);
-
-            ds.alpha = alp;
-            ds.r = rgb;
-            ds.g = rgb;
-            ds.b = rgb;
-
-            if (dsp != 0)
-            {
-                ds.alphar = SCE_GS_SET_ALPHA_1(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_AS, SCE_GS_ALPHA_CD, 0);
-            }
-
-            ds.tex1 = SCE_GS_SET_TEX1_1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR_MIPMAP_LINEAR, 0, 0, 0);
-
-            DispSprD(&ds);
-
-            if (mode == 3 && title_wrk.csr == 3)
-            {
-                dsp = sys_wrk.pal_disp_mode == 0;
-
-                CopySprDToSpr(&ds, &font_sprt[21]);
-
-                ds.y += mode * adj;
-
-                alp = rgb = dsp * (alp_max / 2) + (alp_max / 2);
-
-                ds.alpha = alp;
-                ds.r = rgb;
-                ds.g = rgb;
-                ds.b = rgb;
-
-                if (dsp != 0)
-                {
-                    ds.alphar = SCE_GS_SET_ALPHA_1(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_AS, SCE_GS_ALPHA_CD, 0);
-                }
-
-                DispSprD(&ds);
-
-                dsp = sys_wrk.pal_disp_mode == 1;
-
-                CopySprDToSpr(&ds, &font_sprt[22]);
-
-                ds.y += mode * adj;
-
-                alp = rgb = dsp * (alp_max / 2) + (alp_max / 2);
-
-                ds.alpha = alp;
-                ds.r = rgb;
-                ds.g = rgb;
-                ds.b = rgb;
-
-                if (dsp)
-                {
-                    ds.alphar = SCE_GS_SET_ALPHA_1(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_AS, SCE_GS_ALPHA_CD, 0);
-                }
-
-                DispSprD(&ds);
-            }
-        }
-    }
-
-    if (pad_off != 0)
-    {
-        return;
-    }
-
-    if (*key_now[5] == 1 || *key_now[0xc] == 1)
-    {
-        ingame_wrk.clear_count = 0;
-        ingame_wrk.ghost_cnt = 0;
-        ingame_wrk.rg_pht_cnt = 0;
-        ingame_wrk.pht_cnt = 0;
-        ingame_wrk.high_score = 0;
-        ingame_wrk.difficult = 0;
-
-        cribo.costume = 0;
-        cribo.clear_info = 0;
-
-        NewgameMenuAlbumInit();
-
-        realtime_scene_flg = 0;
-
-        MovieInitWrk();
-
-        motInitMsn();
-
-        switch (title_wrk.csr)
-        {
-        case 0:
-            NewGameInit();
-
-            title_wrk.mode = 9;
-            title_wrk.csr = 0;
-
-            SeStartFix(1, 0, 0x1000, 0x1000, 0);
-        break;
-        case 1:
-            title_wrk.load_id = LoadReq(PL_BGBG_PK2, LOAD_ADDRESS_32);
-            title_wrk.load_id = LoadReqLanguage(PL_STTS_E_PK2, LOAD_ADDRESS_31);
-            title_wrk.load_id = LoadReqLanguage(PL_PSVP_E_PK2, LOAD_ADDRESS_37);
-            title_wrk.load_id = LoadReqLanguage(PL_SAVE_E_PK2, LOAD_ADDRESS_33);
-            title_wrk.load_id = LoadReq(SV_PHT_PK2, LOAD_ADDRESS_35);
-
-            ingame_wrk.stts |= 0x20;
-
-            InitialDmaBuffer();
-
-            title_wrk.mode = 6;
-
-            SeStartFix(1, 0, 0x1000, 0x1000, 0);
-            EAdpcmFadeOut(60);
-        break;
-        case 2:
-            title_wrk.load_id = LoadReq(PL_BGBG_PK2, LOAD_ADDRESS_32);
-            title_wrk.load_id = LoadReqLanguage(PL_STTS_E_PK2, LOAD_ADDRESS_31);
-            title_wrk.load_id = LoadReqLanguage(PL_PSVP_E_PK2, LOAD_ADDRESS_37);
-            title_wrk.load_id = LoadReqLanguage(PL_SAVE_E_PK2, LOAD_ADDRESS_33);
-            title_wrk.load_id = LoadReqLanguage(PL_ALBM_SAVE_E_PK2, LOAD_ADDRESS_35);
-
-            ingame_wrk.stts |= 0x20;
-
-            InitialDmaBuffer();
-
-            title_wrk.mode = 14;
-
-            SeStartFix(1, 0, 0x1000, 0x1000, 0);
-            EAdpcmFadeOut(60);
-        break;
-        }
-    }
-    else if (*key_now[4] == 1)
-    {
-        ttl_dsp.timer = 0;
-        title_wrk.mode = 2;
-
-        SeStartFix(3, 0, 0x1000, 0x1000, 0);
-    }
-    else if (
-        *key_now[1] == 1 ||
-        (*key_now[1] > 25 && (*key_now[1] % 5) == 1) ||
-        Ana2PadDirCnt(2) == 1 ||
-        (Ana2PadDirCnt(2) > 25 && (Ana2PadDirCnt(2) % 5) == 1)
-    )
-    {
-        if (title_wrk.csr < 3)
-        {
-            title_wrk.csr++;
-        }
-        else
-        {
-            title_wrk.csr = 0;
-        }
-
-        SeStartFix(0, 0, 0x1000, 0x1000, 0);
-    }
-    else if (
-        *key_now[0] == 1 ||
-        (*key_now[0] > 25 && (*key_now[0] % 5) == 1) ||
-        Ana2PadDirCnt(0) == 1 ||
-        (Ana2PadDirCnt(0) > 25 && (Ana2PadDirCnt(0) % 5) == 1)
-    )
-    {
-        if (title_wrk.csr > 0)
-        {
-            title_wrk.csr--;
-        }
-        else
-        {
-            title_wrk.csr = 3;
-        }
-
-        SeStartFix(0, 0, 0x1000, 0x1000, 0);
-    }
-
-    if (ttl_dsp.no_disp != 0)
-    {
-        ttl_dsp.no_disp--;
-    }
-}
-#else
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
 void TitleStartSlctYW(u_char pad_off, u_char alp_max)
 {
     int i;
@@ -1184,7 +978,10 @@ void TitleStartSlctYW(u_char pad_off, u_char alp_max)
         alp = rgb = dsp * (alp_max / 2) + (alp_max / 2);
 
         ds.alpha = alp;
-        ds.r = rgb; ds.g = rgb; ds.b = rgb;
+
+        ds.r = rgb;
+        ds.g = rgb;
+        ds.b = rgb;
 
         if (dsp != 0)
         {
@@ -1204,7 +1001,10 @@ void TitleStartSlctYW(u_char pad_off, u_char alp_max)
             alp = rgb;
 
             ds.alpha = alp;
-            ds.r = alp; ds.g = alp; ds.b = alp;
+
+            ds.r = alp;
+            ds.g = alp;
+            ds.b = alp;
 
             if (dsp != 0)
             {
@@ -1222,7 +1022,228 @@ void TitleStartSlctYW(u_char pad_off, u_char alp_max)
         return;
     }
 
-    if (*key_now[5] == 1 || *key_now[12] == 1)
+    if (PAD_BTN_PRESSED(PAD_ACTION_1) || PAD_BTN_PRESSED(PAD_START))
+    {
+        ingame_wrk.clear_count = 0;
+        ingame_wrk.ghost_cnt = 0;
+        ingame_wrk.rg_pht_cnt = 0;
+        ingame_wrk.pht_cnt = 0;
+        ingame_wrk.high_score = 0;
+        ingame_wrk.difficult = 0;
+
+        cribo.costume = 0;
+        cribo.clear_info = 0;
+
+        NewgameMenuAlbumInit();
+
+        realtime_scene_flg = 0;
+
+        MovieInitWrk();
+
+#if defined(BUILD_US_VERSION)
+        motInitMsn();
+#endif
+
+        switch (title_wrk.csr)
+        {
+        case 0:
+            NewGameInit();
+
+            title_wrk.mode = TITLE_MODE_SEL;
+            title_wrk.csr = 0;
+
+            SeStartFix(1, 0, 0x1000, 0x1000, 0);
+        break;
+        case 1:
+            title_wrk.load_id = LoadReq(PL_BGBG_PK2, LOAD_ADDRESS_32);
+            title_wrk.load_id = LoadReq(PL_STTS_PK2, LOAD_ADDRESS_31);
+            title_wrk.load_id = LoadReq(PL_PSVP_PK2, LOAD_ADDRESS_37);
+            title_wrk.load_id = LoadReq(PL_SAVE_PK2, LOAD_ADDRESS_33);
+            title_wrk.load_id = LoadReq(SV_PHT_PK2, LOAD_ADDRESS_35);
+
+            ingame_wrk.stts |= 0x20;
+
+            InitialDmaBuffer();
+
+            title_wrk.mode = TITLE_LOAD_PRE;
+
+            SeStartFix(1, 0, 0x1000, 0x1000, 0);
+            EAdpcmFadeOut(60);
+        break;
+        case 2:
+            title_wrk.load_id = LoadReq(PL_BGBG_PK2, LOAD_ADDRESS_32);
+            title_wrk.load_id = LoadReq(PL_STTS_PK2, LOAD_ADDRESS_31);
+            title_wrk.load_id = LoadReq(PL_PSVP_PK2, LOAD_ADDRESS_37);
+            title_wrk.load_id = LoadReq(PL_SAVE_PK2, LOAD_ADDRESS_33);
+            title_wrk.load_id = LoadReq(PL_ALBM_SAVE_PK2, LOAD_ADDRESS_35);
+
+            ingame_wrk.stts |= 0x20;
+
+            InitialDmaBuffer();
+
+            title_wrk.mode = TITLE_ALBM_LOAD_PRE;
+
+            SeStartFix(1, 0, 0x1000, 0x1000, 0);
+            EAdpcmFadeOut(60);
+        break;
+        }
+    }
+    else if (PAD_BTN_PRESSED(PAD_ACTION_2))
+    {
+        ttl_dsp.timer = 0;
+        title_wrk.mode = TITLE_TITLE;
+
+        SeStartFix(3, 0, 0x1000, 0x1000, 0);
+    }
+    else if (PAD_BTN_REPEAT(PAD_DPAD_DOWN) || PAD_LANA_REPEAT(PAD_LANA_DOWN))
+    {
+        if (title_wrk.csr < 2)
+        {
+            title_wrk.csr++;
+        }
+        else
+        {
+            title_wrk.csr = 0;
+        }
+
+        SeStartFix(0, 0, 0x1000, 0x1000, 0);
+    }
+    else if (PAD_BTN_REPEAT(PAD_DPAD_UP) || PAD_LANA_REPEAT(PAD_LANA_UP))
+    {
+        if (title_wrk.csr > 0)
+        {
+            title_wrk.csr--;
+        }
+        else
+        {
+            title_wrk.csr = 2;
+        }
+
+        SeStartFix(0, 0, 0x1000, 0x1000, 0);
+    }
+}
+#elif defined(BUILD_EU_VERSION)
+void TitleStartSlctYW(u_char pad_off, u_char alp_max)
+{
+    int i;
+    u_char mode;
+    int adj;
+    u_char dsp;
+    u_char rgb;
+    u_char chr;
+    u_char alp;
+    u_int textbl[4] = { 8, 0, 7, 20 };
+    DISP_SPRT ds;
+
+    adj = 28;
+
+    if (
+        title_wrk.csr == 3 &&
+        (PAD_BTN_REPEAT(PAD_DPAD_RIGHT) || PAD_LANA_REPEAT(PAD_LANA_RIGHT))
+    )
+    {
+        ChangeTVMode(1);
+        SeStartFix(0, 0, 0x1000, 0x1000, 0);
+    }
+    else if (
+        title_wrk.csr == 3 &&
+        (PAD_BTN_REPEAT(PAD_DPAD_LEFT) || PAD_LANA_REPEAT(PAD_LANA_LEFT))
+    )
+    {
+        ChangeTVMode(0);
+        SeStartFix(0, 0, 0x1000, 0x1000, 0);
+    }
+
+    if (ttl_dsp.no_disp == 0)
+    {
+        for (i = 0; i < 11; i++)
+        {
+            CopySprDToSpr(&ds, &title_sprt[i]);
+
+            ds.alpha = alp_max;
+
+            DispSprD(&ds);
+        }
+    }
+
+    for (mode = 0; mode < 4; mode++)
+    {
+        if (ttl_dsp.no_disp == 0)
+        {
+            chr = textbl[mode];
+            dsp = mode == title_wrk.csr ? 1 : 0;
+
+            CopySprDToSpr(&ds, &font_sprt[chr]);
+
+            ds.y += mode * adj;
+
+            alp = rgb = (dsp + 1) * (alp_max / 2);
+
+            ds.alpha = alp;
+            ds.r = rgb;
+            ds.g = rgb;
+            ds.b = rgb;
+
+            if (dsp != 0)
+            {
+                ds.alphar = SCE_GS_SET_ALPHA_1(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_AS, SCE_GS_ALPHA_CD, 0);
+            }
+
+            ds.tex1 = SCE_GS_SET_TEX1_1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR_MIPMAP_LINEAR, 0, 0, 0);
+
+            DispSprD(&ds);
+
+            if (mode == 3 && title_wrk.csr == 3)
+            {
+                dsp = sys_wrk.pal_disp_mode == 0;
+
+                CopySprDToSpr(&ds, &font_sprt[21]);
+
+                ds.y += mode * adj;
+
+                alp = rgb = dsp * (alp_max / 2) + (alp_max / 2);
+
+                ds.alpha = alp;
+                ds.r = rgb;
+                ds.g = rgb;
+                ds.b = rgb;
+
+                if (dsp != 0)
+                {
+                    ds.alphar = SCE_GS_SET_ALPHA_1(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_AS, SCE_GS_ALPHA_CD, 0);
+                }
+
+                DispSprD(&ds);
+
+                dsp = sys_wrk.pal_disp_mode == 1;
+
+                CopySprDToSpr(&ds, &font_sprt[22]);
+
+                ds.y += mode * adj;
+
+                alp = rgb = dsp * (alp_max / 2) + (alp_max / 2);
+
+                ds.alpha = alp;
+                ds.r = rgb;
+                ds.g = rgb;
+                ds.b = rgb;
+
+                if (dsp)
+                {
+                    ds.alphar = SCE_GS_SET_ALPHA_1(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_AS, SCE_GS_ALPHA_CD, 0);
+                }
+
+                DispSprD(&ds);
+            }
+        }
+    }
+
+    if (pad_off != 0)
+    {
+        return;
+    }
+
+    if (PAD_BTN_PRESSED(PAD_ACTION_1) || PAD_BTN_PRESSED(PAD_START))
     {
         ingame_wrk.clear_count = 0;
         ingame_wrk.ghost_cnt = 0;
@@ -1247,60 +1268,57 @@ void TitleStartSlctYW(u_char pad_off, u_char alp_max)
         case 0:
             NewGameInit();
 
-            title_wrk.mode = 9;
+            title_wrk.mode = TITLE_MODE_SEL;
             title_wrk.csr = 0;
 
             SeStartFix(1, 0, 0x1000, 0x1000, 0);
         break;
         case 1:
             title_wrk.load_id = LoadReq(PL_BGBG_PK2, LOAD_ADDRESS_32);
-            title_wrk.load_id = LoadReq(PL_STTS_PK2, LOAD_ADDRESS_31);
-            title_wrk.load_id = LoadReq(PL_PSVP_PK2, LOAD_ADDRESS_37);
-            title_wrk.load_id = LoadReq(PL_SAVE_PK2, LOAD_ADDRESS_33);
+            title_wrk.load_id = VER_LOAD_REQ_LANG(PL_STTS_PK2, LOAD_ADDRESS_31);
+            title_wrk.load_id = VER_LOAD_REQ_LANG(PL_PSVP_PK2, LOAD_ADDRESS_37);
+            title_wrk.load_id = VER_LOAD_REQ_LANG(PL_SAVE_PK2, LOAD_ADDRESS_33);
             title_wrk.load_id = LoadReq(SV_PHT_PK2, LOAD_ADDRESS_35);
 
             ingame_wrk.stts |= 0x20;
 
             InitialDmaBuffer();
 
-            title_wrk.mode = 6;
+            title_wrk.mode = TITLE_LOAD_PRE;
 
             SeStartFix(1, 0, 0x1000, 0x1000, 0);
+
             EAdpcmFadeOut(60);
         break;
         case 2:
             title_wrk.load_id = LoadReq(PL_BGBG_PK2, LOAD_ADDRESS_32);
-            title_wrk.load_id = LoadReq(PL_STTS_PK2, LOAD_ADDRESS_31);
-            title_wrk.load_id = LoadReq(PL_PSVP_PK2, LOAD_ADDRESS_37);
-            title_wrk.load_id = LoadReq(PL_SAVE_PK2, LOAD_ADDRESS_33);
-            title_wrk.load_id = LoadReq(PL_ALBM_SAVE_PK2, LOAD_ADDRESS_35);
+            title_wrk.load_id = VER_LOAD_REQ_LANG(PL_STTS_PK2, LOAD_ADDRESS_31);
+            title_wrk.load_id = VER_LOAD_REQ_LANG(PL_PSVP_PK2, LOAD_ADDRESS_37);
+            title_wrk.load_id = VER_LOAD_REQ_LANG(PL_SAVE_PK2, LOAD_ADDRESS_33);
+            title_wrk.load_id = VER_LOAD_REQ_LANG(PL_ALBM_SAVE_PK2, LOAD_ADDRESS_35);
 
             ingame_wrk.stts |= 0x20;
 
             InitialDmaBuffer();
 
-            title_wrk.mode = 14;
+            title_wrk.mode = TITLE_ALBM_LOAD_PRE;
 
             SeStartFix(1, 0, 0x1000, 0x1000, 0);
+
             EAdpcmFadeOut(60);
         break;
         }
     }
-    else if (*key_now[4] == 1)
+    else if (PAD_BTN_PRESSED(PAD_ACTION_2))
     {
         ttl_dsp.timer = 0;
-        title_wrk.mode = 2;
+        title_wrk.mode = TITLE_TITLE;
 
         SeStartFix(3, 0, 0x1000, 0x1000, 0);
     }
-    else if (
-        *key_now[1] == 1 ||
-        (*key_now[1] > 25 && (*key_now[1] % 5) == 1) ||
-        Ana2PadDirCnt(2) == 1 ||
-        (Ana2PadDirCnt(2) > 25 && (Ana2PadDirCnt(2) % 5) == 1)
-    )
+    else if (PAD_BTN_REPEAT(PAD_DPAD_DOWN) || PAD_LANA_REPEAT(PAD_LANA_DOWN))
     {
-        if (title_wrk.csr < 2)
+        if (title_wrk.csr < 3)
         {
             title_wrk.csr++;
         }
@@ -1311,12 +1329,7 @@ void TitleStartSlctYW(u_char pad_off, u_char alp_max)
 
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
     }
-    else if (
-        *key_now[0] == 1 ||
-        (*key_now[0] > 25 && (*key_now[0] % 5) == 1) ||
-        Ana2PadDirCnt(0) == 1 ||
-        (Ana2PadDirCnt(0) > 25 && (Ana2PadDirCnt(0) % 5) == 1)
-    )
+    else if (PAD_BTN_REPEAT(PAD_DPAD_UP) || PAD_LANA_REPEAT(PAD_LANA_UP))
     {
         if (title_wrk.csr > 0)
         {
@@ -1324,10 +1337,15 @@ void TitleStartSlctYW(u_char pad_off, u_char alp_max)
         }
         else
         {
-            title_wrk.csr = 2;
+            title_wrk.csr = 3;
         }
 
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
+    }
+
+    if (ttl_dsp.no_disp != 0)
+    {
+        ttl_dsp.no_disp--;
     }
 }
 #endif
@@ -1361,12 +1379,7 @@ void TitleSelectMode()
     SetASCIIString(30.0f, 30 + title_wrk.csr * 40, csr0);
 
 
-    if (
-        *key_now[0] == 1 ||
-        (*key_now[0] > 25 && (*key_now[0] % 5) == 1) ||
-        Ana2PadDirCnt(0) == 1 ||
-        (Ana2PadDirCnt(0) > 25 && (Ana2PadDirCnt(0) % 5) == 1)
-    )
+    if (PAD_BTN_REPEAT(PAD_DPAD_UP) || PAD_LANA_REPEAT(PAD_LANA_UP))
     {
         if (title_wrk.csr > 0)
         {
@@ -1379,12 +1392,7 @@ void TitleSelectMode()
 
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
     }
-    else if (
-        *key_now[1] == 1 ||
-        (*key_now[1] > 25 && (*key_now[1] % 5) == 1) ||
-        Ana2PadDirCnt(2) == 1 ||
-        (Ana2PadDirCnt(2) > 25 && (Ana2PadDirCnt(2) % 5) == 1)
-    )
+    else if (PAD_BTN_REPEAT(PAD_DPAD_DOWN) || PAD_LANA_REPEAT(PAD_LANA_DOWN))
     {
         if (title_wrk.csr < 8)
         {
@@ -1397,35 +1405,35 @@ void TitleSelectMode()
 
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
     }
-    else if (*key_now[4] == 1)
+    else if (PAD_BTN_PRESSED(PAD_ACTION_2))
     {
-        title_wrk.mode = 3;
+        title_wrk.mode = TITLE_TITLE_WAIT;
 
         SeStartFix(3, 0, 0x1000, 0x1000, 0);
     }
-    else if (*key_now[5] == 1)
+    else if (PAD_BTN_PRESSED(PAD_ACTION_1))
     {
         switch(title_wrk.csr)
         {
         case 0:
             ingame_wrk.game = 0;
 
-            GameModeChange(0);
+            GameModeChange(GAME_MODE_INIT);
         break;
         case 1:
-            OutGameModeChange(6);
+            OutGameModeChange(OUTGAME_MODE_BATTLE);
         break;
         case 2:
-            OutGameModeChange(7);
+            OutGameModeChange(OUTGAME_MODE_OPTION);
         break;
         case 5:
-            OutGameModeChange(11);
+            OutGameModeChange(OUTGAME_MODE_SCENE_TEST);
         break;
         case 6:
-            OutGameModeChange(12);
+            OutGameModeChange(OUTGAME_MODE_MOTION_TEST);
         break;
         case 7:
-            OutGameModeChange(14);
+            OutGameModeChange(OUTGAME_MODE_LAYOUT_TEST);
         break;
         }
 
@@ -1545,40 +1553,39 @@ void TitleSelectModeYW(u_char pad_off, u_char alp_max)
         return;
     }
 
-    if (*key_now[5] == 1 || *key_now[12] == 1)
+    if (PAD_BTN_PRESSED(PAD_ACTION_1) || PAD_BTN_PRESSED(PAD_START))
     {
         switch (title_wrk.csr)
         {
         case 0:
             EAdpcmFadeOut(60);
+
             SeStartFix(1, 0, 0x1000, 0x1000, 0);
 
             ingame_wrk.game = 0;
 
-            GameModeChange(0);
+            GameModeChange(GAME_MODE_INIT);
         break;
         case 1:
             SeStartFix(1, 0, 0x1000, 0x1000, 0);
+
             ModeSlctInit(3, 5);
 
-            title_wrk.mode = 27;
+            title_wrk.mode = TITLE_MODE_SEL_BGMREQ;
 
-            OutGameModeChange(8);
+            OutGameModeChange(OUTGAME_MODE_MODESEL);
+
             EAdpcmFadeOut(60);
         break;
         }
     }
-    else if (*key_now[4] == 1)
+    else if (PAD_BTN_PRESSED(PAD_ACTION_2))
     {
-        title_wrk.mode = 23;
+        title_wrk.mode = TITLE_TITLE_SEL_INIT;
+
         SeStartFix(3, 0, 0x1000, 0x1000, 0);
     }
-    else if (
-        *key_now[1] == 1 ||
-        (*key_now[1] > 25 && (*key_now[1] % 5) == 1) ||
-        Ana2PadDirCnt(2) == 1 ||
-        (Ana2PadDirCnt(2) > 25 && (Ana2PadDirCnt(2) % 5) == 1)
-    )
+    else if (PAD_BTN_REPEAT(PAD_DPAD_DOWN) || PAD_LANA_REPEAT(PAD_LANA_DOWN))
     {
         if (title_wrk.csr == 0)
         {
@@ -1591,12 +1598,7 @@ void TitleSelectModeYW(u_char pad_off, u_char alp_max)
 
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
     }
-    else if (
-        *key_now[0] == 1 ||
-        (*key_now[0] > 25 && (*key_now[0] % 5) == 1) ||
-        Ana2PadDirCnt(0) == 1 ||
-        (Ana2PadDirCnt(0) > 25 && (Ana2PadDirCnt(0) % 5) == 1)
-    )
+    else if (PAD_BTN_REPEAT(PAD_DPAD_UP) || PAD_LANA_REPEAT(PAD_LANA_UP))
     {
         if (title_wrk.csr > 0)
         {
@@ -1637,7 +1639,7 @@ void TitleSelectDifficultyYW()
     DispSprD(&ds);
 
     f = ttl_dsp.timer % 120;
-    alp = (SgSinf(f / 120.0f * (PI * 2)) + 1.0f) * 64.0f;
+    alp = (VER_SIN(f / 120.0f * (PI * 2)) + 1.0f) * 64.0f;
 
     for (chr = 11; chr < 15; chr++)
     {
@@ -1675,24 +1677,19 @@ void TitleSelectDifficultyYW()
 
     DispSprD(&ds);
 
-    if (*key_now[5] == 1 || *key_now[0xc] == 1)
+    if (PAD_BTN_PRESSED(PAD_ACTION_1) || PAD_BTN_PRESSED(PAD_START))
     {
-        title_wrk.mode = 9;
+        title_wrk.mode = TITLE_MODE_SEL;
 
         SeStartFix(1, 0, 0x1000, 0x1000, 0);
     }
-    else if (*key_now[4] == 1)
+    else if (PAD_BTN_PRESSED(PAD_ACTION_2))
     {
-        title_wrk.mode = 9;
+        title_wrk.mode = TITLE_MODE_SEL;
 
         SeStartFix(3, 0, 0x1000, 0x1000, 0);
     }
-    else if (
-        *key_now[3] == 1 ||
-        (*key_now[3] > 25 && (*key_now[3] % 5) == 1) ||
-        Ana2PadDirCnt(1) == 1 ||
-        (Ana2PadDirCnt(1) > 25 && (Ana2PadDirCnt(1) % 5) == 1)
-    )
+    else if (PAD_BTN_REPEAT(PAD_DPAD_RIGHT) || PAD_LANA_REPEAT(PAD_LANA_RIGHT))
     {
         if (title_wrk.csr <= 1)
         {
@@ -1705,12 +1702,7 @@ void TitleSelectDifficultyYW()
 
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
     }
-    else if (
-        *key_now[2] == 1 ||
-        (*key_now[2] > 25 && (*key_now[2] % 5) == 1) ||
-        Ana2PadDirCnt(3) == 1 ||
-        (Ana2PadDirCnt(3) > 25 && (Ana2PadDirCnt(3) % 5) == 1)
-    )
+    else if (PAD_BTN_REPEAT(PAD_DPAD_LEFT) || PAD_LANA_REPEAT(PAD_LANA_LEFT))
     {
         if (title_wrk.csr > 0)
         {
@@ -1751,14 +1743,20 @@ void LoadGameInit()
 {
     sys_wrk.load = 1;
     title_wrk.csr = 0;
-    ingame_wrk.mode = 6;
+    ingame_wrk.mode = INGAME_MODE_NOMAL;
 
     cribo.clear_info &= 0x4;
     cribo.costume = 0;
 
+#if defined(BUILD_JP_VERSION)
+    SeSetMVol(opt_wrk.bgm_vol);
+    SeSetSteMono(opt_wrk.sound_mode);
+#endif
+
     LoadgameMenuRankInit();
 }
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 void InitOutDither()
 {
     out_dither.cnt = 0.0f;
@@ -1903,8 +1901,9 @@ void DispOutDither()
     out_dither.cnt += 8.0f;
     out_dither.spd = 8.0f;
 }
+#endif
 
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
 void InitTecmotLogo()
 {
     title_sys.logo_flow = 0;
@@ -1934,6 +1933,7 @@ int SetTecmoLogo() {
     case 1:
         title_sys.alp = title_sys.cnt * 128 / sec1;
         title_sys.cnt++;
+
         if (title_sys.cnt >= sec1)
         {
             title_sys.cnt = 0;
@@ -1943,6 +1943,7 @@ int SetTecmoLogo() {
     case 2:
         title_sys.alp = 128;
         title_sys.cnt++;
+
         if (title_sys.cnt >= sec2)
         {
             title_sys.cnt = 0;
@@ -1952,6 +1953,7 @@ int SetTecmoLogo() {
     case 3:
         title_sys.alp = (sec3 - title_sys.cnt) * 128 / sec3;
         title_sys.cnt++;
+
         if (title_sys.cnt >= sec3)
         {
             title_sys.logo_flow = 4;
@@ -1961,6 +1963,7 @@ int SetTecmoLogo() {
     case 4:
         title_sys.alp = 0;
         title_sys.cnt++;
+
         if (title_sys.cnt >= sec4) {
             title_sys.cnt = 0;
             title_sys.alp = 0;
@@ -1970,6 +1973,7 @@ int SetTecmoLogo() {
     case 5:
         title_sys.alp = title_sys.cnt * 128 / sec1;
         title_sys.cnt++;
+
         if (title_sys.cnt >= sec1)
         {
             title_sys.cnt = 0;
@@ -1979,6 +1983,7 @@ int SetTecmoLogo() {
     case 6:
         title_sys.alp = 128;
         title_sys.cnt++;
+
         if (title_sys.cnt >= sec2)
         {
             title_sys.cnt = 0;
@@ -1988,6 +1993,7 @@ int SetTecmoLogo() {
     case 7:
         title_sys.alp = (sec3 - title_sys.cnt) * 128 / sec3;
         title_sys.cnt++;
+
         if (title_sys.cnt >= sec3)
         {
             title_sys.cnt = 0;
@@ -2086,7 +2092,7 @@ int SetSelectLanguage(int cur_pos)
     {
         if (title_sys.lang_sel_flow == 3)
         {
-            if (*key_now[1] == 1)
+            if (PAD_BTN_PRESSED(PAD_DPAD_DOWN))
             {
                 SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -2099,7 +2105,7 @@ int SetSelectLanguage(int cur_pos)
                     sys_wrk.language = 0;
                 }
             }
-            else if (*key_now[0] == 1)
+            else if (PAD_BTN_PRESSED(PAD_DPAD_UP))
             {
                 SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -2112,7 +2118,7 @@ int SetSelectLanguage(int cur_pos)
                     sys_wrk.language = 4;
                 }
             }
-            else if (*key_now[5] == 1)
+            else if (PAD_BTN_PRESSED(PAD_ACTION_1))
             {
                 SeStartFix(1, 0, 0x1000, 0x1000, 0);
 
@@ -2120,7 +2126,7 @@ int SetSelectLanguage(int cur_pos)
 
                 mc_language = mc_language | sys_wrk.language;
 
-                init_load_id = LoadReqLanguage(IG_MSG_E_OBJ, LOAD_ADDRESS_03);
+                init_load_id = VER_LOAD_REQ_LANG(IG_MSG_OBJ, LOAD_ADDRESS_03);
             }
         }
 
@@ -2132,13 +2138,17 @@ int SetSelectLanguage(int cur_pos)
 
         ds.zbuf = SCE_GS_SET_ZBUF_1(0x8c, SCE_GS_PSMCT24, 1);
         ds.test = SCE_GS_SET_TEST_1(1, SCE_GS_ALPHA_GREATER, 0, SCE_GS_AFAIL_KEEP, 0, 0, 1, SCE_GS_DEPTH_GEQUAL);
+
         ds.pri = logotex[n].pri;
         ds.z = 0x0fffffff - logotex[n].pri;
+
         ds.x = logotex[n].x;
         ds.y = logotex[n].y;
+
         ds.r = 0x80;
         ds.g = 0x80;
         ds.b = 0x80;
+
         ds.alpha = title_sys.alp;
 
         DispSprD(&ds);
@@ -2150,8 +2160,9 @@ int SetSelectLanguage(int cur_pos)
             CopySprDToSpr(&ds, &logotex[n]);
 
             ds.tex1 = SCE_GS_SET_TEX1_1(1, 0, SCE_GS_LINEAR, SCE_GS_LINEAR_MIPMAP_LINEAR, 0, 0, 0);
-            ds.x = 0x140 - (int)(logotex[n].w / 2);
-            ds.y = 0x20 + (i) * 0x50;
+
+            ds.x = 320 - logotex[n].w / 2;
+            ds.y = 32 + i * 80;
 
             if (cur_pos == i)
             {
