@@ -10,7 +10,7 @@
 #include "main/glob.h"
 #include "ingame/menu/ig_menu.h"
 #include "outgame/memory_album.h"
-#include "mc/mc_acs.h" // mcAcsReq
+#include "mc/mc_acs.h"
 #include "mc/mc_album.h"
 #include "mc/mc_disp.h"
 #include "mc/mc_exec.h"
@@ -102,7 +102,7 @@ char mcSaveMain()
             // do nothing ...
         break;
         case 1:
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
             if (mc_header_buf[mc_ctrl.sel_file].game.map_flg == 0)
             {
                 mcSetStep(MC_SAVE, MC_MSG_SAVE);
@@ -148,7 +148,7 @@ char mcSaveMain()
             // do nothing ...
         break;
         case 1:
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
             if (mc_header_buf[mc_ctrl.sel_file].game.map_flg == 0)
             {
                 mcSetStep(MC_SAVE_END, MC_MSG_END_SAVE);
@@ -173,7 +173,7 @@ char mcSaveMain()
             // do nothing ...
         break;
         case 1:
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
             if (mc_header_buf[mc_ctrl.sel_file].game.map_flg == 0)
             {
                 mcSetStep(MC_SAVE_END, MC_MSG_END_SAVE);
@@ -198,7 +198,7 @@ char mcSaveMain()
             // do nothing ...
         break;
         case 1:
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
             mcSetStep(MC_FORMAT_END, MC_MSG_END_FORMAT);
             mcFormatEndInit();
 #else
@@ -269,7 +269,11 @@ char mcSaveMain()
             mc_header_buf[mc_ctrl.sel_file] = mc_header;
         }
 
+#if defined(BUILD_JP_VERSION)
+        if (pad[0].one & 0x60)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (pad[0].one & 0x50)
+#endif
         {
             SeStartFix(1, 0, 0x1000, 0x1000, MC_MSG_SEL_SLOT);
 
@@ -282,7 +286,7 @@ char mcSaveMain()
     case MC_ERR_END:
         end_flg = 2;
     break;
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
     case MC_FORMAT_END:
         if (mcFormatEnd() != 0)
         {
@@ -303,6 +307,9 @@ char mcSaveMain()
 char mcLoadMain()
 {
     char end_flg;
+#if defined(BUILD_JP_VERSION)
+    static char new_album_flg;
+#endif
 
     end_flg = 0;
 
@@ -311,30 +318,41 @@ char mcLoadMain()
     switch(mc_ctrl.step)
     {
     case MC_INIT:
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         mc_newalbum_flg = 0;
+#endif
 
         if (mc_ctrl.mode == MC_MODE_GAMESAVE || mc_ctrl.mode == MC_MODE_GAMELOAD || mc_ctrl.mode == MC_MODE_STARTCHECK)
         {
             mcSetStep(MC_SEL_SLOT, MC_MSG_SEL_SLOT);
+        }
+        else
+        {
+            switch (mc_ctrl.mode)
+            {
+            case 3:
+                mcSetStep(MC_SEL_NEW_OR_LOAD, MC_MSG_SEL_NEW_OR_LOAD);
             break;
+            case 4:
+            case 5:
+                mcSetStep(MC_CAP_ALBUM_LOAD, MC_MSG_CAP_ALBUM_LOAD);
+            break;
+            case 6:
+                mcSetStep(MC_SEL_NEW_OR_LOAD, MC_MSG_SEL_NEW_OR_LOAD2);
+            break;
+            }
         }
 
-        switch (mc_ctrl.mode)
-        {
-        case 3:
-            mcSetStep(MC_SEL_NEW_OR_LOAD, MC_MSG_SEL_NEW_OR_LOAD);
-        break;
-        case 4:
-        case 5:
-            mcSetStep(MC_CAP_ALBUM_LOAD, MC_MSG_CAP_ALBUM_LOAD);
-        break;
-        case 6:
-            mcSetStep(MC_SEL_NEW_OR_LOAD, MC_MSG_SEL_NEW_OR_LOAD2);
-        break;
-        }
+#if defined(BUILD_JP_VERSION)
+        new_album_flg = 0;
+#endif
     break;
     case MC_SEL_NEW_OR_LOAD:
+#if defined(BUILD_JP_VERSION)
+        switch (mcCtrlYesno(1))
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         switch (mcCtrl3taku(1))
+#endif
         {
         case 0:
             // do nothing ...
@@ -342,7 +360,11 @@ char mcLoadMain()
         case 1:
             mcSetStep(MC_END, MC_MSG_NONE);
 
+#if defined(BUILD_JP_VERSION)
+            new_album_flg = 1;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             mc_newalbum_flg = 1;
+#endif
         break;
         case 2:
             mcSetStep(MC_SEL_SLOT, MC_MSG_SEL_SLOT);
@@ -360,7 +382,11 @@ char mcLoadMain()
         }
     break;
     case MC_CAP_ALBUM_LOAD:
+#if defined(BUILD_JP_VERSION)
+        if (pad[0].one & 0x60)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (pad[0].one & 0x50)
+#endif
         {
             mcSetStep(MC_SEL_SLOT, MC_MSG_SEL_SLOT);
         }
@@ -380,7 +406,7 @@ char mcLoadMain()
         case 3:
             mcSetStep(MC_SEL_NEW_OR_LOAD, MC_MSG_SEL_NEW_OR_LOAD2);
         break;
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
         case 4:
             mcSetStep(MC_DISP_ERR, MC_MSG_ERR_NOCARD);
         break;
@@ -493,7 +519,11 @@ char mcLoadMain()
         }
     break;
     case MC_LOAD_END:
+#if defined(BUILD_JP_VERSION)
+        if (pad[0].one & 0x60)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (pad[0].one & 0x50)
+#endif
         {
             SeStartFix(1, 0, 0x1000, 0x1000, 0);
             mcSetStep(MC_END, MC_MSG_NONE);
@@ -502,6 +532,9 @@ char mcLoadMain()
     case MC_END:
         end_flg = 1;
 
+#if defined(BUILD_JP_VERSION)
+        if (new_album_flg != 0)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (
             (
                 mc_ctrl.mode == MC_MODE_ALBUMSAVE ||
@@ -510,6 +543,7 @@ char mcLoadMain()
             ) &&
             mc_newalbum_flg != 0
         )
+#endif
         {
             end_flg = 3;
 
@@ -645,7 +679,11 @@ char mcCtrlCheck()
 
 char mcCtrlSelSlot()
 {
+#if defined(BUILD_JP_VERSION)
+    if (pad[0].one & 0x20)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     if (pad[0].one & 0x40)
+#endif
     {
         SeStartFix(1, 0, 0x1000, 0x1000, 0);
 
@@ -662,14 +700,18 @@ char mcCtrlSelSlot()
         return 2;
     }
 
+#if defined(BUILD_JP_VERSION)
+    if (pad[0].one & 0x40)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     if (pad[0].one & 0x10)
+#endif
     {
         SeStartFix(3, 0, 0x1000, 0x1000, 0);
 
         return 2;
     }
 
-    if (*key_now[1] == 1 || Ana2PadDirCnt(2) == 1)
+    if (PAD_BTN_PRESSED(PAD_DPAD_DOWN) || PAD_LANA_PRESSED(PAD_LANA_DOWN))
     {
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -680,7 +722,7 @@ char mcCtrlSelSlot()
             mc_ctrl.port = 0;
         }
     }
-    else if (*key_now[0] == 1 || Ana2PadDirCnt(0) == 1)
+    else if (PAD_BTN_PRESSED(PAD_DPAD_UP) || PAD_LANA_PRESSED(PAD_LANA_UP))
     {
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -745,6 +787,7 @@ char mcCtrlFileSel()
     if (mc_ctrl.sub_step == 1)
     {
         mcAcsReq(7);
+
         mc_ctrl.sub_step = 2;
     }
     else
@@ -755,13 +798,18 @@ char mcCtrlFileSel()
             {
                 return 3;
             }
+
             mc_ctrl.sub_step = 1;
         }
     }
 
     mc_ctrl.sel_cur = mc_ctrl.now_cur;
 
+#if defined(BUILD_JP_VERSION)
+    if (pad[0].one & 0x20)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     if (pad[0].one & 0x40)
+#endif
     {
         if (mc_ctrl.mode == 2 || mc_ctrl.mode == 3 || mc_ctrl.mode == 4 || mc_ctrl.mode == 5 || mc_ctrl.mode == 6)
         {
@@ -788,14 +836,15 @@ char mcCtrlFileSel()
 
                     return 0;
                 }
-                else {
+                else
+                {
                     SeStartFix(1, 0, 0x1000, 0x1000, 0);
 
                     return 4;
                 }
-
-            } else {
-
+            }
+            else
+            {
                 switch (mc_ctrl.album.sta[mc_ctrl.now_cur])
                 {
                 case 3:
@@ -837,14 +886,18 @@ char mcCtrlFileSel()
     }
     else
     {
+#if defined(BUILD_JP_VERSION)
+        if (pad[0].one & 0x40)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (pad[0].one & 0x10)
+#endif
         {
             SeStartFix(3, 0, 0x1000, 0x1000, 0);
 
             return 2;
         }
 
-        if (*key_now[1] == 1 || Ana2PadDirCnt(2) == 1)
+        if (PAD_BTN_PRESSED(PAD_DPAD_DOWN) || PAD_LANA_PRESSED(PAD_LANA_DOWN))
         {
             if (num > 1)
             {
@@ -858,7 +911,7 @@ char mcCtrlFileSel()
                 mc_ctrl.now_cur = 0;
             }
         }
-        else if (*key_now[0] == 1 || Ana2PadDirCnt(0) == 1)
+        else if (PAD_BTN_PRESSED(PAD_DPAD_UP) || PAD_LANA_PRESSED(PAD_LANA_UP))
         {
             if (num > 1)
             {
@@ -1221,25 +1274,29 @@ u_char mc_msn_flg = 0;
 u_char mc_newalbum_flg = 0;
 u_int mc_album_type = 0;
 u_int mc_photo_num = 0;
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
 u_char mc_language = 0;
 short int mc_check_timer = 0;
 #endif
 
 char mcCtrlDispErr()
 {
+#if defined(BUILD_JP_VERSION)
+    if (pad[0].one & 0x60)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     if (pad[0].one & 0x50)
+#endif
     {
         SeStartFix(1, 0, 0x1000, 0x1000, 0x0);
 
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
         mc_check_timer = 0;
 #endif
 
         return 1;
     }
 
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
     if (mc_check_timer >= 1)
     {
         mc_check_timer--;
@@ -1282,29 +1339,37 @@ char mcCtrlDispErr()
 
 char mcCtrlYesno(int def_pos)
 {
+#if defined(BUILD_JP_VERSION)
+    register int step asm("v1"); // HACK: fixes regswap
+    MC_CTRL *mc; // not in STAB
+#endif
+
     if (mc_ctrl.sub_step == MC_INIT)
     {
-        mc_ctrl.sub_step = 1;
+        mc_ctrl.sub_step = MC_CHECK;
         mc_ctrl.now_cur = def_pos;
     }
 
-#ifdef BUILD_EU_VERSION
-    if (mc_ctrl.step != MC_SEL_NEW_OR_LOAD && mc_ctrl.step != MC_SEL_GOTITLE)
-#else
-    if (mc_ctrl.step != MC_SEL_NEW_OR_LOAD)
-#endif
+#if defined(BUILD_JP_VERSION)
+    step = mc_ctrl.step;
+
+    do {} while (0); // HACK: fixes codegen
+
+    mc = &mc_ctrl;
+
+    if (step != MC_SEL_NEW_OR_LOAD)
     {
-        if (mc_ctrl.sub_step == MC_CHECK)
+        if (mc->sub_step == MC_CHECK)
         {
             mcAcsReq(7);
 
-            mc_ctrl.sub_step = 2;
+            mc->sub_step = MC_SEL_NEW_OR_LOAD;
         }
-        else  if (mcAcsMain() != 0)
+        else if (mcAcsMain() != 0)
         {
-            if (mc_ctrl.acs.sta == 0)
+            if (mc->acs.sta == 0)
             {
-                mc_ctrl.sub_step = 1;
+                mc->sub_step = MC_CHECK;
             }
             else
             {
@@ -1312,8 +1377,38 @@ char mcCtrlYesno(int def_pos)
             }
         }
     }
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+#if defined(BUILD_US_VERSION)
+    if (mc_ctrl.step != MC_SEL_NEW_OR_LOAD)
+#elif defined(BUILD_EU_VERSION)
+    if (mc_ctrl.step != MC_SEL_NEW_OR_LOAD && mc_ctrl.step != MC_SEL_GOTITLE)
+#endif
+    {
+        if (mc_ctrl.sub_step == MC_CHECK)
+        {
+            mcAcsReq(7);
 
+            mc_ctrl.sub_step = MC_SEL_NEW_OR_LOAD;
+        }
+        else  if (mcAcsMain() != 0)
+        {
+            if (mc_ctrl.acs.sta == 0)
+            {
+                mc_ctrl.sub_step = MC_CHECK;
+            }
+            else
+            {
+                return 4;
+            }
+        }
+    }
+#endif
+
+#if defined(BUILD_JP_VERSION)
+    if (pad[0].one & 0x20)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     if (pad[0].one & 0x40)
+#endif
     {
         SeStartFix(1, 0, 0x1000, 0x1000, 0);
 
@@ -1321,10 +1416,16 @@ char mcCtrlYesno(int def_pos)
         {
             return 1;
         }
-
-        return 2;
+        else
+        {
+            return 2;
+        }
     }
+#if defined(BUILD_JP_VERSION)
+    else if (pad[0].one & 0x40)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     else if (pad[0].one & 0x10)
+#endif
     {
         SeStartFix(3, 0, 0x1000, 0x1000, 0);
 
@@ -1332,7 +1433,10 @@ char mcCtrlYesno(int def_pos)
     }
     else
     {
-        if (*key_now[2] == 1 || Ana2PadDirCnt(3) == 1 || *key_now[3] == 1 || Ana2PadDirCnt(1) == 1)
+        if (
+            PAD_BTN_PRESSED(PAD_DPAD_LEFT) || PAD_LANA_PRESSED(PAD_LANA_LEFT) ||
+            PAD_BTN_PRESSED(PAD_DPAD_RIGHT) || PAD_LANA_PRESSED(PAD_LANA_RIGHT)
+        )
         {
             SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -1343,6 +1447,7 @@ char mcCtrlYesno(int def_pos)
     return 0;
 }
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 char mcCtrl3taku(int def_pos)
 {
     if (mc_ctrl.sub_step == 0)
@@ -1365,7 +1470,7 @@ char mcCtrl3taku(int def_pos)
         return 3;
     }
 
-    if (*key_now[2] == 1 || Ana2PadDirCnt(3) == 1)
+    if (PAD_BTN_PRESSED(PAD_DPAD_LEFT) || PAD_LANA_PRESSED(PAD_LANA_LEFT))
     {
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -1374,7 +1479,7 @@ char mcCtrl3taku(int def_pos)
             mc_ctrl.now_cur = 2;
         }
     }
-    else if (*key_now[3] == 1 || Ana2PadDirCnt(1)== 1)
+    else if (PAD_BTN_PRESSED(PAD_DPAD_RIGHT) || PAD_LANA_PRESSED(PAD_LANA_RIGHT))
     {
         SeStartFix(0, 0, 0x1000, 0x1000, 0);
 
@@ -1386,7 +1491,53 @@ char mcCtrl3taku(int def_pos)
 
     return 0;
 }
+#endif
 
+#if defined(BUILD_JP_VERSION)
+void mcInit(u_char mode, u_int *work_addr, u_char msn_flg)
+{
+    u_int i;
+
+    mcSetMessage(MC_MSG_NONE);
+
+    mc_ctrl.mode = mode;
+    mc_ctrl.port_mes = 1;
+    mc_ctrl.step = 0;
+    mc_ctrl.stepbak = 0;
+    mc_ctrl.sub_step = 0;
+    mc_ctrl.port = 0;
+    mc_ctrl.slot = 0;
+    mc_ctrl.now_cur = 0;
+    mc_ctrl.sel_cur = 0;
+    mc_ctrl.dir_size = 0;
+    mc_ctrl.sel_file = 0;
+    memset(mc_ctrl.rw.path, 0, sizeof(mc_ctrl.rw.path));
+    memset(mc_ctrl.rw.name, 0, sizeof(mc_ctrl.rw.name));
+    memset(mc_ctrl.rw.dir, 0, sizeof(mc_ctrl.rw.dir));
+    mc_ctrl.album.file_num = 0;
+    mc_ctrl.album.type = 0;
+    mc_ctrl.work_addr = work_addr;
+
+    for (i = 0; i < 5; i++)
+    {
+        mc_ctrl.album.file_no[i] = 0xff;
+        mc_ctrl.album.sta[i] = 0xff;
+    }
+
+    mc_ctrl.dir.file_num = 0;
+    mc_ctrl.dir.gamefile_num = 0;
+    mc_ctrl.dir.size = 0;
+
+    mc_game_size = mcGetFileSizeCeil(5, 4);
+    mc_album_size = mcGetFileSizeCeil(8, 4);
+
+    mcClearHeader();
+
+    sys_wrk.sreset_ng = 1;
+
+    mc_msn_flg = msn_flg;
+}
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 void mcInit(u_char mode, u_int *work_addr, u_char msn_flg)
 {
     mcSetMessage(MC_MSG_NONE);
@@ -1408,6 +1559,7 @@ void mcInit(u_char mode, u_int *work_addr, u_char msn_flg)
 
     sys_wrk.sreset_ng = 1;
 }
+#endif
 
 void mcSubInit()
 {
@@ -1428,7 +1580,8 @@ void mcSubInit()
     mc_ctrl.album.file_num = 0;
     mc_ctrl.album.type = 0;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < 5; i++)
+    {
         mc_ctrl.album.file_no[i] = 0xff;
         mc_ctrl.album.sta[i] = 0xff;
     }
@@ -1437,7 +1590,7 @@ void mcSubInit()
     mc_ctrl.dir.gamefile_num = 0;
     mc_ctrl.dir.size = 0;
 
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
     mc_check_timer = 0;
 #endif
 }
@@ -1456,7 +1609,7 @@ void mcClearHeader()
             mc_header_buf[i].game.minute = 0xff;
             mc_header_buf[i].game.sec = 0xff;
             mc_header_buf[i].game.msn_flg = 0;
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
             mc_header_buf[i].game.language = 0;
 #endif
             mc_header_buf[i].game.clear_flg = 0;
@@ -1479,7 +1632,7 @@ void mcClearHeader()
 void mcEnd()
 {
     sys_wrk.sreset_ng = 0;
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
     sys_wrk.language = mc_language & 0x7f;
     sys_wrk.pal_disp_mode = (mc_language & 0x80) != 0;
 #endif
@@ -1487,7 +1640,7 @@ void mcEnd()
 
 void mcSetStep(int step, int msg_no)
 {
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
     float rate;
 #endif
 
@@ -1497,7 +1650,7 @@ void mcSetStep(int step, int msg_no)
     mc_ctrl.step = step;
     mc_ctrl.sub_step = 0;
 
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
     if (step != MC_DISP_ERR)
     {
         return;
@@ -1528,12 +1681,23 @@ void mcSetStepAfterCheck()
         switch(mc_ctrl.acs.sta)
         {
         case 0:
+#if defined(BUILD_JP_VERSION)
+            if (mc_ctrl.mode == MC_MODE_GAMESAVE || mc_ctrl.mode == MC_MODE_ALBUMSAVE)
+            {
+                mcSetStep(MC_SEL_FILE, MC_MSG_SEL_SAVEFILE);
+            }
+            else
+            {
+                mcSetStep(MC_SEL_FILE, MC_MSG_SEL_LOADFILE);
+            }
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             mcSetStep(MC_SEL_FILE, MC_MSG_SEL_SAVEFILE);
 
             if (mc_ctrl.mode == MC_MODE_ALBUMSAVE && is_newdata_albmside != 0 && mcCheckEmpty(0) == 0)
             {
                 mc_ctrl.sel_cur = mc_ctrl.album.file_num;
             }
+#endif
         break;
         case 4:
             mcSetStep(MC_SEL_MAKE_DIR, MC_MSG_SEL_MAKE_DIR);
@@ -1570,7 +1734,18 @@ void mcSetStepAfterCheck()
         switch(mc_ctrl.acs.sta)
         {
         case 0:
+#if defined(BUILD_JP_VERSION)
+            if (mc_ctrl.mode == MC_MODE_GAMESAVE || mc_ctrl.mode == MC_MODE_ALBUMSAVE)
+            {
+                mcSetStep(MC_SEL_FILE, MC_MSG_SEL_SAVEFILE);
+            }
+            else
+            {
+                mcSetStep(MC_SEL_FILE, MC_MSG_SEL_LOADFILE);
+            }
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             mcSetStep(MC_SEL_FILE, MC_MSG_SEL_LOADFILE);
+#endif
         break;
         case 1:
             if (mc_ctrl.mode == MC_MODE_GAMESAVE || mc_ctrl.mode == MC_MODE_GAMELOAD || mc_ctrl.mode == MC_MODE_STARTCHECK)
@@ -1589,7 +1764,9 @@ void mcSetStepAfterCheck()
             if (mc_ctrl.mode == MC_MODE_GAMESAVE || mc_ctrl.mode == MC_MODE_GAMELOAD || mc_ctrl.mode == MC_MODE_STARTCHECK)
             {
                 mcSetStep(MC_DISP_ERR, MC_MSG_ERR_NODIR);
-            } else {
+            }
+            else
+            {
                 mcSetStep(MC_DISP_ERR, MC_MSG_ERR_NOALBUMFILE);
             }
         break;
@@ -1609,7 +1786,7 @@ void mcSetStepAfterCheck()
     }
 }
 
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
 void mcFormatEndInit()
 {
     mc_ctrl.cnt = 0;

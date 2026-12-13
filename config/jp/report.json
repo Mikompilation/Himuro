@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 96.27850934406196,
+    "fuzzy_match_percent": 96.94378458538729,
     "total_code": "1165232",
-    "matched_code": "1121868",
-    "matched_code_percent": 96.27850934406196,
+    "matched_code": "1129620",
+    "matched_code_percent": 96.94378458538729,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3250,
-    "matched_functions_percent": 95.75721862109606,
+    "matched_functions": 3268,
+    "matched_functions_percent": 96.28756629345905,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -25155,9 +25155,14 @@
     {
       "name": "mc/mc_main",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "7752",
+        "matched_code": "7752",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 18,
+        "matched_functions": 18,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -25165,14 +25170,17 @@
         {
           "name": ".text",
           "size": "7808",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -25180,91 +25188,109 @@
         {
           "name": "mcSaveMain",
           "size": "1176",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlSelSlot",
           "size": "388",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlCheck",
           "size": "556",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcSetStepAfterCheck",
           "size": "468",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlFileSel",
           "size": "980",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcSetStep",
           "size": "72",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlYesno",
           "size": "396",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlMakeDir",
           "size": "804",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlSave",
           "size": "220",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlFormat",
           "size": "100",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlDispErr",
           "size": "188",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlDelete",
           "size": "388",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcEnd",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcLoadMain",
           "size": "1148",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlLoad",
           "size": "228",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcSubInit",
           "size": "184",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcInit",
           "size": "308",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcClearHeader",
           "size": "136",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26295,14 +26321,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 96.27850934406196,
+        "fuzzy_match_percent": 96.94378458538729,
         "total_code": "1165232",
-        "matched_code": "1121868",
-        "matched_code_percent": 96.27850934406196,
+        "matched_code": "1129620",
+        "matched_code_percent": 96.94378458538729,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3250,
-        "matched_functions_percent": 95.75721862109606,
+        "matched_functions": 3268,
+        "matched_functions_percent": 96.28756629345905,
         "complete_data_percent": 100.0,
         "total_units": 154
       }
