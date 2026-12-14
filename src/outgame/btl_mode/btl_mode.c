@@ -45,7 +45,9 @@ long int msn_total_score = 0;
 long int msn_bonus = 0;
 int stage_all_clear_bak = 0;
 int btl_mode_bgm_init = 0;
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 int btl_clear_disp = 0;
+#endif
 
 void BattleModeStageInit()
 {
@@ -186,7 +188,8 @@ void BattleModeStageMain()
 
         ingame_wrk.stts &= 0x40 | 0x10 | 0x4 | 0x2 | 0x1;
 
-        GameModeChange(0x3);
+        GameModeChange(3);
+
         EAdpcmFadeOut(60);
     break;
     case BTL_MODE_SAVE1:
@@ -282,6 +285,7 @@ void BattleModeInfomationDisp()
     return;
 }
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 int CheckClearAllS()
 {
     int i;
@@ -296,6 +300,7 @@ int CheckClearAllS()
 
     return i >= 20;
 }
+#endif
 
 void BattleModeClear()
 {
@@ -310,7 +315,9 @@ void BattleModeClear()
     rank = 0;
     no_dmg = 0;
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     btl_clear_disp = 0;
+#endif
 
     if (EnemyUseJudge(0) != 0)
     {
@@ -360,12 +367,19 @@ void BattleModeClear()
 
     if (CheckClearAllFirst() != 0)
     {
+#if defined(BUILD_JP_VERSION)
+        if (cam_custom_wrk.func_spe[3] == 0)
+        {
+            cam_custom_wrk.func_spe[3] = 1;
+        }
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         if (cam_custom_wrk.func_spe[0] == 0)
         {
             cam_custom_wrk.func_spe[0] = 1;
 
             btl_clear_disp = 1;
         }
+#endif
 
         CallMissionAllClear();
     }
@@ -374,6 +388,7 @@ void BattleModeClear()
         CallMissionClear();
     }
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     if (cam_custom_wrk.func_spe[1] == 0 && CheckClearAllS() != 0)
     {
         cam_custom_wrk.func_spe[1] = 1;
@@ -383,6 +398,7 @@ void BattleModeClear()
             btl_clear_disp = 2;
         }
     }
+#endif
 
     btl_wrk.mode = BTL_MODE_CLEAR;
 }

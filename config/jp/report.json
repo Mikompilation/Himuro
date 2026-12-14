@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 98.75149326486056,
+    "fuzzy_match_percent": 98.93068504812776,
     "total_code": "1165232",
-    "matched_code": "1150684",
-    "matched_code_percent": 98.75149326486056,
+    "matched_code": "1152772",
+    "matched_code_percent": 98.93068504812776,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3339,
-    "matched_functions_percent": 98.3794932233353,
+    "matched_functions": 3348,
+    "matched_functions_percent": 98.64466705951679,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -26049,9 +26049,14 @@
     {
       "name": "outgame/btl_mode/btl_mode",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "2088",
+        "matched_code": "2088",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 9,
+        "matched_functions": 9,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -26059,14 +26064,17 @@
         {
           "name": ".text",
           "size": "2096",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26074,46 +26082,55 @@
         {
           "name": "BattleModeStageInit",
           "size": "360",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "BattleModeStageMain",
           "size": "992",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CheckClearAll",
           "size": "68",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CheckClearAllFirst",
           "size": "48",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "isBattleModeGame",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "BattleModeInfomationDisp",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "BattleModeClear",
           "size": "544",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "BattleModeScoreRecord",
           "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetBattleEnd",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26456,14 +26473,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 98.75149326486056,
+        "fuzzy_match_percent": 98.93068504812776,
         "total_code": "1165232",
-        "matched_code": "1150684",
-        "matched_code_percent": 98.75149326486056,
+        "matched_code": "1152772",
+        "matched_code_percent": 98.93068504812776,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3339,
-        "matched_functions_percent": 98.3794932233353,
+        "matched_functions": 3348,
+        "matched_functions_percent": 98.64466705951679,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

@@ -35,7 +35,9 @@ extern int btl_clear_disp;
 void BattleModeStageInit();
 void BattleModeStageMain();
 void BattleModeInfomationDisp();
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 int CheckClearAllS();
+#endif
 void BattleModeClear();
 void BattleModeScoreRecord(long int score);
 int isBattleModeGame();
