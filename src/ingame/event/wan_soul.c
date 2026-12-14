@@ -4,6 +4,12 @@
 #include "enums.h"
 #include "wan_soul.h"
 
+// gcc/src/newlib/libm/math/sf_sin.c
+float sinf(float x);
+
+// gcc/src/newlib/libm/math/wf_sqrt.c
+float sqrtf(float x);
+
 // #include <cstdlib.h>
 // RAND_MAX = (2**31-1)
 #define RAND_MAX 2147483647
@@ -27,16 +33,24 @@
 #include "os/eeiop/cdvd/eecdvd.h"
 #include "os/eeiop/eese.h"
 
-WANDER_SOUL_WRK wander_soul_wrk[1] = {0};
-
 static int ene_face_load_id;
 static void *ws_noise_buf;
 static void *face_buff;
+#if defined(BUILD_JP_VERSION)
+static u_short adpcm_wait_limit = 0;
+static void *p_deform_buf = NULL;
+static void *overlap_buf = NULL;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 static u_short adpcm_wait_limit;
 static void *p_deform_buf;
 static void *overlap_buf;
 static u_char soul_tell_mode;
+#endif
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 static short int telling_count;
+#endif
+
+WANDER_SOUL_WRK wander_soul_wrk[1] = {0};
 
 static sceVu0FVECTOR save_soul_pos;
 static sceVu0FVECTOR end_cam_pos;
@@ -74,7 +88,7 @@ float GetDist3(sceVu0FVECTOR v1, sceVu0FVECTOR v2)
 
     sceVu0SubVector(temp, v2, v1);
 
-    return SgSqrtf(sceVu0InnerProduct(temp, temp));
+    return VER_SQRTF(sceVu0InnerProduct(temp, temp));
 }
 
 float GetDistPlyr(sceVu0FVECTOR plyr, sceVu0FVECTOR soul)
@@ -87,7 +101,7 @@ float GetDistPlyr(sceVu0FVECTOR plyr, sceVu0FVECTOR soul)
 
     sceVu0SubVector(temp, temp, plyr);
 
-    return SgSqrtf(sceVu0InnerProduct(temp, temp));
+    return VER_SQRTF(sceVu0InnerProduct(temp, temp));
 }
 
 void* SetEffectsWithScale(sceVu0FVECTOR pos, SOUL_EFF_PARAM *param, float scale, float rgb)
@@ -130,12 +144,14 @@ void ReviveWanderSoul()
 {
     int i;
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     telling_count = 0;
     ws_noise_buf = NULL;
     face_buff = NULL;
     adpcm_wait_limit = 0;
     p_deform_buf = NULL;
     overlap_buf = NULL;
+#endif
 
     for (i = 0; i < 1; i++)
     {
@@ -245,6 +261,10 @@ void WansoLateInit(WANDER_SOUL_WRK *wswrk)
     wswrk->arate = 1.0f;
 
     RegisterWansoEffect(wswrk);
+
+#if defined(BUILD_JP_VERSION)
+    ws_noise_buf = NULL;
+#endif
 }
 
 void ReleaseWanderSoul(u_char data_id)
@@ -299,7 +319,7 @@ void SoulFloating(sceVu0FVECTOR pos, float *rgb)
 {
     static int time = 0;
 
-    pos[1] = SgSinf((time / 80.0f) * PI) * 15.0f;
+    pos[1] = VER_SINF((time / 80.0f) * PI) * 15.0f;
 
     pos[0] = 0.0f;
     pos[2] = 0.0f;
@@ -342,6 +362,10 @@ void Change2WanSoExtinct(WANDER_SOUL_WRK *wswrk)
     wswrk->state = ST_WANSO_EXTINCT;
     wswrk->vanish = SOUL_LIGHT_WAIT;
     wswrk->destination = NULL;
+
+#if defined(BUILD_JP_VERSION)
+    adpcm_wait_limit = 0;
+#endif
 }
 
 void FinishWanSoWrk(WANDER_SOUL_WRK *wswrk)
@@ -367,6 +391,12 @@ void FinishWanSoWrk(WANDER_SOUL_WRK *wswrk)
     plyr_wrk.soulp[3] = 0.0f;
 
     furn_disp_flg = 0;
+
+#if defined(BUILD_JP_VERSION)
+    face_buff = NULL;
+
+    StopTellingCamera();
+#endif
 }
 
 void ComeOnSignal(float *scale, float *rgb, u_short time)
@@ -391,7 +421,7 @@ float GetRot(sceVu0FVECTOR a, sceVu0FVECTOR b)
 
     sceVu0SubVector(temp, b, a);
 
-    return SgAtan2f(temp[0], temp[2]);
+    return VER_ATAN2F(temp[0], temp[2]);
 }
 
 int RotCheck2(float rot1, float rot2, u_short range)
@@ -445,7 +475,7 @@ int SetMoveDirect(WANDER_SOUL_WRK *wswrk, float s2p_len)
     {
         sceVu0SubVector(temp, *tempdes, wswrk->ori_pos);
 
-        rot1 = SgAtan2f(temp[0], temp[2]);
+        rot1 = VER_ATAN2F(temp[0], temp[2]);
 
         if (RotCheck2(rot1, rot2, 30) == 0)
         {
@@ -509,7 +539,7 @@ float GetKnotDist(sceVu0FMATRIX mat)
     sceVu0ApplyMatrix(last_p, mat, coeff);
     sceVu0SubVector(coeff, last_p, first_p);
 
-    return SgSqrtf(sceVu0InnerProduct(coeff, coeff));
+    return VER_SQRTF(sceVu0InnerProduct(coeff, coeff));
 }
 
 void SetWansoSpeed(WANDER_SOUL_WRK *wswrk, float dist)
@@ -530,7 +560,7 @@ void SetWansoSpeed(WANDER_SOUL_WRK *wswrk, float dist)
         }
         else
         {
-            wswrk->spl_speed = SgSqrtf(sceVu0InnerProduct(plyr_wrk.move_box.spd, plyr_wrk.move_box.spd));
+            wswrk->spl_speed = VER_SQRTF(sceVu0InnerProduct(plyr_wrk.move_box.spd, plyr_wrk.move_box.spd));
         }
     }
 }
@@ -656,7 +686,7 @@ void OneSoulCtrl(WANDER_SOUL_WRK *wswrk, float *srate, float *arate)
     dist = GetDistPlyr(plyr_wrk.move_box.pos, wswrk->ori_pos);
 
     GetDistV(plyr_wrk.move_box.pos, wswrk->ori_pos);
-    SgSqrtf(sceVu0InnerProduct(wswrk->speedv, wswrk->speedv));
+    VER_SQRTF(sceVu0InnerProduct(wswrk->speedv, wswrk->speedv));
 
     visible = WansoAlphaCtrl(wswrk, dist);
 
@@ -788,7 +818,11 @@ void OneSoulCtrl(WANDER_SOUL_WRK *wswrk, float *srate, float *arate)
             break;
         }
         wswrk->state = ST_WANSO_TELL;
+    // fall-through
     case ST_WANSO_TELL: {
+#if defined(BUILD_JP_VERSION)
+        static short int telling_count = 0;
+#endif
         static u_char *strp;
         static signed char noise_in_time;
         static u_short se_no;
@@ -812,6 +846,10 @@ void OneSoulCtrl(WANDER_SOUL_WRK *wswrk, float *srate, float *arate)
             if (wswrk->face_id != 0xffff)
             {
                 ene_face_load_id = LoadReq(wswrk->face_id, LOAD_ADDRESS_21);
+
+#if defined(BUILD_JP_VERSION)
+                face_buff = NULL;
+#endif
 
                 face_load_end = 0;
             }
@@ -908,7 +946,11 @@ void WanderSoulCtrl()
     {
         if (wswrk->state == ST_WANSO_VACANT)
         {
-            if (overlap_buf != NULL && time++ > '(')
+#if defined(BUILD_JP_VERSION)
+            if (overlap_buf != NULL && time++ > 70)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+            if (overlap_buf != NULL && time++ > 40)
+#endif
             {
                 ResetEffects(overlap_buf);
 
@@ -944,6 +986,10 @@ void WanderSoulCtrl()
     }
 }
 
+#if defined(BUILD_JP_VERSION)
+static u_char soul_tell_mode = 0;
+#endif
+
 u_char CallSoulTellingCamera(sceVu0FVECTOR soul_pos, sceVu0FVECTOR relative_camera_pos, sceVu0FVECTOR relative_interest, sceVu0FVECTOR relative_soul_pos)
 {
     sceVu0FVECTOR tempv;
@@ -973,7 +1019,7 @@ u_char CallSoulTellingCamera(sceVu0FVECTOR soul_pos, sceVu0FVECTOR relative_came
 
     sceVu0SubVector(tempv, soul_pos, plyr_wrk.move_box.pos);
 
-    plyr_wrk.move_box.rot[1] = SgAtan2f(tempv[0], tempv[2]);
+    plyr_wrk.move_box.rot[1] = VER_ATAN2F(tempv[0], tempv[2]);
 
     sceVu0UnitMatrix(mtx);
     sceVu0RotMatrix(mtx, mtx, plyr_wrk.move_box.rot);
@@ -985,7 +1031,11 @@ u_char CallSoulTellingCamera(sceVu0FVECTOR soul_pos, sceVu0FVECTOR relative_came
     camera.roll = PI;
     camera.fov = PI / 3;
 
+#if defined(BUILD_JP_VERSION)
+    soul_tell_mode = 2;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     soul_tell_mode = 0;
+#endif
 
     return turn;
 }
@@ -1006,16 +1056,33 @@ void CallSoulTellingCameraIn(sceVu0FVECTOR soul_pos, sceVu0FVECTOR mic_eye_pos, 
 
 int SoulTellingCameraInCtrl()
 {
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     if (ingame_wrk.mode != INGAME_MODE_WANDER_SOUL)
     {
         return 0;
     }
+#endif
 
+#if defined(BUILD_JP_VERSION)
+    if (soul_tell_mode == 1)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     if (soul_tell_mode != 0)
+#endif
     {
         sceVu0AddVector(camera.p, camera.p, cam_move_speed);
         sceVu0AddVector(camera.i, camera.i, cam_ref_adjust_val);
     }
 
+#if defined(BUILD_JP_VERSION)
+    return soul_tell_mode;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     return 1;
+#endif
 }
+
+#if defined(BUILD_JP_VERSION)
+void StopTellingCamera()
+{
+    soul_tell_mode = 0;
+}
+#endif

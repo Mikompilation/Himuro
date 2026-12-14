@@ -31,43 +31,43 @@ typedef enum
 } EN_ST_WANDER_SOUL;
 
 typedef struct {
-	EN_ST_WANDER_SOUL state;
-	EN_ST_WANDER_SOUL vanish;
-	u_char id;
-	u_char disp_flg;
-	u_char turn;
-	u_char move_flg;
-	u_short count;
-	float spl_speed;
-	sceVu0FMATRIX sp_mat;
-	sceVu0FVECTOR ori_pos;
-	sceVu0FVECTOR disp_pos;
-	sceVu0FVECTOR speedv;
-	sceVu0FVECTOR accelv;
-	u_char type;
-	u_char message_id;
-	u_short face_id;
-	u_short adpcm_id;
-	u_char spl_flg;
-	sceVu0FVECTOR *destination;
-	u_char room_no;
-	float dist;
-	void *eff_buff;
-	u_int wanso_wait_time;
-	float srate;
-	float arate;
-	float lightpower;
+    EN_ST_WANDER_SOUL state;
+    EN_ST_WANDER_SOUL vanish;
+    u_char id;
+    u_char disp_flg;
+    u_char turn;
+    u_char move_flg;
+    u_short count;
+    float spl_speed;
+    sceVu0FMATRIX sp_mat;
+    sceVu0FVECTOR ori_pos;
+    sceVu0FVECTOR disp_pos;
+    sceVu0FVECTOR speedv;
+    sceVu0FVECTOR accelv;
+    u_char type;
+    u_char message_id;
+    u_short face_id;
+    u_short adpcm_id;
+    u_char spl_flg;
+    sceVu0FVECTOR *destination;
+    u_char room_no;
+    float dist;
+    void *eff_buff;
+    u_int wanso_wait_time;
+    float srate;
+    float arate;
+    float lightpower;
 } WANDER_SOUL_WRK;
 
 typedef struct {
-	u_char r1;
-	u_char g1;
-	u_char b1;
-	float scale1;
-	u_char r2;
-	u_char g2;
-	u_char b2;
-	float scale2;
+    u_char r1;
+    u_char g1;
+    u_char b1;
+    float scale1;
+    u_char r2;
+    u_char g2;
+    u_char b2;
+    float scale2;
 } SOUL_EFF_PARAM;
 
 extern WANDER_SOUL_WRK wander_soul_wrk[1];
@@ -110,5 +110,8 @@ void WanderSoulCtrl();
 u_char CallSoulTellingCamera(sceVu0FVECTOR soul_pos, sceVu0FVECTOR relative_camera_pos, sceVu0FVECTOR relative_interest, sceVu0FVECTOR relative_soul_pos);
 void CallSoulTellingCameraIn(sceVu0FVECTOR soul_pos, sceVu0FVECTOR mic_eye_pos, int time);
 int SoulTellingCameraInCtrl();
+#if defined(BUILD_JP_VERSION)
+void StopTellingCamera();
+#endif
 
 #endif // INGAME_EVENT_WAN_SOUL_H

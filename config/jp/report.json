@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 98.93068504812776,
+    "fuzzy_match_percent": 99.52318508245568,
     "total_code": "1165232",
-    "matched_code": "1152772",
-    "matched_code_percent": 98.93068504812776,
+    "matched_code": "1159676",
+    "matched_code_percent": 99.52318508245568,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3348,
-    "matched_functions_percent": 98.64466705951679,
+    "matched_functions": 3387,
+    "matched_functions_percent": 99.79375368296995,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -26143,9 +26143,14 @@
     {
       "name": "ingame/event/wan_soul",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "6904",
+        "matched_code": "6904",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 39,
+        "matched_functions": 39,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -26153,14 +26158,17 @@
         {
           "name": ".text",
           "size": "6960",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26168,196 +26176,235 @@
         {
           "name": "SetFirstDestination",
           "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetDist3",
           "size": "92",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetDistPlyr",
           "size": "136",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetEffectsWithScale",
           "size": "368",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetUsableWanSoWrkID",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetNewSpeed",
           "size": "76",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "NewMissionInitWanderSoul",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ReviveWanderSoul",
           "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "RegisterWansoEffect",
           "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "BSplinePos",
           "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ClearWanderSoulOne",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CallWanderSoul",
           "size": "128",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "WansoLateInit",
           "size": "232",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ReleaseWanderSoul",
           "size": "68",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "WanSoNearJudge",
           "size": "56",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "WanSoTouchJudge",
           "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SoulFloating",
           "size": "108",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetSoulNewMove",
           "size": "272",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "Change2WanSoExtinct",
           "size": "84",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "FinishWanSoWrk",
           "size": "100",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "StopTellingCamera",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ComeOnSignal",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "StopAbleDist",
           "size": "56",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetRot",
           "size": "44",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "RotCheck2",
           "size": "128",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetBSplinePos",
           "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetMoveDirect",
           "size": "252",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "AddVec2MatD",
           "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "Change2WanSoFloat",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "GetKnotDist",
           "size": "220",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SetWansoSpeed",
           "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "WansoPreTell",
           "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CallSoulTellingCameraIn",
           "size": "204",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "WansoAlphaCtrl",
           "size": "208",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "WansoExtinctCtrl",
           "size": "236",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "OneSoulCtrl",
           "size": "1856",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "CallSoulTellingCamera",
           "size": "380",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "WanderSoulCtrl",
           "size": "224",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SoulTellingCameraInCtrl",
           "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26473,14 +26520,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 98.93068504812776,
+        "fuzzy_match_percent": 99.52318508245568,
         "total_code": "1165232",
-        "matched_code": "1152772",
-        "matched_code_percent": 98.93068504812776,
+        "matched_code": "1159676",
+        "matched_code_percent": 99.52318508245568,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3348,
-        "matched_functions_percent": 98.64466705951679,
+        "matched_functions": 3387,
+        "matched_functions_percent": 99.79375368296995,
         "complete_data_percent": 100.0,
         "total_units": 154
       }
