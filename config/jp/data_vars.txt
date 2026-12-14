@@ -1781,3 +1781,11 @@ test_tex1                      = 0x340080; // type:SPRT_DAT numel:13 nosize
 // outgame/title.c
 title_sprt                     = 0x341b40; // type:SPRT_DAT numel:11
 font_sprt                      = 0x341ca0; // type:SPRT_DAT numel:20
+
+// outgame/btl_mode/btl_menu.c
+stage_load_dat0                = 0x342e80; // type:MSN_LOAD_DAT numel:7 nosize
+stage_load_dat1                = 0x342eb8; // type:MSN_LOAD_DAT numel:7 nosize
+stage_load_dat2                = 0x342ef0; // type:MSN_LOAD_DAT numel:7 nosize
+stage_load_dat3                = 0x342f28; // type:MSN_LOAD_DAT numel:7 nosize
+stage_load_dat4                = 0x342f60; // type:MSN_LOAD_DAT numel:7 nosize
+free_dat                       = 0x342fb0; // type:FREE_DAT numel:39 nosize

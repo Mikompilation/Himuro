@@ -13,14 +13,14 @@ typedef struct {
     u_char floor;
 } FREE_DAT;
 
-// extern MSN_LOAD_DAT stage_load_dat0[0];
-// extern MSN_LOAD_DAT stage_load_dat1[0];
-// extern MSN_LOAD_DAT stage_load_dat2[0];
-// extern MSN_LOAD_DAT stage_load_dat3[0];
-// extern MSN_LOAD_DAT stage_load_dat4[0];
-// extern MSN_LOAD_DAT *stage_load_dat[0];
-// extern FREE_DAT free_dat[0];
-// extern BTL_SAVE_STR btl_save_str[0];
+// extern MSN_LOAD_DAT stage_load_dat0[];
+// extern MSN_LOAD_DAT stage_load_dat1[];
+// extern MSN_LOAD_DAT stage_load_dat2[];
+// extern MSN_LOAD_DAT stage_load_dat3[];
+// extern MSN_LOAD_DAT stage_load_dat4[];
+// extern MSN_LOAD_DAT *stage_load_dat[];
+// extern FREE_DAT free_dat[];
+// extern BTL_SAVE_STR btl_save_str[];
 // extern u_long btl_save_str_num;
 
 void FreeModeMain();

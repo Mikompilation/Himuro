@@ -12,7 +12,7 @@
 #include "ingame/entry/ap_fgost.h"
 #include "ingame/entry/ap_pgost.h"
 #include "ingame/entry/entry.h"
-#include "ingame/event/ev_load.h" // SetDataLoadWrk
+#include "ingame/event/ev_load.h"
 #include "ingame/event/ev_main.h"
 #include "ingame/event/ev_load_types.h"
 #include "ingame/event/wan_soul.h"
@@ -27,7 +27,7 @@
 #include "outgame/btl_mode/btl_mode.h"
 #include "outgame/outgame.h"
 #include "graphics/motion/mdlwork.h"
-// #include "graphics/motion/motion.h" // motInitEnemyAnm, motInitEnemyMdl
+// #include "graphics/motion/motion.h"
 #include "graphics/graph2d/effect_ene.h"
 #include "graphics/graph2d/message.h"
 #include "graphics/graph3d/load3d.h"
@@ -66,6 +66,7 @@ BTL_SAVE_STR btl_save_str[] = {
 };
 
 #define ENE_DMG_TEX_BASE_ADDRESS 0x98000
+
 void FreeModeMain()
 {
     char *str0 = "FREE MODE";
@@ -83,39 +84,39 @@ void FreeModeMain()
     SetInteger2(0, 230.0f, 110.0f, 0, 0x80, 0x80, 0x80, btl_wrk.csr[1]);
     SetInteger2(0, 230.0f, 150.0f, 0, 0x80, 0x80, 0x80, btl_wrk.csr[2]);
 
-    if (*key_now[5] == 1)
+    if (PAD_BTN_PRESSED(PAD_CROSS))
     {
-        OutGameModeChange(4);
+        OutGameModeChange(OUTGAME_MODE_TITLE);
 
         return;
     }
 
-    if (*key_now[7] == 1)
+    if (PAD_BTN_PRESSED(PAD_CIRCLE))
     {
         if (btl_wrk.csr[0] == 2)
         {
             ingame_wrk.game = 1;
 
-            GameModeChange(0);
+            GameModeChange(GAME_MODE_INIT);
 
             return;
         }
     }
-    else if (*key_now[0] == 1)
+    else if (PAD_BTN_PRESSED(PAD_DPAD_UP))
     {
         if (btl_wrk.csr[0] != 0)
         {
             btl_wrk.csr[0]--;
         }
     }
-    else if (*key_now[1] == 1)
+    else if (PAD_BTN_PRESSED(PAD_DPAD_DOWN))
     {
         if (btl_wrk.csr[0] < 2)
         {
             btl_wrk.csr[0]++;
         }
     }
-    else if (*key_now[2] == 1)
+    else if (PAD_BTN_PRESSED(PAD_DPAD_LEFT))
     {
         if (btl_wrk.csr[0] == 0)
         {
@@ -141,7 +142,7 @@ void FreeModeMain()
             }
         }
     }
-    else if (*key_now[3] == 1)
+    else if (PAD_BTN_PRESSED(PAD_DPAD_RIGHT))
     {
         if (btl_wrk.csr[0] == 0)
         {
@@ -242,24 +243,24 @@ void BattleModeMain()
     SetInteger2(0, 470.0f, 270.0f, 0, 0x80, 0x80, 0x80, stage_wrk[3].rank);
     SetInteger2(0, 470.0f, 310.0f, 0, 0x80, 0x80, 0x80, stage_wrk[4].rank);
 
-    if (*key_now[5] == 1)
+    if (PAD_BTN_PRESSED(PAD_CROSS))
     {
-        OutGameModeChange(4);
+        OutGameModeChange(OUTGAME_MODE_TITLE);
     }
-    else if (*key_now[7] == 1)
+    else if (PAD_BTN_PRESSED(PAD_CIRCLE))
     {
         ingame_wrk.game = 1;
 
-        GameModeChange(0);
+        GameModeChange(GAME_MODE_INIT);
     }
-    else if (*key_now[0] == 1)
+    else if (PAD_BTN_PRESSED(PAD_DPAD_UP))
     {
         if (btl_wrk.stage_no != 0)
         {
             btl_wrk.stage_no--;
         }
     }
-    else if (*key_now[1] == 1)
+    else if (PAD_BTN_PRESSED(PAD_DPAD_DOWN))
     {
         if (btl_wrk.stage_no < 4)
         {
@@ -480,6 +481,7 @@ void LoadStoryWrk()
             *dstp++ = *srcp++;
         }
     }
+
     ingame_wrk.init_flg = *srcp++;
     ingame_wrk.stts = *srcp++;
     ingame_wrk.msn_no = *srcp++;
