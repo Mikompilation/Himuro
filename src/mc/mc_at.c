@@ -7,7 +7,7 @@
 #include "ingame/menu/sp_menu.h"
 #include "ingame/menu/item.h"
 #include "graphics/graph2d/tim2.h"
-// #include "mc/mc_album.h" // mcAlbumSaveMain
+// #include "mc/mc_album.h"
 #include "mc/mc_disp.h"
 #include "mc/mc_main.h"
 

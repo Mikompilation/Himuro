@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 98.00245787963256,
+    "fuzzy_match_percent": 98.17066472599448,
     "total_code": "1165232",
-    "matched_code": "1141956",
-    "matched_code_percent": 98.00245787963256,
+    "matched_code": "1143916",
+    "matched_code_percent": 98.17066472599448,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3316,
-    "matched_functions_percent": 97.7018267530937,
+    "matched_functions": 3322,
+    "matched_functions_percent": 97.87860931054803,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -25791,9 +25791,14 @@
     {
       "name": "mc/mc_at",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1960",
+        "matched_code": "1960",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 6,
+        "matched_functions": 6,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -25801,14 +25806,17 @@
         {
           "name": ".text",
           "size": "1976",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -25816,31 +25824,37 @@
         {
           "name": "McAtLoadChk",
           "size": "76",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "McAtLoadMainLoop",
           "size": "540",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "McAtSaveChk",
           "size": "64",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "McAtSaveMainLoop",
           "size": "536",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "McAtAlbmChk",
           "size": "68",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "McAtAlbmMainLoop",
           "size": "676",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26409,14 +26423,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 98.00245787963256,
+        "fuzzy_match_percent": 98.17066472599448,
         "total_code": "1165232",
-        "matched_code": "1141956",
-        "matched_code_percent": 98.00245787963256,
+        "matched_code": "1143916",
+        "matched_code_percent": 98.17066472599448,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3316,
-        "matched_functions_percent": 97.7018267530937,
+        "matched_functions": 3322,
+        "matched_functions_percent": 97.87860931054803,
         "complete_data_percent": 100.0,
         "total_units": 154
       }

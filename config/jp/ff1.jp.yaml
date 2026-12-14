@@ -207,7 +207,7 @@ segments:
           - [0x118d60, c,   mc/mc_start]
           - [0x119328, c,   mc/mc_icon]
           - [0x119328, c,   mc/mc_disp]
-          - [0x119588, asm, mc/mc_at]
+          - [0x119588, c,   mc/mc_at]
           - [0x119d40, asm, outgame/outgame]
           - [0x11a460, asm, outgame/btl_mode/btl_menu]
           - [0x11b7e0, asm, outgame/btl_mode/btl_mode]
@@ -433,7 +433,7 @@ segments:
           - { start: 0x252560, type: .rodata, vram: 0x351560, name: mc/mc_exec                    }
           - { start: 0x252648, type: .rodata, vram: 0x351648, name: mc/mc_icon                    }
           - { start: 0x252770, type: .rodata, vram: 0x351770, name: mc/mc_disp                    }
-          - { start: 0x252860, type:  rodata, vram: 0x351860, name: mc/mc_at                      }
+          - { start: 0x252860, type: .rodata, vram: 0x351860, name: mc/mc_at                      }
           - { start: 0x2529b0, type:  rodata, vram: 0x3519b0, name: outgame/outgame               }
           - { start: 0x252ad8, type:  rodata, vram: 0x351ad8, name: outgame/btl_mode/btl_menu     }
           - { start: 0x252b00, type:  rodata, vram: 0x351b00, name: outgame/btl_mode/btl_mode     }
@@ -670,7 +670,7 @@ segments:
           - { start: 0x257800, type: .sbss,   vram: 0x356b94, name: mc/mc_main                    }
           - { start: 0x257800, type: .sbss,   vram: 0x356ba4, name: mc/mc_album                   }
           - { start: 0x257800, type: .sbss,   vram: 0x356ba8, name: mc/mc_start                   }
-          - { start: 0x257800, type:  sbss,   vram: 0x356bb0, name: mc/mc_at                      }
+          - { start: 0x257800, type: .sbss,   vram: 0x356bb0, name: mc/mc_at                      }
           - { start: 0x257800, type:  sbss,   vram: 0x356bc4, name: outgame/outgame               }
           - { start: 0x257800, type:  sbss,   vram: 0x356bc8, name: ingame/event/wan_soul         }
           - { start: 0x257800, type:  sbss,   vram: 0x356be0, name: outgame/sound_test            }
