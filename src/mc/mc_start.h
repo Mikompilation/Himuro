@@ -16,8 +16,7 @@ char mcStartCheckMain();
 void mcStartCheckSet();
 char mcStartCheckResult();
 char mcStartCheckYesno(int def_pos);
-
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
 char mcLanguageLoadMain();
 char mcCtrlCheckLanguage();
 #endif
