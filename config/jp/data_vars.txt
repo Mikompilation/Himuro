@@ -1792,3 +1792,32 @@ free_dat                       = 0x342fb0; // type:FREE_DAT numel:39 nosize
 
 // outgame/btl_mode/btl_dat.c
 stage_dat                      = 0x343710; // type:STAGE_DAT numel:20 nosize
+
+// ingame/event/wan_dat.c
+soul_des100                    = 0x3446e0; // type:sceVu0FVECTOR numel:2 nosize
+soul_des101                    = 0x344700; // type:sceVu0FVECTOR numel:5 nosize
+soul_des102                    = 0x344750; // type:sceVu0FVECTOR numel:2 nosize
+soul_des103                    = 0x344770; // type:sceVu0FVECTOR numel:2 nosize
+soul_des105                    = 0x344790; // type:sceVu0FVECTOR numel:6 nosize
+soul_des110                    = 0x3447f0; // type:sceVu0FVECTOR numel:2 nosize
+soul_des112                    = 0x344810; // type:sceVu0FVECTOR numel:2 nosize
+soul_des114                    = 0x344830; // type:sceVu0FVECTOR numel:2 nosize
+soul_des119                    = 0x344850; // type:sceVu0FVECTOR numel:2 nosize
+soul_des120                    = 0x344870; // type:sceVu0FVECTOR numel:5 nosize
+soul_des121                    = 0x3448c0; // type:sceVu0FVECTOR numel:2 nosize
+soul_des123                    = 0x3448e0; // type:sceVu0FVECTOR numel:2 nosize
+soul_des128                    = 0x344900; // type:sceVu0FVECTOR numel:5 nosize
+soul_des130                    = 0x344950; // type:sceVu0FVECTOR numel:2 nosize
+soul_des131                    = 0x344970; // type:sceVu0FVECTOR numel:2 nosize
+soul_des132                    = 0x344990; // type:sceVu0FVECTOR numel:2 nosize
+soul_des202                    = 0x3449b0; // type:sceVu0FVECTOR numel:2 nosize
+soul_des203                    = 0x3449d0; // type:sceVu0FVECTOR numel:5 nosize
+soul_des204                    = 0x344a20; // type:sceVu0FVECTOR numel:2 nosize
+soul_des206                    = 0x344a40; // type:sceVu0FVECTOR numel:2 nosize
+soul_des211                    = 0x344a60; // type:sceVu0FVECTOR numel:2 nosize
+soul_des212                    = 0x344a80; // type:sceVu0FVECTOR numel:2 nosize
+soul_des214                    = 0x344aa0; // type:sceVu0FVECTOR numel:2 nosize
+soul_des215                    = 0x344ac0; // type:sceVu0FVECTOR numel:2 nosize
+soul_des216                    = 0x344ae0; // type:sceVu0FVECTOR numel:2 nosize
+soul_des000                    = 0x344b00; // type:sceVu0FVECTOR numel:10 nosize
+wander_soul_dat                = 0x344c08; // type:WANDER_SOUL_DAT numel:26 nosize

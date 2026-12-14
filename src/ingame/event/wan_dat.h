@@ -4,10 +4,10 @@
 #include "typedefs.h"
 
 typedef struct {
-	u_char destination_id;
-	u_char message_id;
-	u_short face_id;
-	u_short adpcm_id;
+    u_char destination_id;
+    u_char message_id;
+    u_short face_id;
+    u_short adpcm_id;
 } WANDER_SOUL_DAT;
 
 #include "ingame/event/wan_soul.h"
