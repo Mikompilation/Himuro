@@ -15,7 +15,7 @@
 #include "outgame/mode_slct.h"
 #include "outgame/btl_mode/btl_menu.h"
 #include "graphics/graph2d/message.h"
-// #include "graphics/graph2d/g2d_main.h" // gra2dInitST() should be undeclared
+// #include "graphics/graph2d/g2d_main.h"
 #include "graphics/graph2d/effect_sub.h"
 #include "graphics/graph3d/load3d.h"
 
@@ -31,12 +31,14 @@ void OutGameCtrl(void)
     {
         case OUTGAME_MODE_INIT:
             init_load_id = LoadReq(LOGO_PK2, (u_int)LOAD_ADDRESS_46);
+
             OutGameModeChange(OUTGAME_MODE_WAIT);
         break;
         case OUTGAME_MODE_WAIT:
             if (IsLoadEnd(init_load_id) != 0)
             {
                 InitTecmotLogo();
+
                 OutGameModeChange(OUTGAME_MODE_LOGO);
             }
         break;
@@ -48,6 +50,7 @@ void OutGameCtrl(void)
         break;
         case OUTGAME_MODE_TITLE_TOP:
             title_wrk.mode = TITLE_INIT;
+
             OutGameModeChange(OUTGAME_MODE_TITLE);
         case OUTGAME_MODE_TITLE:
             TitleCtrl();
@@ -142,6 +145,7 @@ void RoomSizeCheckCtrl()
     if (pad[0].one & 0x40)
     {
         OutGameModeChange(OUTGAME_MODE_TITLE);
+
         return;
     }
 
@@ -164,6 +168,7 @@ void RoomSizeCheckCtrl()
         if (rsc_menu_csr == 3)
         {
             OutGameModeChange(OUTGAME_MODE_TITLE);
+
             return;
         }
 
@@ -224,7 +229,9 @@ void RoomSizeCheckInit(void)
     gra2dInitST();
 
     rsc_menu_csr = 0;
+
     rsc_no[0] = 0;
     rsc_no[1] = 0;
+
     load_size = -1;
 }

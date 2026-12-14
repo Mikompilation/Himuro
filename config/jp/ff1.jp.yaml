@@ -208,7 +208,7 @@ segments:
           - [0x119328, c,   mc/mc_icon]
           - [0x119328, c,   mc/mc_disp]
           - [0x119588, c,   mc/mc_at]
-          - [0x119d40, asm, outgame/outgame]
+          - [0x119d40, c,   outgame/outgame]
           - [0x11a460, asm, outgame/btl_mode/btl_menu]
           - [0x11b7e0, asm, outgame/btl_mode/btl_mode]
         # - [0x11c010, asm, outgame/btl_mode/btl_dat]
@@ -434,7 +434,7 @@ segments:
           - { start: 0x252648, type: .rodata, vram: 0x351648, name: mc/mc_icon                    }
           - { start: 0x252770, type: .rodata, vram: 0x351770, name: mc/mc_disp                    }
           - { start: 0x252860, type: .rodata, vram: 0x351860, name: mc/mc_at                      }
-          - { start: 0x2529b0, type:  rodata, vram: 0x3519b0, name: outgame/outgame               }
+          - { start: 0x2529b0, type: .rodata, vram: 0x3519b0, name: outgame/outgame               }
           - { start: 0x252ad8, type:  rodata, vram: 0x351ad8, name: outgame/btl_mode/btl_menu     }
           - { start: 0x252b00, type:  rodata, vram: 0x351b00, name: outgame/btl_mode/btl_mode     }
           - { start: 0x252b30, type:  rodata, vram: 0x351b30, name: ingame/event/wan_soul         }
@@ -603,7 +603,7 @@ segments:
           - { start: 0x2576c0, type: .sdata,  vram: 0x3566c0, name: mc/mc_exec                    }
           - { start: 0x2576f6, type: .sdata,  vram: 0x3566f6, name: mc/mc_start                   }
           - { start: 0x2576f8, type: .sdata,  vram: 0x3566f8, name: mc/mc_disp                    }
-          - { start: 0x257710, type:  sdata,  vram: 0x356710, name: outgame/outgame               }
+          - { start: 0x257710, type: .sdata,  vram: 0x356710, name: outgame/outgame               }
           - { start: 0x257740, type:  sdata,  vram: 0x356740, name: outgame/btl_mode/btl_menu     }
           - { start: 0x2577a0, type:  sdata,  vram: 0x3567a0, name: outgame/btl_mode/btl_mode     }
           - { start: 0x2577c8, type:  sdata,  vram: 0x3567c8, name: ingame/event/wan_soul         }
@@ -671,7 +671,7 @@ segments:
           - { start: 0x257800, type: .sbss,   vram: 0x356ba4, name: mc/mc_album                   }
           - { start: 0x257800, type: .sbss,   vram: 0x356ba8, name: mc/mc_start                   }
           - { start: 0x257800, type: .sbss,   vram: 0x356bb0, name: mc/mc_at                      }
-          - { start: 0x257800, type:  sbss,   vram: 0x356bc4, name: outgame/outgame               }
+          - { start: 0x257800, type: .sbss,   vram: 0x356bc4, name: outgame/outgame               }
           - { start: 0x257800, type:  sbss,   vram: 0x356bc8, name: ingame/event/wan_soul         }
           - { start: 0x257800, type:  sbss,   vram: 0x356be0, name: outgame/sound_test            }
           - { start: 0x257800, type:  sbss,   vram: 0x356be7, name: sbss_rest                     }

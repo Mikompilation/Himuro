@@ -3,7 +3,6 @@
 
 #include "typedefs.h"
 
-
 char McAtLoadChk(u_char type);
 char McAtSaveChk();
 char McAtAlbmChk();

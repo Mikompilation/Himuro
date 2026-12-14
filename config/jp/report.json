@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 98.17066472599448,
+    "fuzzy_match_percent": 98.3258269597814,
     "total_code": "1165232",
-    "matched_code": "1143916",
-    "matched_code_percent": 98.17066472599448,
+    "matched_code": "1145724",
+    "matched_code_percent": 98.3258269597814,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3322,
-    "matched_functions_percent": 97.87860931054803,
+    "matched_functions": 3328,
+    "matched_functions_percent": 98.05539186800236,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -25867,9 +25867,14 @@
     {
       "name": "outgame/outgame",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1808",
+        "matched_code": "1808",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 6,
+        "matched_functions": 6,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -25877,14 +25882,17 @@
         {
           "name": ".text",
           "size": "1824",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -25892,31 +25900,37 @@
         {
           "name": "OutGameCtrl",
           "size": "312",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "OutGameModeChange",
           "size": "148",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "RoomSizeCheckCtrl",
           "size": "928",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "RoomSizeCheckInit",
           "size": "52",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "OrgSetSquare",
           "size": "68",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "RoomSizeDisp",
           "size": "300",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26423,14 +26437,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 98.17066472599448,
+        "fuzzy_match_percent": 98.3258269597814,
         "total_code": "1165232",
-        "matched_code": "1143916",
-        "matched_code_percent": 98.17066472599448,
+        "matched_code": "1145724",
+        "matched_code_percent": 98.3258269597814,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3322,
-        "matched_functions_percent": 97.87860931054803,
+        "matched_functions": 3328,
+        "matched_functions_percent": 98.05539186800236,
         "complete_data_percent": 100.0,
         "total_units": 154
       }
