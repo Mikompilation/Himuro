@@ -184,6 +184,7 @@ char mcWriteFile()
     break;
     case 2:
         mcAcsReq(4);
+
         mc_ctrl.rw.step = 3;
     break;
     case 3:
@@ -712,7 +713,7 @@ void mcMakeHeaderFile()
         header->sec = (time_wrk.game / (FRAMES_PER_SECOND * 1)) % FRAMES_PER_SECOND;
         header->frame = time_wrk.game % FRAMES_PER_SECOND;
         header->msn_flg = mc_msn_flg;
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
         header->language = mc_language;
 #endif
 
@@ -810,10 +811,12 @@ void mcSetIconSys(sceMcIconSys *pSys)
 
     memcpy(pSys->Head, "PS2D", sizeof(pSys->Head)+1);
 
-#ifdef BUILD_EU_VERSION
-    pSys->OffsLF = 22;
-#else
+#if defined(BUILD_JP_VERSION)
+    pSys->OffsLF = 14;
+#elif defined(BUILD_US_VERSION)
     pSys->OffsLF = 20;
+#elif defined(BUILD_EU_VERSION)
+    pSys->OffsLF = 22;
 #endif
     pSys->TransRate = 96;
 

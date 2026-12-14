@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 97.39348043994673,
+    "fuzzy_match_percent": 97.82463921347852,
     "total_code": "1165232",
-    "matched_code": "1134860",
-    "matched_code_percent": 97.39348043994673,
+    "matched_code": "1139884",
+    "matched_code_percent": 97.82463921347852,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3286,
-    "matched_functions_percent": 96.81791396582204,
+    "matched_functions": 3308,
+    "matched_functions_percent": 97.46611667648791,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -25491,9 +25491,14 @@
     {
       "name": "mc/mc_exec",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "5024",
+        "matched_code": "5024",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 22,
+        "matched_functions": 22,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -25501,14 +25506,17 @@
         {
           "name": ".text",
           "size": "5072",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -25516,111 +25524,133 @@
         {
           "name": "mcSetPathDir",
           "size": "188",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcMakeGameFileName",
           "size": "36",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcMakeAlbumFileName",
           "size": "56",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcMakeIconsysFileName",
           "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcMakeIconDataFileName",
           "size": "44",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCheckEmpty",
           "size": "120",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcAcsFileReq",
           "size": "372",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcWriteFile",
           "size": "252",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcReadFile",
           "size": "252",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCheckFileList",
           "size": "800",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "strindex",
           "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCheckRootList",
           "size": "396",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcGetFileSizeCeil",
           "size": "80",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcGetFileSize",
           "size": "132",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCheckHeaderFile",
           "size": "92",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcMakeSaveFile",
           "size": "280",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcSetLoadFile",
           "size": "272",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCompareCheckSum",
           "size": "64",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcMakeHeaderFile",
           "size": "380",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcSetHeaderFile",
           "size": "192",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcGetAlbumNo",
           "size": "148",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcSetIconSys",
           "size": "688",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26355,14 +26385,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 97.39348043994673,
+        "fuzzy_match_percent": 97.82463921347852,
         "total_code": "1165232",
-        "matched_code": "1134860",
-        "matched_code_percent": 97.39348043994673,
+        "matched_code": "1139884",
+        "matched_code_percent": 97.82463921347852,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3286,
-        "matched_functions_percent": 96.81791396582204,
+        "matched_functions": 3308,
+        "matched_functions_percent": 97.46611667648791,
         "complete_data_percent": 100.0,
         "total_units": 154
       }
