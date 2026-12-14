@@ -5,6 +5,9 @@
 
 #include "ingame/menu/item.h"
 #include "mc/mc_main.h"
+#if defined(BUILD_JP_VERSION)
+#include "graphics/graph2d/message.h"
+#endif
 
 void mcDispMessage()
 {
@@ -12,10 +15,10 @@ void mcDispMessage()
 
     msg_no = mc_ctrl.msg_no;
 
-#ifdef BUILD_EU_VERSION
-    if (mc_ctrl.msg_no > MC_MSG_END_OVERWRITE)
-#else
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
     if (mc_ctrl.msg_no > MC_MSG_ADD_NOEMPTY)
+#elif defined(BUILD_EU_VERSION)
+    if (mc_ctrl.msg_no > MC_MSG_END_OVERWRITE)
 #endif
     {
         return;
@@ -36,6 +39,59 @@ void mcSetMessage(int msg_no)
     mc_ctrl.msg_no = msg_no;
 }
 
+#if defined(BUILD_JP_VERSION)
+void mcDispHeader()
+{
+	int i;
+	char maru[2] = "o";
+	char str[256];
+	char num;
+
+    switch(mc_ctrl.step)
+    {
+    case 6:
+    case 7:
+    case 8:
+    case 14:
+    case 15:
+    case 22:
+    case 23:
+    case 25:
+        if (mc_ctrl.mode == 0 || mc_ctrl.mode == 1 || mc_ctrl.mode == 7)
+        {
+            return;
+        }
+
+        num = mc_ctrl.album.file_num;
+
+        if (num < 5 && (mc_ctrl.mode == 0 || mc_ctrl.mode == 2))
+        {
+            if (mcCheckEmpty(0) == 0)
+            {
+                num++;
+            }
+        }
+
+        for (i = 0; i < num; i++)
+        {
+            switch (mc_ctrl.album.sta[i])
+            {
+            case 0:
+            case 1:
+            case 2:
+            break;
+            case 3:
+                SetASCIIString(267.0f, 56 + i * 49, "NOEMPTY");
+            break;
+            case 9:
+                SetASCIIString(267.0f, 56 + i * 49, "ILLEGAL");
+            break;
+            }
+        }
+    }
+}
+#endif
+
 char mcCheckMsgType(int msg_no)
 {
     switch(msg_no)
@@ -45,14 +101,12 @@ char mcCheckMsgType(int msg_no)
     case MC_MSG_SEL_MAKE_DIR:
     case MC_MSG_SEL_SAVE:
     case MC_MSG_END_SAVE:
-#ifdef BUILD_EU_VERSION
-#else
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
     case MC_MSG_ERR_SAVE:
 #endif
     case MC_MSG_SEL_LOAD:
     case MC_MSG_END_LOAD:
-#ifdef BUILD_EU_VERSION
-#else
+#if defined(BUILD_JP_VERSION) || defined(BUILD_US_VERSION)
     case MC_MSG_ERR_LOAD:
     case MC_MSG_ERR_SUM:
 #endif
@@ -61,14 +115,14 @@ char mcCheckMsgType(int msg_no)
     case MC_MSG_SEL_OVERWRITE:
     case MC_MSG_SEL_NEW_OR_LOAD:
     case MC_MSG_SEL_LOADFILE:
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
     case MC_MSG_END_OVERWRITE:
 #endif
         return 1;
     break;
     case MC_MSG_SEL_FORMAT:
     case MC_MSG_SEL_REMAKE_DIR:
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
     case MC_MSG_ERR_SAVE:
     case MC_MSG_ERR_LOAD:
     case MC_MSG_ERR_SUM:
@@ -83,6 +137,7 @@ char mcCheckMsgType(int msg_no)
     }
 }
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 char mcCheckDrawButton(int msg_no)
 {
     switch (msg_no)
@@ -103,7 +158,7 @@ char mcCheckDrawButton(int msg_no)
     case MC_MSG_ERR_SUM:
     case MC_MSG_ERR_ILLEGUL_LOAD:
     case MC_MSG_CAP_ALBUM_LOAD:
-#ifdef BUILD_EU_VERSION
+#if defined(BUILD_EU_VERSION)
     case MC_MSG_END_OVERWRITE:
 #endif
         return 1;
@@ -113,3 +168,4 @@ char mcCheckDrawButton(int msg_no)
     break;
     }
 }
+#endif
