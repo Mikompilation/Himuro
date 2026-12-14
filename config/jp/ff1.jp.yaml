@@ -211,7 +211,7 @@ segments:
           - [0x119d40, c,   outgame/outgame]
           - [0x11a460, c,   outgame/btl_mode/btl_menu]
           - [0x11b7e0, c,   outgame/btl_mode/btl_mode]
-        # - [0x11c010, asm, outgame/btl_mode/btl_dat]
+          - [0x11c010, c,   outgame/btl_mode/btl_dat]
           - [0x11c010, asm, ingame/event/wan_soul]
           - [0x11db40, asm, ingame/event/wan_dat]
           - [0x11dba8, asm, outgame/sound_test]
@@ -321,7 +321,7 @@ segments:
           - { start: 0x243e68, type: .data,   vram: 0x342e68, name: mc/mc_icon                    }
           - { start: 0x243e80, type: .data,   vram: 0x342e80, name: outgame/btl_mode/btl_menu     }
           - { start: 0x244530, type: .data,   vram: 0x343530, name: outgame/btl_mode/btl_mode     }
-          - { start: 0x244710, type:  data,   vram: 0x343710, name: outgame/btl_mode/btl_dat      }
+          - { start: 0x244710, type: .data,   vram: 0x343710, name: outgame/btl_mode/btl_dat      }
           - { start: 0x245610, type:  data,   vram: 0x344610, name: ingame/event/wan_soul         }
           - { start: 0x2456e0, type:  data,   vram: 0x3446e0, name: ingame/event/wan_dat          }
           - { start: 0x245ca8, type:  data,   vram: 0x344ca8, name: outgame/sound_test            }

@@ -1789,3 +1789,6 @@ stage_load_dat2                = 0x342ef0; // type:MSN_LOAD_DAT numel:7 nosize
 stage_load_dat3                = 0x342f28; // type:MSN_LOAD_DAT numel:7 nosize
 stage_load_dat4                = 0x342f60; // type:MSN_LOAD_DAT numel:7 nosize
 free_dat                       = 0x342fb0; // type:FREE_DAT numel:39 nosize
+
+// outgame/btl_mode/btl_dat.c
+stage_dat                      = 0x343710; // type:STAGE_DAT numel:20 nosize
