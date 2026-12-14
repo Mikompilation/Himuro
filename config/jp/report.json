@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 97.14769247669133,
+    "fuzzy_match_percent": 97.39348043994673,
     "total_code": "1165232",
-    "matched_code": "1131996",
-    "matched_code_percent": 97.14769247669133,
+    "matched_code": "1134860",
+    "matched_code_percent": 97.39348043994673,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3283,
-    "matched_functions_percent": 96.72952268709487,
+    "matched_functions": 3286,
+    "matched_functions_percent": 96.81791396582204,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -25433,9 +25433,14 @@
     {
       "name": "mc/mc_album",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "2864",
+        "matched_code": "2864",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 3,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -25443,14 +25448,17 @@
         {
           "name": ".text",
           "size": "2872",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -25458,16 +25466,19 @@
         {
           "name": "mcAlbumSaveMain",
           "size": "1388",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlCheckAlbum",
           "size": "840",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "mcCtrlAlbumSel",
           "size": "636",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26344,14 +26355,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 97.14769247669133,
+        "fuzzy_match_percent": 97.39348043994673,
         "total_code": "1165232",
-        "matched_code": "1131996",
-        "matched_code_percent": 97.14769247669133,
+        "matched_code": "1134860",
+        "matched_code_percent": 97.39348043994673,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3283,
-        "matched_functions_percent": 96.72952268709487,
+        "matched_functions": 3286,
+        "matched_functions_percent": 96.81791396582204,
         "complete_data_percent": 100.0,
         "total_units": 154
       }
