@@ -12,34 +12,34 @@ typedef struct {
 
 #include "ingame/event/wan_soul.h"
 
-// extern sceVu0FVECTOR soul_des100[0];
-// extern sceVu0FVECTOR soul_des101[0];
-// extern sceVu0FVECTOR soul_des102[0];
-// extern sceVu0FVECTOR soul_des103[0];
-// extern sceVu0FVECTOR soul_des105[0];
-// extern sceVu0FVECTOR soul_des110[0];
-// extern sceVu0FVECTOR soul_des112[0];
-// extern sceVu0FVECTOR soul_des114[0];
-// extern sceVu0FVECTOR soul_des119[0];
-// extern sceVu0FVECTOR soul_des120[0];
-// extern sceVu0FVECTOR soul_des121[0];
-// extern sceVu0FVECTOR soul_des123[0];
-// extern sceVu0FVECTOR soul_des128[0];
-// extern sceVu0FVECTOR soul_des130[0];
-// extern sceVu0FVECTOR soul_des131[0];
-// extern sceVu0FVECTOR soul_des132[0];
-// extern sceVu0FVECTOR soul_des202[0];
-// extern sceVu0FVECTOR soul_des203[0];
-// extern sceVu0FVECTOR soul_des204[0];
-// extern sceVu0FVECTOR soul_des206[0];
-// extern sceVu0FVECTOR soul_des211[0];
-// extern sceVu0FVECTOR soul_des212[0];
-// extern sceVu0FVECTOR soul_des214[0];
-// extern sceVu0FVECTOR soul_des215[0];
-// extern sceVu0FVECTOR soul_des216[0];
-// extern sceVu0FVECTOR soul_des000[0];
-// extern sceVu0FVECTOR *soul_des_array[0];
-// extern WANDER_SOUL_DAT wander_soul_dat[0];
+// extern sceVu0FVECTOR soul_des100[];
+// extern sceVu0FVECTOR soul_des101[];
+// extern sceVu0FVECTOR soul_des102[];
+// extern sceVu0FVECTOR soul_des103[];
+// extern sceVu0FVECTOR soul_des105[];
+// extern sceVu0FVECTOR soul_des110[];
+// extern sceVu0FVECTOR soul_des112[];
+// extern sceVu0FVECTOR soul_des114[];
+// extern sceVu0FVECTOR soul_des119[];
+// extern sceVu0FVECTOR soul_des120[];
+// extern sceVu0FVECTOR soul_des121[];
+// extern sceVu0FVECTOR soul_des123[];
+// extern sceVu0FVECTOR soul_des128[];
+// extern sceVu0FVECTOR soul_des130[];
+// extern sceVu0FVECTOR soul_des131[];
+// extern sceVu0FVECTOR soul_des132[];
+// extern sceVu0FVECTOR soul_des202[];
+// extern sceVu0FVECTOR soul_des203[];
+// extern sceVu0FVECTOR soul_des204[];
+// extern sceVu0FVECTOR soul_des206[];
+// extern sceVu0FVECTOR soul_des211[];
+// extern sceVu0FVECTOR soul_des212[];
+// extern sceVu0FVECTOR soul_des214[];
+// extern sceVu0FVECTOR soul_des215[];
+// extern sceVu0FVECTOR soul_des216[];
+// extern sceVu0FVECTOR soul_des000[];
+// extern sceVu0FVECTOR *soul_des_array[];
+// extern WANDER_SOUL_DAT wander_soul_dat[];
 
 void SetWanSoDat2Wrk(int data_id, WANDER_SOUL_WRK *wswrk);
 

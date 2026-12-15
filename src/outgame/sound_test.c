@@ -4,6 +4,9 @@
 #include "enums.h"
 #include "sound_test.h"
 
+// gcc/src/newlib/libm/math/sf_sin.c
+float sinf(float x);
+
 // #include <cstdlib.h>
 // RAND_MAX = (2**31-1)
 #define RAND_MAX 2147483647
@@ -110,6 +113,17 @@ static char playback_part2;
 
 static ST_F stf;
 
+#if defined(BUILD_JP_VERSION)
+#define PAD_ACTION_1 PAD_CROSS
+#define PAD_ACTION_2 PAD_CIRCLE
+#elif defined(BUILD_US_VERSION)
+#define PAD_ACTION_1 PAD_TRIANGLE
+#define PAD_ACTION_2 PAD_CROSS
+#elif defined(BUILD_EU_VERSION)
+#define PAD_ACTION_1 PAD_TRIANGLE
+#define PAD_ACTION_2 PAD_CROSS
+#endif
+
 void SoundTestForModeSlectInit()
 {
     stf = (ST_F){0};
@@ -133,7 +147,7 @@ void SoundTestForModeSlectInit()
 
 char SoundTestForModeSlect()
 {
-    char set_flg;
+    char set_flg; // used where??
     char rtrn;
 
     rtrn = 0;
@@ -146,30 +160,48 @@ char SoundTestForModeSlect()
     stf.run[4] = 0;
     stf.run[5] = 0;
 
-    if (*key_now[4] == 1)
+    if (PAD_BTN_PRESSED(PAD_ACTION_1))
     {
         rtrn = 1;
+
         EAdpcmFadeOut(15);
     }
-    else if (*key_now[5] != 0)
+    else if (PAD_BTN_HELD(PAD_ACTION_2))
     {
         stf.msg_no = 0xff;
+
         switch(stf.csr[0])
         {
         case 0:
             stf.run[0] = 1;
-            if (stf.bgm_vol >= 0x21) stf.bgm_vol -= 0x20;
-            else if (stf.bgm_vol != 0) stf.bgm_vol = 0;
+
+            if (stf.bgm_vol > 32)
+            {
+                stf.bgm_vol -= 32;
+            }
+            else if (stf.bgm_vol != 0)
+            {
+                stf.bgm_vol = 0;
+            }
+
             SeSetMVol((stf.bgm_vol * 0xfff) / 4095.0f);
         break;
         case 1:
             if (stf.run[2] == 2)
             {
                 stf.run[1] = 1;
-                if (*key_now[5] == 1) {
+
+                if (PAD_BTN_PRESSED(PAD_ACTION_2))
+                {
                     stf.run_flsh[1] = 0;
-                    if (stf.bgm_no != 0) stf.bgm_no--;
+
+                    if (stf.bgm_no != 0)
+                    {
+                        stf.bgm_no--;
+                    }
+
                     EAdpcmCmdStop(0, 0, 0);
+
                     if (playback_part2 == 0)
                     {
                         playback_part2 = 1;
@@ -179,47 +211,61 @@ char SoundTestForModeSlect()
             else
             {
                 stf.run[1] = 1;
-                if (*key_now[5] == 1)
+
+                if (PAD_BTN_PRESSED(PAD_ACTION_2))
                 {
                     stf.run_flsh[1] = 0;
-                    if (stf.bgm_no != 0) stf.bgm_no--;
+
+                    if (stf.bgm_no != 0)
+                    {
+                        stf.bgm_no--;
+                    }
                 }
             }
-            break;
+        break;
         case 2:
-            if (*key_now[5] == 1)
+            if (PAD_BTN_PRESSED(PAD_ACTION_2))
             {
                 bb.lvl_now = 0;
                 stf.ply_min = stf.ply_sec = stf.ply_flm = 0;
             }
+
             stf.run[2] = 1;
             stf.msg_no = 7;
+
             stf.mst_vol = GetAdpcmVol(music_list[stf.bgm_no]);
+
             EAdpcmCmdPlay(0, 0, music_list[stf.bgm_no], 0, stf.mst_vol, 0x280, 4095, 0);
         break;
         case 3:
-            if (*key_now[5] == 1)
+            if (PAD_BTN_PRESSED(PAD_ACTION_2))
             {
                 bb.lvl_now = 0;
                 stf.run_flsh[3] = 0;
                 stf.ply_min = stf.ply_sec = stf.ply_flm = 0;
             }
+
             stf.run[3] = 1;
             stf.run[2] = 0;
+
             EAdpcmCmdStop(0, 0, 0);
         break;
         case 4:
             if (stf.run[2] == 2)
             {
                 stf.run[4] = 1;
-                if (*key_now[5] == 1)
+
+                if (PAD_BTN_PRESSED(PAD_ACTION_2))
                 {
                     stf.run_flsh[4] = 0;
+
                     if (stf.bgm_no <= 46)
                     {
                         stf.bgm_no++;
                     }
+
                     EAdpcmCmdStop(0, 0, 0);
+
                     if (playback_part2 == 0)
                     {
                         playback_part2 = 1;
@@ -229,56 +275,65 @@ char SoundTestForModeSlect()
             else
             {
                 stf.run[4] = 1;
-                if (*key_now[5] == 1)
+
+                if (PAD_BTN_PRESSED(PAD_ACTION_2))
                 {
                     stf.run_flsh[4] = 0;
-                    if (stf.bgm_no <= 46) stf.bgm_no++;
+
+                    if (stf.bgm_no <= 46)
+                    {
+                        stf.bgm_no++;
+                    }
                 }
             }
         break;
         case 5:
             stf.run[5] = 1;
-            if (stf.bgm_vol <= 4062) stf.bgm_vol += 32;
-            else if (stf.bgm_vol != 4095) stf.bgm_vol = 4095;
+
+            if (stf.bgm_vol < 4095 - 32)
+            {
+                stf.bgm_vol += 32;
+            }
+            else if (stf.bgm_vol != 4095)
+            {
+                stf.bgm_vol = 4095;
+            }
+
             SeSetMVol((stf.bgm_vol * 4095) / 4095.0f);
         break;
         }
     }
     else
     {
-        if (
-            *key_now[2] == 1 ||
-            (*key_now[2] > 25 && (*key_now[2] % 5) == 1) ||
-            Ana2PadDirCnt(3) == 1 ||
-            (Ana2PadDirCnt(3) > 25 && (Ana2PadDirCnt(3) % 5) == 1)
-        )
+        if (PAD_BTN_REPEAT(PAD_DPAD_LEFT) || PAD_LANA_REPEAT(PAD_LANA_LEFT))
         {
             stf.msg_no = 0xff;
+
             if (stf.csr[0] != 0)
             {
                 stf.csr[0]--;
             }
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             else
             {
                 stf.csr[0] = 5;
             }
+#endif
         }
-        else if (
-            *key_now[3] == 1 ||
-            (*key_now[3] > 25 && (*key_now[3] % 5) == 1) ||
-            Ana2PadDirCnt(1) == 1 ||
-            (Ana2PadDirCnt(1) > 25 && (Ana2PadDirCnt(1) % 5) == 1)
-        )
+        else if (PAD_BTN_REPEAT(PAD_DPAD_RIGHT) || PAD_LANA_REPEAT(PAD_LANA_RIGHT))
         {
             stf.msg_no = 0xff;
+
             if (stf.csr[0] <= 4)
             {
                 stf.csr[0]++;
             }
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             else
             {
                 stf.csr[0] = 0;
             }
+#endif
         }
     }
 
@@ -287,7 +342,9 @@ char SoundTestForModeSlect()
         if (IsEndAdpcmFadeOut() != 0)
         {
             stf.mst_vol = GetAdpcmVol(music_list[stf.bgm_no]);
+
             EAdpcmCmdPlay(0, 0, music_list[stf.bgm_no], 0, stf.mst_vol, 640, 4095, 0);
+
             stf.run[2] = 1;
             stf.ply_min = stf.ply_sec = stf.ply_flm = 0;
             bb.lvl_now = 0;
@@ -312,8 +369,11 @@ char SoundTestForModeSlect()
     if (stf.msg_no == 0xff)
     {
         stf.msg_no = stf.csr[0];
+
         if (stf.csr[0] == 2 && stf.run[2] == 2)
-        stf.msg_no = 7;
+        {
+            stf.msg_no = 7;
+        }
     }
 
     return rtrn;
@@ -390,7 +450,7 @@ void SoundTestForModeSlectDisp(u_char alp, float flsh)
                         stf.run_flsh[1]++;
                     }
 
-                    stf.run_alp[1] = alp * SgSinf((stf.run_flsh[1] * PI) / 30.0f);
+                    stf.run_alp[1] = alp * VER_SINF((stf.run_flsh[1] * PI) / 30.0f);
                 }
                 else
                 {
@@ -481,7 +541,7 @@ void SoundTestForModeSlectDisp(u_char alp, float flsh)
                         stf.run_flsh[3]++;
                     }
 
-                    stf.run_alp[3] = alp * SgSinf((stf.run_flsh[3] * PI) / 30.0f);
+                    stf.run_alp[3] = alp * VER_SINF((stf.run_flsh[3] * PI) / 30.0f);
                 }
                 else
                 {
@@ -529,7 +589,7 @@ void SoundTestForModeSlectDisp(u_char alp, float flsh)
                         stf.run_flsh[4]++;
                     }
 
-                    stf.run_alp[4] = alp * SgSinf((stf.run_flsh[4] * PI) / 30.0f);
+                    stf.run_alp[4] = alp * VER_SINF((stf.run_flsh[4] * PI) / 30.0f);
                 }
                 else
                 {
@@ -606,11 +666,20 @@ void SoundTestForModeSlectDisp(u_char alp, float flsh)
 
     for (i = 0; i < 6; i++)
     {
+#if defined(BUILD_JP_VERSION)
+        PutChrOne(i + 79, 0, 0, 0x80, stf.csr_alp[i], 0);
+        PutChrOne(i + 73, 0, 0, 0x80, stf.run_alp[i], 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         PutChrOne(i + 81, 0, 0, 0x80, stf.csr_alp[i], 0);
         PutChrOne(i + 75, 0, 0, 0x80, stf.run_alp[i], 0);
+#endif
     }
 
-    PutChrOne(89, (int)((stf.bgm_vol * 0xb0) / 4095.0f) & 0xff, 0, 0x80, alp, 0x0);
+#if defined(BUILD_JP_VERSION)
+    PutChrOne(87, (int)((stf.bgm_vol * 176) / 4095.0f) & 0xff, 0, 0x80, alp, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+    PutChrOne(89, (int)((stf.bgm_vol * 176) / 4095.0f) & 0xff, 0, 0x80, alp, 0);
+#endif
     ShockWave(0, alp);
 
     if (stf.bgm_no_bak < stf.bgm_no)
@@ -684,7 +753,12 @@ void SoundTestForModeSlectDisp(u_char alp, float flsh)
         stf.ply_sec = 0;
     }
 
-    PutChrOne(100, 0, 0, 0x80, alp, 0x0);
+#if defined(BUILD_JP_VERSION)
+    PutChrOne(98, 0, 0, 0x80, alp, 0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+    PutChrOne(100, 0, 0, 0x80, alp, 0);
+#endif
+
     SlotNum(stf.ply_sec, 2, stf.ply_flm, 60, 324, 180, 180, 205, alp, 1, 0);
 
     if (stf.ply_sec == 0x3b)
@@ -701,8 +775,10 @@ void SoundTestForModeSlectDisp(u_char alp, float flsh)
         PutStringYW(52, stf.msg_no, 80, 357, 0x808080, alp, 0x1000, 0);
     }
 
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     SetSprFile(LOAD_ADDRESS_31);
     DispCaption(5, alp);
+#endif
 }
 
 void SlotNum(int number, u_char digit, u_char timer, u_char tim_lmt, short int pos_x, short int pos_y, short int lmt_upp, short int lmt_dwn, u_char alp, u_char time_mode, u_char ud_sw)
@@ -765,7 +841,11 @@ void SlotNum(int number, u_char digit, u_char timer, u_char tim_lmt, short int p
             }
         }
 
+#if defined(BUILD_JP_VERSION)
+        OneNum(88, dsp_num, i, timer, tim_lmt, pos_x, pos_y, lmt_upp, lmt_dwn, dsp_mode, alp, time_mode);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         OneNum(90, dsp_num, i, timer, tim_lmt, pos_x, pos_y, lmt_upp, lmt_dwn, dsp_mode, alp, time_mode);
+#endif
     }
 }
 
@@ -779,7 +859,11 @@ void ShockWave(u_char bgm_no, u_char alp)
     {
         if (bb.tmr % bd[bgm_no].beat == 0)
         {
+#if defined(BUILD_JP_VERSION)
+            bb.lvl_bak = ((bd[bgm_no].max - 8) * (rand() / (float)RAND_MAX) * 6.0f);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             bb.lvl_bak = ((bd[bgm_no].max - 7) * (rand() / (float)RAND_MAX) * 6.0f);
+#endif
 
             if (bb.lvl_bak > bb.lvl_now)
             {
@@ -788,23 +872,40 @@ void ShockWave(u_char bgm_no, u_char alp)
         }
         else
         {
+#if defined(BUILD_JP_VERSION)
+            if ((bd[bgm_no].min - 8) * 6 < bb.lvl_now)
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
             if ((bd[bgm_no].min - 7) * 6 < bb.lvl_now)
+#endif
             {
                 bb.lvl_now = bb.lvl_now - bd[bgm_no].drop;
             }
             else
             {
-                bb.lvl_now = 6;
+#if defined(BUILD_JP_VERSION)
+                bb.lvl_now = 0;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
+        bb.lvl_now = 6;
+#endif
             }
         }
     }
     else
     {
+#if defined(BUILD_JP_VERSION)
+        bb.lvl_now = 8;
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
         bb.lvl_now = 6;
+#endif
     }
 
+#if defined(BUILD_JP_VERSION)
+    PutChrOne(85, 0, -bb.lvl_now, 0x80, alp, 0x0);
+    PutChrOne(86, 0, -bb.lvl_now, 0x80, alp, 0x0);
+#elif defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
     PutChrOne(0x57, 0, 0xfffa, 0x80, alp, 0x0);
     PutChrOne(0x58, 0, 0xfffa, 0x80, alp, 0x0);
+#endif
 
     if (bb.tmr < 100)
     {

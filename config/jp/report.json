@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 99.53211034369122,
+    "fuzzy_match_percent": 100.0,
     "total_code": "1165232",
-    "matched_code": "1159780",
-    "matched_code_percent": 99.53211034369122,
+    "matched_code": "1165232",
+    "matched_code_percent": 100.0,
     "matched_data_percent": 100.0,
     "total_functions": 3394,
-    "matched_functions": 3388,
-    "matched_functions_percent": 99.82321744254567,
+    "matched_functions": 3394,
+    "matched_functions_percent": 100.0,
     "complete_data_percent": 100.0,
     "total_units": 154
   },
@@ -26463,9 +26463,14 @@
     {
       "name": "outgame/sound_test",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "5452",
+        "matched_code": "5452",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 6,
+        "matched_functions": 6,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -26473,14 +26478,17 @@
         {
           "name": ".text",
           "size": "5472",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".data",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": ".bss",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26488,31 +26496,37 @@
         {
           "name": "SoundTestForModeSlectInit",
           "size": "136",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SoundTestForModeSlect",
           "size": "1492",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SoundTestForModeSlectDisp",
           "size": "2172",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "ShockWave",
           "size": "436",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "SlotNum",
           "size": "564",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
           "name": "OneNum",
           "size": "652",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -26529,14 +26543,14 @@
       "id": "jp",
       "name": "Zero",
       "measures": {
-        "fuzzy_match_percent": 99.53211034369122,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1165232",
-        "matched_code": "1159780",
-        "matched_code_percent": 99.53211034369122,
+        "matched_code": "1165232",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 3394,
-        "matched_functions": 3388,
-        "matched_functions_percent": 99.82321744254567,
+        "matched_functions": 3394,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 154
       }
