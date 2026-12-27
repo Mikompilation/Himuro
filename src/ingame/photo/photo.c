@@ -41,21 +41,15 @@ long int PhotoScoreCount()
 
         point += photo_wrk.ene[i].score;
 
-#if defined(MATCHING_DECOMP)
+        for (j = 0; j < 3; j++)
         {
-            int ii = i;
-
-            for (j = 0; j < 3; j++)
+            if (ene_wrk[j].dat_no == photo_wrk.ene[i].no && ene_wrk[j].type == photo_wrk.ene[i].type)
             {
-                if (ene_wrk[j].dat_no == photo_wrk.ene[i].no && (score = ene_wrk[j].type) == photo_wrk.ene[ii].type)
-                {
-                    ene_wrk[j].type += 0;
+                score = ene_wrk[j].dmg;
 
-                    break;
-                }
+                break;
             }
         }
-#endif
     }
 
     for (i = 0; i < 5; i++)

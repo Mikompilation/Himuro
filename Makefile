@@ -42,9 +42,9 @@ WITH_ENV := .check-env
 
 .PHONY: help \
 		.check-env \
-		.us-build-only .us-check-files-on-error us-configure us-build us-extract-data us-make-asm us-map-mismatch us-report clean \
-		.eu-build-only .eu-check-files-on-error eu-configure eu-build eu-extract-data eu-make-asm eu-map-mismatch eu-report clean \
-		.jp-build-only .jp-check-files-on-error jp-configure jp-build jp-extract-data jp-make-asm jp-map-mismatch jp-report clean
+		.us-build-only .us-check-files-on-error us-configure us-build us-standalone us-extract-data us-make-asm us-map-mismatch us-report clean \
+		.eu-build-only .eu-check-files-on-error eu-configure eu-build eu-standalone eu-extract-data eu-make-asm eu-map-mismatch eu-report clean \
+		.jp-build-only .jp-check-files-on-error jp-configure jp-build jp-standalone jp-extract-data jp-make-asm jp-map-mismatch jp-report clean
 
 .DEFAULT_GOAL := help
 
@@ -99,6 +99,7 @@ help: $(WITH_ENV) ## Show this help
 US_TARGETS := \
 	us-configure \
 	us-build \
+	us-standalone \
 	us-extract-data \
 	us-make-asm \
 	us-map-mismatch \
@@ -121,6 +122,9 @@ us-configure: ## Configure US project (needs SLUS_203.88)
 
 us-build: ## Build US project
 	@$(MAKE) .us-build-only; status=$$?; [ $$status -eq 0 ] || { $(MAKE) .us-check-files-on-error; }; exit $$status
+
+us-standalone: ## Build US project without splat
+	@$(MAKE) -f make/standalone.mk VERSION=us -j$(NUMPROC)
 
 us-extract-data:  ## Extract variables from .data in US config directory
 	@python3 tools/python/parse_data.py us
@@ -151,6 +155,7 @@ us-reset:  ## Resets the US config directory to its original state
 EU_TARGETS := \
 	eu-configure \
 	eu-build \
+	eu-standalone \
 	eu-extract-data \
 	eu-make-asm \
 	eu-map-mismatch \
@@ -173,6 +178,9 @@ eu-configure: ## Configure EU project (needs SLES_508.21)
 
 eu-build: ## Build EU project
 	@$(MAKE) .eu-build-only; status=$$?; [ $$status -eq 0 ] || { $(MAKE) .eu-check-files-on-error; }; exit $$status
+
+eu-standalone: ## Build EU project without splat
+	@$(MAKE) -f make/standalone.mk VERSION=eu -j$(NUMPROC)
 
 eu-extract-data:  ## Extract initialized variables from .data in EU config directory
 	@python3 tools/python/parse_data.py eu
@@ -203,6 +211,7 @@ eu-reset:  ## Resets the EU config directory to its original state
 JP_TARGETS := \
 	jp-configure \
 	jp-build \
+	jp-standalone \
 	jp-extract-data \
 	jp-make-asm \
 	jp-map-mismatch \
@@ -225,6 +234,9 @@ jp-configure: ## Configure JP project (needs SLPS_250.74)
 
 jp-build: ## Build JP project
 	@$(MAKE) .jp-build-only; status=$$?; [ $$status -eq 0 ] || { $(MAKE) .jp-check-files-on-error; }; exit $$status
+
+jp-standalone: ## Build JP project without splat
+	@$(MAKE) -f make/standalone.mk VERSION=jp -j$(NUMPROC)
 
 jp-extract-data:  ## Extract initialized variables from .data in JP config directory
 	@python3 tools/python/parse_data.py jp

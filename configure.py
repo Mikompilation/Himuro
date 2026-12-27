@@ -59,18 +59,6 @@ LANGUAGES: dict[str, str] = {
     "SLPS_250.74": "jp",
 }
 
-# list of object file names (e.g., "tim2_new.c.o"), that have asm that needs
-# to be patched. the respective c files (e.g. "tim2_new.c") will be compiled
-# in two steps: c -> asm, then asm -> obj. in between, the intermediate
-# asm will be passed to `tools/python/fix_asm_matching.py` for patching.
-ASM_PATCH_LIST: list[str] = [
-    "photo.c.o",
-]
-
-BIN_PATH_LIST: list[str] = [
-    "photo.c.o",
-]
-
 EUC_JP_LIST = [
     "title.c.o",
 ]
@@ -236,19 +224,6 @@ def build_stuff(
     )
 
     ninja.rule(
-        "cc-s",
-        description="compile c source to object through assembly",
-        command=(
-            f"s_in=$$(echo $in.S | sed 's,^[^/]*/[^/]*/,cc-src/,') && "  # .............. 1) remove ../../ from path + prefix with cc-src/ + suffix with .S and store it into s_in var: ../../src/file.c -> s_in=cc-src/src/file.c.S
-            f'mkdir -p $$(dirname "$$s_in") && '  # ..................................... 2) create directory from s_in var: s_in=cc-src/src/path/to/file.c.S -> mkdir -p cc-src/src/path/to/
-            f"{game_compile_cmd.replace(' -c ', ' -S ')} $in -o $$s_in && "  # .......... 3) replace -c with -S in gcc command to generate intermediate assembly file instead of object
-            f"python3 {ROOT}/tools/python/fix_asm_matching.py {language} $$s_in && "  # . 4) fix assembly file using known patterns with tools/python/fix_asm_matching.py
-            f"{game_compile_cmd} $$s_in -o $out && "  # ................................. 5) compile assembly file into object
-            f"{CROSS}strip $out -N dummy-symbol-name"  # ................................ 6) strip 'dummy-symbol-name' from object
-        ),
-    )
-
-    ninja.rule(
         "cc",
         description="cc $in",
         command=f"{game_compile_cmd} $in -o $out && {CROSS}strip $out -N dummy-symbol-name",
@@ -287,7 +262,7 @@ def build_stuff(
     ninja.rule(
         "elf",
         description="elf $out",
-        command=f"{CROSS}objcopy $in $out -O binary && python3 {ROOT}/tools/python/fix_bin_matching.py {language} $out",
+        command=f"{CROSS}objcopy $in $out -O binary",
     )
 
     ninja.rule(
@@ -335,9 +310,6 @@ def build_stuff(
             entry.src_paths = [Path("../..") / Path(f"{src_path}") for src_path in entry.src_paths]
             if any(str(src_path).startswith("src/lib/") for src_path in entry.src_paths):
                 build(entry.object_path, entry.src_paths, "libcc")
-
-            elif entry.object_path.name in ASM_PATCH_LIST:
-                build(entry.object_path, entry.src_paths, "cc-s")
 
             elif entry.object_path.name in EUC_JP_LIST:
                 build(entry.object_path, entry.src_paths, "cc-eucjp")

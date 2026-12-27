@@ -2051,122 +2051,26 @@ static void DspSpCate(u_char csr1, u_char csr2, u_char alp)
 }
 
 #if defined(BUILD_EU_VERSION)
-#if defined(MATCHING_DECOMP)
 static void DspSpData(u_char csr2, u_char alp, u_char type)
 {
     int i;
-    float xx1;
-    float xx2;
-    float yy1;
-    float yy2;
+    float xx1 = 462.0f;
+    float xx2 = 569.0f;
+    float yy1 = 41.0f;
+    float yy2 = 119.0f;
     u_short pos_y;
     float csr_alp;
-
-    xx1 = 462.0f;
-    xx2 = 569.0f;
-    yy1 = 41.0f;
-    yy2 = 119.0f;
-
-    if (type == 0 || type == 1) {
-        if (csr2 != 0xff) {
-            pos_y = csr2 * 0x62 + 0x23;
-            csr_alp = (flsh[1].alpha * alp) / 128.0f;
-        } else {
-            pos_y = 0x23;
-        }{ register int j asm("v1");
-        for (i = 0; (j = i < 3, j); i++) {
-            if (1) {
-                SQAR_DAT sq = { .w = 640, .h = 448, .x = 0, .y = 0, .pri = 0, .r = 0, .g = 0, .b = 0, .alpha = 0x80, };
-                DISP_SQAR dq;
-                register u_long z asm("a1"); register u_long t asm("a2");
-                CopySqrDToSqr(&dq, &sq);
-                { register u_int prim asm("a0"); u_int x = 0x0fffffff; prim = 0x1000; dq.pri = prim; dq.z = x -= 0x1000; }
-                z = SCE_GS_SET_ZBUF_1(0x2300 / 64, SCE_GS_PSMCT24, 0);
-                t = SCE_GS_SET_TEST_1(1, SCE_GS_ALPHA_ALWAYS, 0, SCE_GS_AFAIL_KEEP, 0, 0, 1, SCE_GS_DEPTH_ALWAYS); {dq.zbuf = z; dq.test = t;}
-                dq.x[2] = dq.x[0] = xx1; dq.y[1] = dq.y[0] = yy1 + (i * 0x62);
-                dq.x[3] = dq.x[1] = dq.x[0] + (xx2 - xx1);
-                dq.y[3] = dq.y[2] = dq.y[0] + (yy2 - yy1);
-                {register int i asm("a1"); for (i = 0; i < 4; i++) { dq.r[i] = 0; dq.g[i] = 0; dq.b[i] = 0; }}
-                dq.alpha = 1;
-                DispSqrD(&dq);
-            }
-        }}
-        if (csr_alp != 0.0f) {
-            PutSpriteYW(0x266, 0x269, 217.0f, pos_y, 0.0f, 0x808080, csr_alp, 1.0f, 1.0f, 0, 0xff, 1, 1, 0);
-            PutSpriteYW(0x26a, 0x26b, 217.0f, pos_y, 0.0f, 0x808080, csr_alp, 6.869565f, 1.0f, 0, 0xff, 1, 1, 0);
-        }{ register int j asm("v1");
-        for (i = 0; (j = i < 3, j); i++) {
-            if (1) {
-                SQAR_DAT sq = { .w = 640, .h = 448, .x = 0, .y = 0, .pri = 0, .r = 0, .g = 0, .b = 0, .alpha = 0x80, };
-                DISP_SQAR dq;
-                register u_long z asm("a1"); register u_long t asm("a2");
-                CopySqrDToSqr(&dq, &sq);
-                dq.pri = 0x64000; dq.z = 0x0fffffff - dq.pri;
-                z = SCE_GS_SET_ZBUF_1(0x2300 / 64, SCE_GS_PSMCT24, 0);
-                t = SCE_GS_SET_TEST_1(1, SCE_GS_ALPHA_ALWAYS, 0, SCE_GS_AFAIL_KEEP, 0, 0, 1, SCE_GS_DEPTH_ALWAYS); {dq.zbuf = z; dq.test = t;}
-                dq.x[2] = dq.x[0] = xx1; dq.y[1] = dq.y[0] = yy1 + (i * 0x62);
-                dq.x[3] = dq.x[1] = dq.x[0] + (xx2 - xx1);
-                dq.y[3] = dq.y[2] = dq.y[0] + (yy2 - yy1);
-                {int i; for (i = 0; i < 4; i++) { dq.r[i] = 0; dq.g[i] = 0; dq.b[i] = 0; }}
-                dq.alpha = 1;
-                DispSqrD(&dq);
-            }
-        }}
-    } else {
-        if (csr2 != 0xff) {
-            pos_y = csr2 * 0x3b;
-            csr_alp = (flsh[1].alpha * alp) / 128.0f;
-        } else {
-            pos_y = 0;
-        }
-        if (csr_alp != 0.0f) {
-            PutSpriteYW(0x2d0, 0x2d0, 0.0f, pos_y, 0.0f, 0x808080, csr_alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
-            PutSpriteYW(0x2d1, 0x2d1, 0.0f, pos_y, 0.0f, 0x808080, csr_alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
-        }
-    }
-
-
-    CmnWindow(18, 0, 0, alp, 0x80);
-
-    SpSideBar(0, 0, alp);
-
-
-    if (type == 0 || type == 1) {
-        for (i = 0; i < 3; i++) {
-            DspSpFile(i, i * 98, alp, type);
-        }
-    } else {
-        for (i = 0; i < 5; i++) {
-            DspSpFile2(i, i * 59, alp, type);
-        }
-    }
-}
-#else
-static void DspSpData(u_char csr2, u_char alp, u_char type)
-{
-    int i;
-    float xx1;
-    float xx2;
-    float yy1;
-    float yy2;
-    u_short pos_y;
-    float csr_alp;
-
-    xx1 = 462.0f;
-    xx2 = 569.0f;
-    yy1 = 41.0f;
-    yy2 = 119.0f;
 
     if (type == 0 || type == 1)
     {
         if (csr2 != 0xff)
         {
-            pos_y = csr2 * 0x62 + 0x23;
+            pos_y = csr2 * 98 + 35;
             csr_alp = (flsh[1].alpha * alp) / 128.0f;
         }
         else
         {
-            pos_y = 0x23;
+            pos_y = 35;
         }
 
         for (i = 0; i < 3; i++)
@@ -2177,22 +2081,58 @@ static void DspSpData(u_char csr2, u_char alp, u_char type)
                 DISP_SQAR dq;
 
                 CopySqrDToSqr(&dq, &sq);
-                dq.pri = 0x1000; dq.z = 0x0fffffff - dq.pri;
+
+                dq.pri = 0x1000;
+                dq.z = 0x0fffffff;
+                dq.z -= dq.pri;
+
+#if defined(MATCHING_DECOMP)
+                // same values as the macros below, but built in steps: it makes the loop
+                // long enough for gcc to keep the pri and z constants inside of it
+                dq.zbuf = 0;
+                dq.zbuf |= 0x8c;
+                dq.zbuf |= (u_long)SCE_GS_PSMCT24 << 24;
+
+                dq.test = 0;
+                dq.test |= (u_long)SCE_GS_DEPTH_ALWAYS << 17;
+                dq.test |= 1UL << 16;
+                dq.test |= (u_long)SCE_GS_ALPHA_ALWAYS << 1;
+                dq.test |= 1;
+#else
                 dq.zbuf = SCE_GS_SET_ZBUF_1(0x8c, SCE_GS_PSMCT24, 0);
                 dq.test = SCE_GS_SET_TEST_1(1, SCE_GS_ALPHA_ALWAYS, 0, SCE_GS_AFAIL_KEEP, 0, 0, 1, SCE_GS_DEPTH_ALWAYS);
-                dq.x[2] = dq.x[0] = xx1; dq.y[1] = dq.y[0] = yy1 + (i * 0x62);
-                dq.x[3] = dq.x[1] = dq.x[0] + (xx2 - xx1);
-                dq.y[3] = dq.y[2] = dq.y[0] + (yy2 - yy1);
-                {int i; for (i = 0; i < 4; i++) { dq.r[i] = 0; dq.g[i] = 0; dq.b[i] = 0; }}
+#endif
+
+                dq.x[3] = dq.x[2] = dq.x[1] = dq.x[0] = xx1;
+                dq.y[3] = dq.y[2] = dq.y[1] = dq.y[0] = yy1 + (i * 98);
+
+                dq.x[1] += xx2 - xx1;
+                dq.x[3] += xx2 - xx1;
+
+                dq.y[2] += yy2 - yy1;
+                dq.y[3] += yy2 - yy1;
+
+                {
+                    int i;
+
+                    for (i = 0; i < 4; i++)
+                    {
+                        dq.r[i] = 0;
+                        dq.g[i] = 0;
+                        dq.b[i] = 0;
+                    }
+                }
+
                 dq.alpha = 1;
+
                 DispSqrD(&dq);
             }
         }
 
         if (csr_alp != 0.0f)
         {
-            PutSpriteYW(0x266, 0x269, 217.0f, pos_y, 0.0f, 0x808080, csr_alp, 1.0f, 1.0f, 0, 0xff, 1, 1, 0);
-            PutSpriteYW(0x26a, 0x26b, 217.0f, pos_y, 0.0f, 0x808080, csr_alp, 6.869565f, 1.0f, 0, 0xff, 1, 1, 0);
+            PutSpriteYW(SV_FSL_V01, SV_FSL_V04, 217.0f, pos_y, 0.0f, 0x808080, csr_alp, 1.0f, 1.0f, 0, 0xff, 1, 1, 0);
+            PutSpriteYW(SV_FSL_H01, SV_FSL_H02, 217.0f, pos_y, 0.0f, 0x808080, csr_alp, 6.869565f, 1.0f, 0, 0xff, 1, 1, 0);
         }
 
         for (i = 0; i < 3; i++)
@@ -2203,14 +2143,50 @@ static void DspSpData(u_char csr2, u_char alp, u_char type)
                 DISP_SQAR dq;
 
                 CopySqrDToSqr(&dq, &sq);
-                dq.pri = 0x64000; dq.z = 0x0fffffff - dq.pri;
+
+                dq.pri = 0x64000;
+                dq.z = 0x0fffffff;
+                dq.z -= dq.pri;
+
+#if defined(MATCHING_DECOMP)
+                // same values as the macros below, but built in steps: it makes the loop
+                // long enough for gcc to keep the pri and z constants inside of it
+                dq.zbuf = 0;
+                dq.zbuf |= 0x8c;
+                dq.zbuf |= (u_long)SCE_GS_PSMCT24 << 24;
+
+                dq.test = 0;
+                dq.test |= (u_long)SCE_GS_DEPTH_ALWAYS << 17;
+                dq.test |= 1UL << 16;
+                dq.test |= (u_long)SCE_GS_ALPHA_ALWAYS << 1;
+                dq.test |= 1;
+#else
                 dq.zbuf = SCE_GS_SET_ZBUF_1(0x8c, SCE_GS_PSMCT24, 0);
                 dq.test = SCE_GS_SET_TEST_1(1, SCE_GS_ALPHA_ALWAYS, 0, SCE_GS_AFAIL_KEEP, 0, 0, 1, SCE_GS_DEPTH_ALWAYS);
-                dq.x[2] = dq.x[0] = xx1; dq.y[1] = dq.y[0] = yy1 + (i * 0x62);
-                dq.x[3] = dq.x[1] = dq.x[0] + (xx2 - xx1);
-                dq.y[3] = dq.y[2] = dq.y[0] + (yy2 - yy1);
-                {int i; for (i = 0; i < 4; i++) { dq.r[i] = 0; dq.g[i] = 0; dq.b[i] = 0; }}
+#endif
+
+                dq.x[3] = dq.x[2] = dq.x[1] = dq.x[0] = xx1;
+                dq.y[3] = dq.y[2] = dq.y[1] = dq.y[0] = yy1 + (i * 98);
+
+                dq.x[1] += xx2 - xx1;
+                dq.x[3] += xx2 - xx1;
+
+                dq.y[2] += yy2 - yy1;
+                dq.y[3] += yy2 - yy1;
+
+                {
+                    int i;
+
+                    for (i = 0; i < 4; i++)
+                    {
+                        dq.r[i] = 0;
+                        dq.g[i] = 0;
+                        dq.b[i] = 0;
+                    }
+                }
+
                 dq.alpha = 1;
+
                 DispSqrD(&dq);
             }
         }
@@ -2219,7 +2195,7 @@ static void DspSpData(u_char csr2, u_char alp, u_char type)
     {
         if (csr2 != 0xff)
         {
-            pos_y = csr2 * 0x3b;
+            pos_y = csr2 * 59;
             csr_alp = (flsh[1].alpha * alp) / 128.0f;
         }
         else
@@ -2229,8 +2205,8 @@ static void DspSpData(u_char csr2, u_char alp, u_char type)
 
         if (csr_alp != 0.0f)
         {
-            PutSpriteYW(0x2d0, 0x2d0, 0.0f, pos_y, 0.0f, 0x808080, csr_alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
-            PutSpriteYW(0x2d1, 0x2d1, 0.0f, pos_y, 0.0f, 0x808080, csr_alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+            PutSpriteYW(OA_LD_CSR_L, OA_LD_CSR_L, 0.0f, pos_y, 0.0f, 0x808080, csr_alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
+            PutSpriteYW(OA_LD_CSR_R, OA_LD_CSR_R, 0.0f, pos_y, 0.0f, 0x808080, csr_alp, 1.0f, 1.0f, 0, 0xff, 1, 0, 0);
         }
     }
 
@@ -2253,7 +2229,6 @@ static void DspSpData(u_char csr2, u_char alp, u_char type)
         }
     }
 }
-#endif
 #else
 static void DspSpData(u_char csr2, u_char alp, u_char type)
 {

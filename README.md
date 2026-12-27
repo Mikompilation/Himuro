@@ -140,6 +140,31 @@ make us-build
 make jp-build
 ```
 
+### Standalone build
+The commands above rebuild the original game and check that it's identical to it, so they are not meant for a modified game. To change the code and get an ELF that boots, use the standalone build: it links the game with the original SDK libraries, without splat, so functions and data can grow and move freely.
+
+It needs the main executable and the extracted data, but the project doesn't have to be configured.
+#### EU
+```bash
+make eu-standalone
+```
+
+#### US
+```bash
+make us-standalone
+```
+
+#### JP
+```bash
+make jp-standalone
+```
+
+The result is in `build/standalone/{region}/`: the ELF with the original name (e.g. `SLUS_203.88`) is the one to run, the one ending in `.elf` also has the symbols for debugging.
+
+The game loads its files at fixed addresses right after the code, so there's a limit to how much it can grow: about 85 KB in US, 58 KB in EU and 96 KB in JP. If it gets too big, the build stops with an error.
+
+NOTE: without changes, the code and data are identical to the original.
+
 ### Clean Artifacts
 #### EU
 ```bash
@@ -161,12 +186,3 @@ To have a list all available commands, run `make` without targets:
 ```bash
 make
 ```
-
-## Decompiling a TU
-1. Add the decompiled code to the TU's `c` file in `src/`
-2. Update `config/{region}/ff1.{region}.yaml`:
-   1. Replace `asm` with `c` for the TU you are decompiling
-   2. Add a leading dot (`.`) to the type (e.g., `rodata` -> `.rodata`) of each subsection that belongs to the TU
-3. Reconfigure the project
-4. Build the project
-

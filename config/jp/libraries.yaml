@@ -7827,25 +7827,6 @@ libraries:
       alignment: 8
       symbols:
       - { name: _ctype_,                                 offset:    0x0, size:  0x101, kind: object                    }
-  - name: impure
-    sections:
-    - name: .data
-      address: 0x00347d68
-      size: 0x2f0
-      alignment: 8
-      symbols:
-      - { name: impure_data,                             offset:    0x0, size:  0x2ec, kind: object,   local: true     }
-      - { name: _impure_ptr,                             offset:  0x2ec, size:    0x4, kind: object                    }
-    - name: .rodata
-      address: 0x00353cd0
-      size: 0x10
-      alignment: 8
-    relocations:
-    - { section: .data,   offset:    0x4, type: R_MIPS_32,   symbol: .data,                             addend:  0x1e4 }
-    - { section: .data,   offset:    0x8, type: R_MIPS_32,   symbol: .data,                             addend:  0x23c }
-    - { section: .data,   offset:    0xc, type: R_MIPS_32,   symbol: .data,                             addend:  0x294 }
-    - { section: .data,   offset:   0x34, type: R_MIPS_32,   symbol: .rodata                                           }
-    - { section: .data,   offset:  0x2ec, type: R_MIPS_32,   symbol: .data                                             }
   - name: atoi
     sections:
     - name: .text
@@ -7912,6 +7893,25 @@ libraries:
       alignment: 8
       symbols:
       - { name: _fwalk,                                  offset:    0x0, size:   0x94, kind: function                  }
+  - name: impure
+    sections:
+    - name: .data
+      address: 0x00347d68
+      size: 0x2f0
+      alignment: 8
+      symbols:
+      - { name: impure_data,                             offset:    0x0, size:  0x2ec, kind: object,   local: true     }
+      - { name: _impure_ptr,                             offset:  0x2ec, size:    0x4, kind: object                    }
+    - name: .rodata
+      address: 0x00353cd0
+      size: 0x10
+      alignment: 8
+    relocations:
+    - { section: .data,   offset:    0x4, type: R_MIPS_32,   symbol: .data,                             addend:  0x1e4 }
+    - { section: .data,   offset:    0x8, type: R_MIPS_32,   symbol: .data,                             addend:  0x23c }
+    - { section: .data,   offset:    0xc, type: R_MIPS_32,   symbol: .data,                             addend:  0x294 }
+    - { section: .data,   offset:   0x34, type: R_MIPS_32,   symbol: .rodata                                           }
+    - { section: .data,   offset:  0x2ec, type: R_MIPS_32,   symbol: .data                                             }
   - name: index
     sections:
     - name: .text
