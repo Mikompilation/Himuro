@@ -3338,6 +3338,3 @@ end_cam_pos                              = 0x004005e0;
 cam_move_speed                           = 0x004005f0;
 cam_ref_adjust_val                       = 0x00400600;
 stf                                      = 0x00400610;
-
-/* vutext */
-dma                                      = 0x00245bd0;

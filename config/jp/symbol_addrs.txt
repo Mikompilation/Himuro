@@ -3,23 +3,23 @@
 // VUTEXT SYMBOLS
 //
 // ############################################################################
-DRAWTYPE2                                = 0x00000590;
-DIVPS_PROLOGUE                           = 0x00000b20;
-DRAWTYPE2W                               = 0x00000c78;
-DIVP0_PROLOGUE_and_DIVP2_PROLOGUE        = 0x00000f50;
-DRAWTYPE0                                = 0x000012e0;
-MULTI_PROLOGUE                           = 0x00001940;
-DPS_PROLOGUE                             = 0x00001a60;
-DP0_PROLOGUE                             = 0x00001ba0;
-DP2_PROLOGUE                             = 0x00002100;
-SHADOWDRAWTYPE2                          = 0x000023b8;
-SHADOWDRAWTYPE0                          = 0x00002540;
-MULTIP_PROLOGUE                          = 0x00003178;
+DRAWTYPE2                                = 0x00000590; // defined:True
+DIVPS_PROLOGUE                           = 0x00000b20; // defined:True
+DRAWTYPE2W                               = 0x00000c78; // defined:True
+DIVP0_PROLOGUE                           = 0x00000f50; // defined:True
+DRAWTYPE0                                = 0x000012e0; // defined:True
+MULTI_PROLOGUE                           = 0x00001940; // defined:True
+DPS_PROLOGUE                             = 0x00001a60; // defined:True
+DP0_PROLOGUE                             = 0x00001ba0; // defined:True
+DP2_PROLOGUE                             = 0x00002100; // defined:True
+SHADOWDRAWTYPE2                          = 0x000023b8; // defined:True
+SHADOWDRAWTYPE0                          = 0x00002540; // defined:True
+MULTIP_PROLOGUE                          = 0x00003178; // defined:True
 // SgSourceChainTag(s)
-SgSu_dma_start                           = 0x00245bd0;
-SgSuP0_dma_start                         = 0x002476f0;
-SgSuP2_dma_start                         = 0x00249ce0;
-SgSu_dma_starts                          = 0x0024d050;
+SgSu_dma_start                           = 0x00245bd0; // defined:True
+SgSuP0_dma_start                         = 0x002476f0; // defined:True
+SgSuP2_dma_start                         = 0x00249ce0; // defined:True
+SgSu_dma_starts                          = 0x0024d050; // defined:True
 
 // ############################################################################
 //
@@ -2913,6 +2913,7 @@ gs_simage2__local_2                      = 0x00358e40; // size:0x70
 commonsp                                 = 0x00358eb0; // size:0x60
 leaves                                   = 0x00358f10; // size:0x2580
 leavesaim                                = 0x0035b490; // size:0x2580
+_gp                                      = 0x0035c0f0;
 accel                                    = 0x0035da10; // size:0x2580
 rots                                     = 0x0035ff90; // size:0x2580
 hole_gus                                 = 0x00362510; // size:0xc80
@@ -3120,6 +3121,7 @@ end_cam_pos                              = 0x004005e0; // size:0x10
 cam_move_speed                           = 0x004005f0; // size:0x10
 cam_ref_adjust_val                       = 0x00400600; // size:0x10
 stf                                      = 0x00400610; // size:0x28
+_end                                     = 0x00407ff0;
 
 // ############################################################################
 //

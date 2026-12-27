@@ -9,6 +9,7 @@ CHECK_ENV_CMDS := \
 	stat \
 	iconv \
 	mips-ps2-decompals-as \
+	mips-ps2-decompals-ar \
 	mips-ps2-decompals-strip \
 	mips-ps2-decompals-ld \
 	mips-ps2-decompals-objcopy

@@ -125,8 +125,10 @@ void LoadTIM2File();
 void SetScissor(int pri, int x, int y, int w, int h);
 void ResetScissor(int pri);
 void CopySprDToSpr(DISP_SPRT *s, SPRT_DAT *d);
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 void _ftoi0(int *out, float *in);
 void _ftoi4(int *out, float *in);
+#endif
 void DispSprD(DISP_SPRT *s);
 void CopySqrDToSqr(DISP_SQAR *s, SQAR_DAT *d);
 void CopyGSqDToSqr(DISP_SQAR *s, GSQR_DAT *d);

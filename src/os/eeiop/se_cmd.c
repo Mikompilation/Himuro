@@ -242,7 +242,7 @@ void SeCmdSetVolForStts()
     return;
 }
 
-void SeCmdAjstVolChng()
+static void SeCmdAjstVolChng()
 {
     return;
 }
@@ -278,7 +278,7 @@ int SeCmdFdOut(int sw_no, short int vol_inc)
     return -1;
 }
 
-void SeSetVolReg()
+static void SeSetVolReg()
 {
     return;
 }
@@ -294,7 +294,7 @@ float SeCmdGetAngle(float rot0, float rot1)
     return rot_oc;
 }
 
-void SeCmdGetRotRatio()
+static void SeCmdGetRotRatio()
 {
     return;
 }

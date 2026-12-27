@@ -54,7 +54,7 @@ float sqrtf(float x);
 
 #define SCRATCHPAD ((u_char *)0x70000000)
 
-extern unsigned int dma __attribute__((section(".vutext")));
+extern unsigned int SgSu_dma_start __attribute__((section(".vutext")));
 
 static u_int ene_display[4] = {0, 0, 0, 0};
 u_int fly_display[3] = {0, 0, 0};
@@ -877,7 +877,7 @@ void gra3dInitFirst()
     d1->chcr.TTE = 1;
 
     sceDmaSync(d1, 0, 0);
-    sceDmaSend(d1, &dma);
+    sceDmaSend(d1, &SgSu_dma_start);
 }
 
 u_int PlayerModelInit()

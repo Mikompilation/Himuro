@@ -658,7 +658,7 @@ static void termMov()
     sceGsPutIMR(UserIMR);
 }
 
-void defMain(void)
+static void defMain(void)
 {
     while(1)
     {

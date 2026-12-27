@@ -52,13 +52,13 @@ static void FontInit();
 static void SetFontTex(int path, int flg, int bank);
 static void SetFontEnv(int path);
 static void SetFontPat(int path, int pri, int fn, int x, int y, int fw, u_char r, u_char g, u_char b, u_char a);
+void MesPacketEnd();
 #else
 static void SetFontTex(int flg, int bank);
 static void SetFontEnv();
 static void SetFontPat(int pri, int fn, int x, int y, int fw, u_char r, u_char g, u_char b, u_char a);
 static void SetUnderLine(int sw, int pri, int x, int y, int fw, u_char r, u_char g, u_char b, u_char a);
 #endif
-static void MesPacketEnd();
 static void PacketEnd();
 static void MesKeyCheck();
 
@@ -1159,7 +1159,7 @@ static void SetUnderLine(int sw, int pri, int x, int y, int fw, u_char r, u_char
 }
 
 #if defined(BUILD_EU_VERSION)
-static void MesPacketEnd()
+void MesPacketEnd()
 #else
 static void PacketEnd()
 #endif

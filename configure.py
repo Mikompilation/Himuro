@@ -177,6 +177,7 @@ def build_stuff(
     elf_path = f"build/{basename}"
     map_path = f"build/{basename}.map"
     pre_elf_path = f"build/{basename}.elf"
+    lib_path: str = config["options"].get("lib_path", "lib")
 
     src_path = Path(config["options"]["src_path"])
     game_compile_cmd, lib_compile_cmd, common_includes = make_compiler_cmd(config_dir, src_path, language)
@@ -189,6 +190,7 @@ def build_stuff(
         task: str,
         variables: dict[str, str] = {},
         implicit_outputs: list[str] = [],
+        implicit: list[str] = [],
     ):
         if not isinstance(object_paths, list):
             object_paths = [object_paths]
@@ -210,12 +212,17 @@ def build_stuff(
                 inputs=[str(s) for s in src_paths],
                 variables=variables,
                 implicit_outputs=implicit_outputs,
+                implicit=implicit,
             )
 
     ninja = ninja_syntax.Writer(open(str(ROOT / config_dir / "build.ninja"), "w"), width=9999)
 
     # Rules
-    ld_args = "--no-warn-rwx-segments -EL -T undefined_syms.txt -T undefined_syms_auto.txt -T undefined_funcs_auto.txt -Map $mapfile -T $in -o $out"
+    ld_args = (
+        "--no-warn-rwx-segments -EL -T undefined_syms.txt -T undefined_syms_auto.txt -T undefined_funcs_auto.txt -Map $mapfile -T $in "
+        # link every object: library functions already have an address in undefined_*.txt so the linker wouldn't look for them
+        "--whole-archive $libs --no-whole-archive -o $out"
+    )
 
     cpp = Path("..", "..", get_compiler_command("cpp"))
 
@@ -283,8 +290,31 @@ def build_stuff(
         command=f"{CROSS}objcopy $in $out -O binary && python3 {ROOT}/tools/python/fix_bin_matching.py {language} $out",
     )
 
+    ninja.rule(
+        "delink",
+        description="delink $in",
+        command=f"python3 {ROOT}/tools/python/delink.py $in {lib_path}",
+    )
+
+    ninja.rule(
+        "vu",
+        description="vu $in",
+        command=f"python3 {ROOT}/tools/python/build_vu.py $in $out",
+    )
+
+    lib_archives: list[str] = []
+
     for entry in linker_entries:
         seg = entry.segment
+
+        if isinstance(seg, splat.segtypes.common.lib.CommonSegLib):
+            # libraries are extracted all together from the original ELF
+            archive = f"{lib_path}/{seg.name}.a"
+
+            if archive not in lib_archives:
+                lib_archives.append(archive)
+
+            continue
 
         if seg.type[0] == ".":
             continue
@@ -327,16 +357,34 @@ def build_stuff(
         elif isinstance(seg, splat.segtypes.common.sbss.CommonSegSbss):
             build(entry.object_path, entry.src_paths, "as")
 
+        elif seg.type == "vu":
+            entry.src_paths = [Path("../..") / src_path for src_path in entry.src_paths]
+            vu_dir = entry.src_paths[0].parent
+
+            # rebuild when an included file or the build script changes
+            dependencies = [str(vu_dir / path.name) for path in sorted((ROOT / config_dir / vu_dir).glob("*.vsm"))]
+            dependencies.append(f"{ROOT}/tools/python/build_vu.py")
+
+            build(entry.object_path, entry.src_paths, "vu", implicit=dependencies)
+
         else:
             print(f"ERROR: Unsupported build segment type {seg.type}")
             sys.exit(1)
+
+    if lib_archives:
+        ninja.build(
+            lib_archives,
+            "delink",
+            ["libraries.yaml", config["options"]["target_path"]],
+            implicit=[f"{ROOT}/tools/python/delink.py"],
+        )
 
     ninja.build(
         pre_elf_path,
         "ld",
         ld_path,
-        implicit=[str(obj) for obj in built_objects],
-        variables={"mapfile": map_path},
+        implicit=[str(obj) for obj in built_objects] + lib_archives,
+        variables={"mapfile": map_path, "libs": " ".join(lib_archives)},
     )
 
     ninja.build(
@@ -399,16 +447,20 @@ def make_asm(config_path: Path, config: dict[str, Any]):
                 subsegments = cast(list[Any], segment["subsegments"])
                 for subsegment in subsegments:
                     if isinstance(subsegment, list):
-                        if subsegment[1] == "asm":
-                            subsegment[1] = "c"
-                        new_subsegments.append(subsegment)
-                    elif isinstance(subsegment, dict):
-                        subsegment["type"] = subsegment["type"].strip(".")
-                        if subsegment["type"] == "rodata":
-                            # splat now requires rodata to be always prefixed with a dot (.)
-                            # for the rodata migration to work properly
-                            subsegment["type"] = ".rodata"
-                        new_subsegments.append(subsegment)
+                        subsegment = dict(zip(("start", "type", "name"), cast(list[Any], subsegment)))
+
+                    subsegment["type"] = subsegment["type"].strip(".")
+
+                    if subsegment["type"] == "asm":
+                        subsegment["type"] = "c"
+
+                    elif subsegment["type"] == "rodata":
+                        # splat now requires rodata to be always prefixed with a dot (.)
+                        # for the rodata migration to work properly
+                        subsegment["type"] = ".rodata"
+
+                    new_subsegments.append(subsegment)
+
                 segment["subsegments"] = new_subsegments
                 new_segments.append(segment)
         config["segments"] = new_segments
@@ -436,9 +488,9 @@ def make_asm(config_path: Path, config: dict[str, Any]):
         # make expected objs
 
         for subseg in new_segments[1]["subsegments"]:
-            if isinstance(subseg, list) and subseg[1] == "c":
-                subseg[1] = "asm"
-                subseg[2] += ".c"
+            if subseg["type"] == "c":
+                subseg["type"] = "asm"
+                subseg["name"] += ".c"
 
         config["options"]["asm_jtbl_label_macro"] = "llabel"
 
@@ -512,6 +564,10 @@ def generate_objdiff_configuration(config_path: Path, config: dict[str, Any], la
                 raise RuntimeError("invalid subsegment type")
 
             if subs_type in ("asm", "c"):
+                if subs_name.startswith("lib/"):
+                    # skip SDK libraries as they are not part of the game files
+                    continue
+
                 if subs_name in (
                     "crt0",
                     "main/glob",
@@ -687,6 +743,14 @@ def main():
     #  to:
     #     .incbin "assets/name.section.bin"
     fix_assets(asm_data_path, asset_rel_path)
+
+    # same for the library paths in the linker script
+    ld_script_path = config_dir / f"{basename}.ld"
+    lib_path = Path(split.config["options"].get("lib_path", "lib"))
+
+    ld_script = ld_script_path.read_text()
+    ld_script = ld_script.replace(f"{config_dir / lib_path}/", f"{lib_path}/")
+    ld_script_path.write_text(ld_script)
 
     linker_entries = split.linker_writer.entries
 

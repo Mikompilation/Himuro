@@ -1782,7 +1782,11 @@ void CopySprDToSpr(DISP_SPRT *s, SPRT_DAT *d)
     s->col = 0;
 }
 
+#if defined(BUILD_JP_VERSION)
+static void _ftoi0(int *out, float *in)
+#else
 void _ftoi0(int *out, float *in)
+#endif
 {
     asm volatile("                       \n\
         lqc2        $vf12,     0(%0)     \n\
@@ -1791,7 +1795,11 @@ void _ftoi0(int *out, float *in)
     ": :"r"(in),"r"(out));
 }
 
+#if defined(BUILD_JP_VERSION)
+static void _ftoi4(int *out, float *in)
+#else
 void _ftoi4(int *out, float *in)
+#endif
 {
     asm volatile("                       \n\
         lqc2        $vf12,     0(%0)     \n\

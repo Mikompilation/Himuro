@@ -25,7 +25,8 @@ static int dbg_num = 100000;
 static int dbg_max = -1;
 #endif
 
-extern void DIVP0_PROLOGUE_and_DIVP2_PROLOGUE() __attribute__((section(".vutext")));
+extern void DIVP0_PROLOGUE() __attribute__((section(".vutext")));
+extern void DIVP2_PROLOGUE() __attribute__((section(".vutext")));
 extern void MULTIP_PROLOGUE() __attribute__((section(".vutext")));
 extern void DP0_PROLOGUE() __attribute__((section(".vutext")));
 extern void DP2_PROLOGUE() __attribute__((section(".vutext")));
@@ -243,7 +244,7 @@ void DrawBoundingBox(sceVu0FVECTOR *box)
         }
     }
     datap[0] = 0x11000000;
-    datap[1] = 0x14000000 | ((u_int)DIVP0_PROLOGUE_and_DIVP2_PROLOGUE >> 3);
+    datap[1] = 0x14000000 | ((u_int)DIVP0_PROLOGUE >> 3);
     datap[2] = 0x11000000;
     datap[3] = 0x17000000;
 
@@ -281,7 +282,7 @@ void SetVUMeshDataP(u_int *prim)
         if (edge_check != 0)
         {
             datap[0] = 0x11000000;
-            datap[1] = 0x14000000 | ((u_int)DIVP0_PROLOGUE_and_DIVP2_PROLOGUE >> 3);
+            datap[1] = 0x14000000 | ((u_int)DIVP0_PROLOGUE >> 3);
             datap[2] = 0x11000000;
             datap[3] = 0x17000000;
         }
@@ -308,7 +309,7 @@ void SetVUMeshDataP(u_int *prim)
         if (edge_check != 0)
         {
             datap[0] = 0x11000000;
-            datap[1] = 0x14000000 | ((u_int)DIVP0_PROLOGUE_and_DIVP2_PROLOGUE >> 3);
+            datap[1] = 0x14000000 | ((u_int)DIVP2_PROLOGUE >> 3);
             datap[2] = 0x11000000;
             datap[3] = 0x17000000;
         }
