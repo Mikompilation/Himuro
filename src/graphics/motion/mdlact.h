@@ -8,11 +8,11 @@
 typedef char (*plyr_act_func_t)(SgCOORDUNIT *cp);
 
 typedef struct {
-	float rot0;
-	float rot1;
-	float spd;
-	u_short timer;
-	u_short move_type;
+    float rot0;
+    float rot1;
+    float spd;
+    u_short timer;
+    u_short move_type;
 } PLYR_FURI_DAT;
 
 // extern plyr_act_func_t plyr_act_func[];

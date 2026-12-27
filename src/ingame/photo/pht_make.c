@@ -27,9 +27,7 @@ float sinf(float x);
 #include "ingame/photo/photo.h"
 // #include "ingame/plyr/plyr_ctl.h"
 #include "main/glob.h"
-#define INCLUDING_FROM_PHT_MAKE_C
 #include "ingame/map/furn_ctl.h"
-#undef INCLUDING_FROM_PHT_MAKE_C
 
 #include "data/hintdat.h" // SPRT_DAT hintdat[];
 #include "data/hintreadat.h" // SPRT_DAT hintreadat[];

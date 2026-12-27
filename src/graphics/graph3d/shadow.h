@@ -12,16 +12,16 @@ typedef struct {
 } BoundLine;
 
 typedef struct {
-	void *shadow_model;
-	int smodel_num;
-	void **search_model;
-	int search_num;
-	void *source_model;
-	sceVu0FVECTOR direction;
-	sceVu0FVECTOR *bbox;
-	SgCAMERA *camera;
-	sceVu0IVECTOR color;
-	u_long shadow_tex0;
+    void *shadow_model;
+    int smodel_num;
+    void **search_model;
+    int search_num;
+    void *source_model;
+    sceVu0FVECTOR direction;
+    sceVu0FVECTOR *bbox;
+    SgCAMERA *camera;
+    sceVu0IVECTOR color;
+    u_long shadow_tex0;
 } ShadowHandle;
 
 typedef void (*EnvFuncCallback)();

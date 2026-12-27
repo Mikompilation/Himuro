@@ -8,20 +8,20 @@
 #define DBG_CAM_MODE_TEMP 2
 
 typedef struct {
-	char *name;
-	int subnum;
-	int nmax;
+    char *name;
+    int subnum;
+    int nmax;
 } DEBUG_SUB_MENU;
 
 typedef struct {
-	int parent;
-	int off_num;
-	int mnum;
-	int kai;
-	int max;
-	int pos;
-	char *title;
-	DEBUG_SUB_MENU submenu[10];
+    int parent;
+    int off_num;
+    int mnum;
+    int kai;
+    int max;
+    int pos;
+    char *title;
+    DEBUG_SUB_MENU submenu[10];
 } DEBUG_MENU;
 
 // extern int dither_alp;

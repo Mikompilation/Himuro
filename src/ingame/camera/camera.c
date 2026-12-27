@@ -204,6 +204,8 @@ float sinf(float x);
 #include "data/dc3290.h" // u_short dc3290[];
 #include "data/dc_no_tbl3.h" // u_short *dc_no_tbl3[];
 
+void ReqFinderInOverRap(u_short time);
+
 u_short drm_cam_no[12] = {
     0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
     0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,

@@ -4,37 +4,37 @@
 #include "typedefs.h"
 
 typedef struct {
-	sceVu0FVECTOR opos[24];
-	int tbl[24];
+    sceVu0FVECTOR opos[24];
+    int tbl[24];
 } FACESPIRIT_ST;
 
 typedef struct {
-	sceVu0FVECTOR position;
-	sceVu0FVECTOR color;
-	sceVu0FVECTOR velocity;
-	float alp_step;
-	int lifetime;
-	int dummy[2];
+    sceVu0FVECTOR position;
+    sceVu0FVECTOR color;
+    sceVu0FVECTOR velocity;
+    float alp_step;
+    int lifetime;
+    int dummy[2];
 } PARTICLE;
 
 typedef struct {
-	PARTICLE particles[200];
-	int head;
-	int cnt;
-	short int flag;
-	short int max;
-	short int disp;
-	short int blife;
+    PARTICLE particles[200];
+    int head;
+    int cnt;
+    short int flag;
+    short int max;
+    short int disp;
+    short int blife;
 } HEAT_HAZE;
 
 typedef struct {
-	sceVu0FVECTOR npos;
-	sceVu0FVECTOR bpos;
-	sceVu0FVECTOR vel;
-	int time;
-	int life;
-	int alp;
-	int dummy;
+    sceVu0FVECTOR npos;
+    sceVu0FVECTOR bpos;
+    sceVu0FVECTOR vel;
+    int time;
+    int life;
+    int alp;
+    int dummy;
 } FIREFLY;
 
 typedef struct {
@@ -46,138 +46,138 @@ typedef struct {
 } NEW_ITEM;
 
 typedef struct {
-	u_int u1;
-	u_int u2;
-	u_int v1;
-	u_int v2;
-	u_int x1;
-	u_int x2;
-	u_int y1;
-	u_int y2;
-	u_int zz;
-	float alp;
-	u_int dummy[2];
+    u_int u1;
+    u_int u2;
+    u_int v1;
+    u_int v2;
+    u_int x1;
+    u_int x2;
+    u_int y1;
+    u_int y2;
+    u_int zz;
+    float alp;
+    u_int dummy[2];
 } HAZE_WORK;
 
 typedef struct {
-	sceVu0FVECTOR oposp;
-	sceVu0FVECTOR oposc;
-	float scr;
-	float mov;
-	float lng;
-	float dummy;
+    sceVu0FVECTOR oposp;
+    sceVu0FVECTOR oposc;
+    float scr;
+    float mov;
+    float lng;
+    float dummy;
 } HAZE_NUMS;
 
 typedef struct {
-	sceVu0IVECTOR iv;
-	u_int tx;
-	u_int ty;
-	u_int fg;
-	u_short alp;
-	u_short cl;
+    sceVu0IVECTOR iv;
+    u_int tx;
+    u_int ty;
+    u_int fg;
+    u_short alp;
+    u_short cl;
 } TEX_WORK;
 
 typedef struct {
-	float v;
-	float oy;
-	float t;
-	u_short dist;
-	short int mode;
+    float v;
+    float oy;
+    float t;
+    u_short dist;
+    short int mode;
 } RIPPLE2_M;
 
 typedef struct {
-	RIPPLE2_M rip2m[275];
-	float texsc;
-	float time;
-	int sufno;
-	int dummy;
+    RIPPLE2_M rip2m[275];
+    float texsc;
+    float time;
+    int sufno;
+    int dummy;
 } RIPPLE2;
 
 typedef struct {
-	/* 0x00 */ sceVu0FVECTOR pos;
-	/* 0x10 */ sceVu0FVECTOR rot;
-	/* 0x20 */ float scl;
-	/* 0x24 */ float mscl;
-	/* 0x28 */ float spd;
-	/* 0x2c */ u_char r;
-	/* 0x2d */ u_char g;
-	/* 0x2e */ u_char b;
-	/* 0x2f */ u_char alp;
+    /* 0x00 */ sceVu0FVECTOR pos;
+    /* 0x10 */ sceVu0FVECTOR rot;
+    /* 0x20 */ float scl;
+    /* 0x24 */ float mscl;
+    /* 0x28 */ float spd;
+    /* 0x2c */ u_char r;
+    /* 0x2d */ u_char g;
+    /* 0x2e */ u_char b;
+    /* 0x2f */ u_char alp;
 } RIPPLE_SUB;
 
 typedef struct {
-	sceVu0FVECTOR bpos;
-	sceVu0FVECTOR vt[275];
-	sceVu0IVECTOR vtiw[275];
-	sceVu0IVECTOR col[275];
-	u_int tx[275];
-	u_int ty[275];
-	short int clip[275];
-	short int fg[275];
-	int pnumw;
-	int vnumw;
-	int pnumh;
-	int vnumh;
-	float tsw;
-	float tsh;
-	sceVu0FMATRIX slm;
+    sceVu0FVECTOR bpos;
+    sceVu0FVECTOR vt[275];
+    sceVu0IVECTOR vtiw[275];
+    sceVu0IVECTOR col[275];
+    u_int tx[275];
+    u_int ty[275];
+    short int clip[275];
+    short int fg[275];
+    int pnumw;
+    int vnumw;
+    int pnumh;
+    int vnumh;
+    float tsw;
+    float tsh;
+    sceVu0FMATRIX slm;
 } RIP_WORK1;
 
 typedef struct {
-	int fl;
-	u_char r;
-	u_char g;
-	u_char b;
-	u_char a;
-	float mang;
-	float cnt;
-	sceVu0FVECTOR pos;
-	sceVu0FVECTOR opos;
-	sceVu0FVECTOR vel;
-	sceVu0FVECTOR ang;
+    int fl;
+    u_char r;
+    u_char g;
+    u_char b;
+    u_char a;
+    float mang;
+    float cnt;
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR opos;
+    sceVu0FVECTOR vel;
+    sceVu0FVECTOR ang;
 } EFF_LEAF_ONE;
 
 typedef struct {
-	int flag;
-	int type;
-	sceVu0FVECTOR bpos;
-	EFF_LEAF_ONE lo[16];
+    int flag;
+    int type;
+    sceVu0FVECTOR bpos;
+    EFF_LEAF_ONE lo[16];
 } EFF_LEAF;
 
 typedef struct {
-	float alp;
-	float cnt;
-	sceVu0IVECTOR ivec[4];
-	sceVu0FVECTOR pos;
-	sceVu0FVECTOR vel;
-	sceVu0FVECTOR opos;
+    float alp;
+    float cnt;
+    sceVu0IVECTOR ivec[4];
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR vel;
+    sceVu0FVECTOR opos;
 } EFF_DUST;
 
 typedef struct { // 0x300
-	sceVu0FVECTOR vt[15];
-	sceVu0IVECTOR vtiw[15];
-	sceVu0FVECTOR bpos;
-	u_int tx[15];
-	u_int ty[15];
-	short int clip[15];
-	short int fg[15];
-	int pnumw;
-	int vnumw;
-	int pnumh;
-	int vnumh;
-	float tsw;
-	float tsh;
-	sceVu0FMATRIX slm;
+    sceVu0FVECTOR vt[15];
+    sceVu0IVECTOR vtiw[15];
+    sceVu0FVECTOR bpos;
+    u_int tx[15];
+    u_int ty[15];
+    short int clip[15];
+    short int fg[15];
+    int pnumw;
+    int vnumw;
+    int pnumh;
+    int vnumh;
+    float tsw;
+    float tsh;
+    sceVu0FMATRIX slm;
 } RIP_WORK2;
 
 typedef struct {
-	sceVu0FVECTOR fpos[8];
-	sceVu0IVECTOR ipos[8];
-	u_char clip[8];
-	u_char alp[8];
-	U32DATA ts[8];
-	U32DATA tt[8];
-	U32DATA tq[8];
+    sceVu0FVECTOR fpos[8];
+    sceVu0IVECTOR ipos[8];
+    u_char clip[8];
+    u_char alp[8];
+    U32DATA ts[8];
+    U32DATA tt[8];
+    U32DATA tq[8];
 } EFF_SUNSHINE;
 
 #include "graphics/graph2d/effect.h"

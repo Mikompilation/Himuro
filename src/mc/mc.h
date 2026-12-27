@@ -4,8 +4,8 @@
 #include "typedefs.h"
 
 typedef struct {
-	u_char *addr;
-	int size;
+    u_char *addr;
+    int size;
 } MC_DATA_STR;
 
 extern MC_DATA_STR mc_gamedata_str[];

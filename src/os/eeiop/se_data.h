@@ -4,8 +4,8 @@
 #include "typedefs.h"
 
 typedef struct {
-	u_short se_no0;
-	u_short se_no1;
+    u_short se_no0;
+    u_short se_no1;
 } SE_STE;
 
 // extern char se_use_static_tbl[0][30];

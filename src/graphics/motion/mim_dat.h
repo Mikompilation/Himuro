@@ -4,8 +4,8 @@
 #include "typedefs.h"
 
 typedef struct {
-	u_int *addr;
-	u_char *dat;
+    u_int *addr;
+    u_char *dat;
 } MIME_LOAD;
 
 extern u_char mimchodo_r003[];

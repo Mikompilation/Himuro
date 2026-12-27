@@ -108,7 +108,9 @@ extern u_int mc_game_size;
 extern u_int mc_album_size;
 extern u_char mc_start_flg;
 extern u_char mc_msn_flg;
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 extern u_char mc_newalbum_flg;
+#endif
 extern u_int mc_album_type;
 extern u_int mc_photo_num;
 #if defined(BUILD_EU_VERSION)

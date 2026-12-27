@@ -48,6 +48,9 @@ double sin(double x);
 #include "graphics/graph3d/sglib.h"
 #include "graphics/graph3d/libsg.h"
 
+// outgame/memory_album.c
+void MemAlbmInit2(u_char side, u_char pht_max, u_char cl_type, u_char slot, u_char file);
+
 static int AlbmDesignLoad(u_char side, u_char type);
 
 #include "data/title_sprt.h" // SPRT_DAT title_sprt[11];

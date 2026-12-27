@@ -1,9 +1,6 @@
 #include "common.h"
 #include "typedefs.h"
-
-#define INCLUDING_FROM_PAD_C
 #include "pad.h"
-#undef INCLUDING_FROM_PAD_C
 
 #include "sce/libpad.h"
 #include "sce/misc/diei.h"
@@ -21,6 +18,8 @@ u_short sce_pad[16] = {
 
 #define DUALSHOCK_CONTROLLER 4
 #define DUALSHOCK2_CONTROLLER 7
+
+u_short VibrateRequest(u_short p_id, u_short act1, u_short act2);
 
 int InitPad()
 {

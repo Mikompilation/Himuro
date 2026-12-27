@@ -19,64 +19,64 @@
 int dither_alp = 0x40;
 int dither_col = 0x80;
 
-#include "data/dbg_menu_t.h" /* DEBUG_MENU dbg_menu_t; */
-#include "data/dbg_menu_lt.h" /* DEBUG_MENU dbg_menu_lt; */
-#include "data/dbg_menu_ct.h" /* DEBUG_MENU dbg_menu_ct; */
-#include "data/dbg_menu_c1.h" /* DEBUG_MENU dbg_menu_c1; */
-#include "data/dbg_menu_et.h" /* DEBUG_MENU dbg_menu_et; */
-#include "data/dbg_menu_e1.h" /* DEBUG_MENU dbg_menu_e1; */
-#include "data/dbg_menu_e2.h" /* DEBUG_MENU dbg_menu_e2; */
-#include "data/dbg_menu_ot.h" /* DEBUG_MENU dbg_menu_ot; */
-#include "data/dbg_menu_e3.h" /* DEBUG_MENU dbg_menu_e3; */
-#include "data/dbg_menu_e4.h" /* DEBUG_MENU dbg_menu_e4; */
-#include "data/dbg_menu_e5.h" /* DEBUG_MENU dbg_menu_e5; */
-#include "data/dbg_menu_e51.h" /* DEBUG_MENU dbg_menu_e51; */
-#include "data/dbg_menu_e41.h" /* DEBUG_MENU dbg_menu_e41; */
-#include "data/dbg_menu_e6.h" /* DEBUG_MENU dbg_menu_e6; */
-#include "data/dbg_menu_e7.h" /* DEBUG_MENU dbg_menu_e7; */
-#include "data/dbg_menu_e8.h" /* DEBUG_MENU dbg_menu_e8; */
-#include "data/dbg_menu_e81.h" /* DEBUG_MENU dbg_menu_e81; */
-#include "data/dbg_menu_e83.h" /* DEBUG_MENU dbg_menu_e83; */
-#include "data/dbg_menu_le_top.h" /* DEBUG_MENU dbg_menu_le_top; */
-#include "data/dbg_menu_le_save.h" /* DEBUG_MENU dbg_menu_le_save; */
-#include "data/dbg_menu_le_infinite.h" /* DEBUG_MENU dbg_menu_le_infinite; */
-#include "data/dbg_menu_le_point.h" /* DEBUG_MENU dbg_menu_le_point; */
-#include "data/dbg_menu_le_spot.h" /* DEBUG_MENU dbg_menu_le_spot; */
-#include "data/dbg_menu_le_sdone.h" /* DEBUG_MENU dbg_menu_le_sdone; */
-#include "data/dbg_menu_le_ldone.h" /* DEBUG_MENU dbg_menu_le_ldone; */
-#include "data/dbg_menu_le_infinite_value.h" /* DEBUG_MENU dbg_menu_le_infinite_value; */
-#include "data/dbg_menu_le_point_value.h" /* DEBUG_MENU dbg_menu_le_point_value; */
-#include "data/dbg_menu_le_spot_value.h" /* DEBUG_MENU dbg_menu_le_spot_value; */
-#include "data/dbg_menu_e84.h" /* DEBUG_MENU dbg_menu_e84; */
-#include "data/dbg_menu_e841.h" /* DEBUG_MENU dbg_menu_e841; */
-#include "data/dbg_menu_e21.h" /* DEBUG_MENU dbg_menu_e21; */
-#include "data/dbg_menu_le_infinite_apply.h" /* DEBUG_MENU dbg_menu_le_infinite_apply; */
-#include "data/dbg_menu_le_point_apply.h" /* DEBUG_MENU dbg_menu_le_point_apply; */
-#include "data/dbg_menu_le_spot_apply.h" /* DEBUG_MENU dbg_menu_le_spot_apply; */
-#include "data/dbg_menu_e31.h" /* DEBUG_MENU dbg_menu_e31; */
-#include "data/dbg_menu_e32.h" /* DEBUG_MENU dbg_menu_e32; */
-#include "data/dbg_menu_e33.h" /* DEBUG_MENU dbg_menu_e33; */
-#include "data/dbg_menu_esc.h" /* DEBUG_MENU dbg_menu_esc; */
-#include "data/dbg_menu_esc_col.h" /* DEBUG_MENU dbg_menu_esc_col; */
-#include "data/dbg_menu_esc_tp1.h" /* DEBUG_MENU dbg_menu_esc_tp1; */
-#include "data/dbg_menu_esc_tp2.h" /* DEBUG_MENU dbg_menu_esc_tp2; */
-#include "data/dbg_menu_esc_cont.h" /* DEBUG_MENU dbg_menu_esc_cont; */
-#include "data/dbg_menu_eprt.h" /* DEBUG_MENU dbg_menu_eprt; */
-#include "data/dbg_menu_eprt_blr.h" /* DEBUG_MENU dbg_menu_eprt_blr; */
-#include "data/dbg_menu_fog_top.h" /* DEBUG_MENU dbg_menu_fog_top; */
-#include "data/dbg_menu_fog_apply.h" /* DEBUG_MENU dbg_menu_fog_apply; */
-#include "data/dbg_menu_sbtset.h" /* DEBUG_MENU dbg_menu_sbtset; */
-#include "data/dbg_menu_ef_new_def.h" /* DEBUG_MENU dbg_menu_ef_new_def; */
-#include "data/dbg_menu_3ddisp_menu.h" /* DEBUG_MENU dbg_menu_3ddisp_menu; */
-#include "data/dbg_menu_le_ambient_value.h" /* DEBUG_MENU dbg_menu_le_ambient_value; */
-#include "data/dbg_menu_le_ambient_apply.h" /* DEBUG_MENU dbg_menu_le_ambient_apply; */
-#include "data/dbg_menu_c1_1.h" /* DEBUG_MENU dbg_menu_c1_1; */
-#include "data/dbg_menu_hinttex.h" /* DEBUG_MENU dbg_menu_hinttex; */
-#include "data/dbg_menu_ef_pe_ne.h" /* DEBUG_MENU dbg_menu_ef_pe_ne; */
-#include "data/dbg_menu_esc_nega.h" /* DEBUG_MENU dbg_menu_esc_nega; */
-#include "data/dbg_menu_param.h" /* DEBUG_MENU dbg_menu_param; */
-#include "data/dbg_menu_ccustom.h" /* DEBUG_MENU dbg_menu_ccustom; */
-#include "data/dbg_menu_param_item.h" /* DEBUG_MENU dbg_menu_param_item; */
+#include "data/dbg_menu_t.h" /* static DEBUG_MENU dbg_menu_t; */
+#include "data/dbg_menu_lt.h" /* static DEBUG_MENU dbg_menu_lt; */
+#include "data/dbg_menu_ct.h" /* static DEBUG_MENU dbg_menu_ct; */
+#include "data/dbg_menu_c1.h" /* static DEBUG_MENU dbg_menu_c1; */
+#include "data/dbg_menu_et.h" /* static DEBUG_MENU dbg_menu_et; */
+#include "data/dbg_menu_e1.h" /* static DEBUG_MENU dbg_menu_e1; */
+#include "data/dbg_menu_e2.h" /* static DEBUG_MENU dbg_menu_e2; */
+#include "data/dbg_menu_ot.h" /* static DEBUG_MENU dbg_menu_ot; */
+#include "data/dbg_menu_e3.h" /* static DEBUG_MENU dbg_menu_e3; */
+#include "data/dbg_menu_e4.h" /* static DEBUG_MENU dbg_menu_e4; */
+#include "data/dbg_menu_e5.h" /* static DEBUG_MENU dbg_menu_e5; */
+#include "data/dbg_menu_e51.h" /* static DEBUG_MENU dbg_menu_e51; */
+#include "data/dbg_menu_e41.h" /* static DEBUG_MENU dbg_menu_e41; */
+#include "data/dbg_menu_e6.h" /* static DEBUG_MENU dbg_menu_e6; */
+#include "data/dbg_menu_e7.h" /* static DEBUG_MENU dbg_menu_e7; */
+#include "data/dbg_menu_e8.h" /* static DEBUG_MENU dbg_menu_e8; */
+#include "data/dbg_menu_e81.h" /* static DEBUG_MENU dbg_menu_e81; */
+#include "data/dbg_menu_e83.h" /* static DEBUG_MENU dbg_menu_e83; */
+#include "data/dbg_menu_le_top.h" /* static DEBUG_MENU dbg_menu_le_top; */
+#include "data/dbg_menu_le_save.h" /* static DEBUG_MENU dbg_menu_le_save; */
+#include "data/dbg_menu_le_infinite.h" /* static DEBUG_MENU dbg_menu_le_infinite; */
+#include "data/dbg_menu_le_point.h" /* static DEBUG_MENU dbg_menu_le_point; */
+#include "data/dbg_menu_le_spot.h" /* static DEBUG_MENU dbg_menu_le_spot; */
+#include "data/dbg_menu_le_sdone.h" /* static DEBUG_MENU dbg_menu_le_sdone; */
+#include "data/dbg_menu_le_ldone.h" /* static DEBUG_MENU dbg_menu_le_ldone; */
+#include "data/dbg_menu_le_infinite_value.h" /* static DEBUG_MENU dbg_menu_le_infinite_value; */
+#include "data/dbg_menu_le_point_value.h" /* static DEBUG_MENU dbg_menu_le_point_value; */
+#include "data/dbg_menu_le_spot_value.h" /* static DEBUG_MENU dbg_menu_le_spot_value; */
+#include "data/dbg_menu_e84.h" /* static DEBUG_MENU dbg_menu_e84; */
+#include "data/dbg_menu_e841.h" /* static DEBUG_MENU dbg_menu_e841; */
+#include "data/dbg_menu_e21.h" /* static DEBUG_MENU dbg_menu_e21; */
+#include "data/dbg_menu_le_infinite_apply.h" /* static DEBUG_MENU dbg_menu_le_infinite_apply; */
+#include "data/dbg_menu_le_point_apply.h" /* static DEBUG_MENU dbg_menu_le_point_apply; */
+#include "data/dbg_menu_le_spot_apply.h" /* static DEBUG_MENU dbg_menu_le_spot_apply; */
+#include "data/dbg_menu_e31.h" /* static DEBUG_MENU dbg_menu_e31; */
+#include "data/dbg_menu_e32.h" /* static DEBUG_MENU dbg_menu_e32; */
+#include "data/dbg_menu_e33.h" /* static DEBUG_MENU dbg_menu_e33; */
+#include "data/dbg_menu_esc.h" /* static DEBUG_MENU dbg_menu_esc; */
+#include "data/dbg_menu_esc_col.h" /* static DEBUG_MENU dbg_menu_esc_col; */
+#include "data/dbg_menu_esc_tp1.h" /* static DEBUG_MENU dbg_menu_esc_tp1; */
+#include "data/dbg_menu_esc_tp2.h" /* static DEBUG_MENU dbg_menu_esc_tp2; */
+#include "data/dbg_menu_esc_cont.h" /* static DEBUG_MENU dbg_menu_esc_cont; */
+#include "data/dbg_menu_eprt.h" /* static DEBUG_MENU dbg_menu_eprt; */
+#include "data/dbg_menu_eprt_blr.h" /* static DEBUG_MENU dbg_menu_eprt_blr; */
+#include "data/dbg_menu_fog_top.h" /* static DEBUG_MENU dbg_menu_fog_top; */
+#include "data/dbg_menu_fog_apply.h" /* static DEBUG_MENU dbg_menu_fog_apply; */
+#include "data/dbg_menu_sbtset.h" /* static DEBUG_MENU dbg_menu_sbtset; */
+#include "data/dbg_menu_ef_new_def.h" /* static DEBUG_MENU dbg_menu_ef_new_def; */
+#include "data/dbg_menu_3ddisp_menu.h" /* static DEBUG_MENU dbg_menu_3ddisp_menu; */
+#include "data/dbg_menu_le_ambient_value.h" /* static DEBUG_MENU dbg_menu_le_ambient_value; */
+#include "data/dbg_menu_le_ambient_apply.h" /* static DEBUG_MENU dbg_menu_le_ambient_apply; */
+#include "data/dbg_menu_c1_1.h" /* static DEBUG_MENU dbg_menu_c1_1; */
+#include "data/dbg_menu_hinttex.h" /* static DEBUG_MENU dbg_menu_hinttex; */
+#include "data/dbg_menu_ef_pe_ne.h" /* static DEBUG_MENU dbg_menu_ef_pe_ne; */
+#include "data/dbg_menu_esc_nega.h" /* static DEBUG_MENU dbg_menu_esc_nega; */
+#include "data/dbg_menu_param.h" /* static DEBUG_MENU dbg_menu_param; */
+#include "data/dbg_menu_ccustom.h" /* static DEBUG_MENU dbg_menu_ccustom; */
+#include "data/dbg_menu_param_item.h" /* static DEBUG_MENU dbg_menu_param_item; */
 
 static DEBUG_MENU *dbgmenu_tbl[] = {
     &dbg_menu_t,

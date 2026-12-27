@@ -23,7 +23,9 @@
 
 MC_ALBUM_SAVE mc_album_save = {0};
 MC_ALBUM_SAVE album_save_dat[2] = {0};
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 char is_newdata_albmside = 0;
+#endif
 static DSP_MEM_ALBM dm_albm;
 
 #if defined(BUILD_JP_VERSION)
@@ -3352,7 +3354,7 @@ void BtnExt(u_char mode, u_char alp)
 
 char InKeyTamusi()
 {
-	u_char hit;
+    u_char hit;
 
     hit = 0;
 

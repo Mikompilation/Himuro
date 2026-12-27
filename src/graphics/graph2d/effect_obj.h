@@ -6,23 +6,23 @@
 #include "graphics/graph2d/effect.h"
 
 typedef struct {
-	float r;
-	float add;
-	float h;
-	float x;
-	float y;
-	float z;
-	float ox;
-	float oy;
-	float oz;
-	float lng;
+    float r;
+    float add;
+    float h;
+    float x;
+    float y;
+    float z;
+    float ox;
+    float oy;
+    float oz;
+    float lng;
 } EFFPOS;
 
 typedef struct {
-	EFFPOS ep[289];
-	short int use;
-	short int pass;
-	float r;
+    EFFPOS ep[289];
+    short int use;
+    short int pass;
+    float r;
 } EFFINFO2;
 
 extern EFFINFO2 efi[8];

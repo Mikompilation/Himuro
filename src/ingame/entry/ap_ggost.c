@@ -40,8 +40,8 @@ GGOST_DAT msn04ggst_dat = {
     }
 };
 GGOST_DAT *ggst_dat[] = { &msn03ggst_dat, &msn04ggst_dat };
-int gg_load_ = 0;
-int gg_room_ = 0;
+int gg_load_mode = 0;
+int gg_room_bak = 0;
 
 #define GGOST_KIND_MAX 5
 

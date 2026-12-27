@@ -7,131 +7,131 @@
 #include "graphics/graph2d/effect.h"
 
 typedef struct {
-	sceVu0FVECTOR npos;
-	sceVu0FVECTOR *oposp;
-	sceVu0FMATRIX *wmtxp;
-	int time;
-	short int top;
-	short int num;
-	float xp;
-	float xm;
-	float rot;
-	float rotp;
-	float x;
-	float y;
-	float n;
-	float cnt;
+    sceVu0FVECTOR npos;
+    sceVu0FVECTOR *oposp;
+    sceVu0FMATRIX *wmtxp;
+    int time;
+    short int top;
+    short int num;
+    float xp;
+    float xm;
+    float rot;
+    float rotp;
+    float x;
+    float y;
+    float n;
+    float cnt;
 } NEW_PERTICLE;
 
 typedef struct {
-	sceVu0FMATRIX wmtx[12];
-	sceVu0FVECTOR opos[12];
+    sceVu0FMATRIX wmtx[12];
+    sceVu0FVECTOR opos[12];
 } TAIL_DMG2_DAT;
 
 typedef struct {
-	sceVu0FVECTOR wbpos[2];
-	float scw[4];
-	float sch[4];
-	float rot_z[4];
-	float alp[4];
-	int cnt[4];
-	int flow[4];
-	int enedmg_no;
-	int enedmg1_flg;
-	int enedmg_chance;
-	int dummy;
+    sceVu0FVECTOR wbpos[2];
+    float scw[4];
+    float sch[4];
+    float rot_z[4];
+    float alp[4];
+    int cnt[4];
+    int flow[4];
+    int enedmg_no;
+    int enedmg1_flg;
+    int enedmg_chance;
+    int dummy;
 } ENDMG1;
 
 typedef struct {
-	int enedmg_no;
-	int enedmg2_flg;
-	int enedmg_chance;
+    int enedmg_no;
+    int enedmg2_flg;
+    int enedmg_chance;
 } ENDMG2;
 
 typedef struct {
-	u_char mdl_no;
-	u_short tex_no;
-	int addr;
+    u_char mdl_no;
+    u_short tex_no;
+    int addr;
 } EDMG_TEX_WRK;
 
 typedef struct {
-	int sw;
-	int num;
-	int top;
-	int dummy;
+    int sw;
+    int num;
+    int top;
+    int dummy;
 } SWORD_LINE;
 
 typedef struct {
-	int cam_search_flow;
-	u_char walp;
-	int top;
-	int num;
-	float alp;
-	float cnt;
-	sceVu0FVECTOR cpos[30];
+    int cam_search_flow;
+    u_char walp;
+    int top;
+    int num;
+    float alp;
+    float cnt;
+    sceVu0FVECTOR cpos[30];
 } CAMSEARCH_STR;
 
 typedef struct {
-	int cam_view_flow;
-	u_char alpn;
-	int cnt;
-	float alpc;
-	float rot_z;
-	u_short ligtime[3];
-	float rrad[48];
-	float rrot[48];
-	float racc[48];
-	u_char ralp[48];
+    int cam_view_flow;
+    u_char alpn;
+    int cnt;
+    float alpc;
+    float rot_z;
+    u_short ligtime[3];
+    float rrad[48];
+    float rrot[48];
+    float racc[48];
+    u_char ralp[48];
 } CAMVIEW_STR;
 
 typedef struct {
-	int cam_push_flow;
-	u_char alpn;
-	int cnt;
-	float alpc;
-	float rot_z;
-	float size;
-	sceVu0FVECTOR rpos[64];
-	float rrad[64];
-	float rrot[64];
-	float racc[64];
-	float ralp[64];
+    int cam_push_flow;
+    u_char alpn;
+    int cnt;
+    float alpc;
+    float rot_z;
+    float size;
+    sceVu0FVECTOR rpos[64];
+    float rrad[64];
+    float rrot[64];
+    float racc[64];
+    float ralp[64];
 } CAMPUSH_STR;
 
 typedef struct {
-	int cam_slow_flow;
-	float pos_y[3];
-	float rot_xx[3];
-	float rot_yy[3];
-	float rot_zz[3];
-	float hrt;
-	float rrt;
-	int cnt;
-	u_short ligtime[3];
-	sceVu0FVECTOR rpos[32];
-	float rrad[32];
-	float rrot[32];
-	float racc[32];
-	float ralp[32];
-	float rlif[32];
-	int fl;
-	sceVu0FVECTOR ncf[2][33];
+    int cam_slow_flow;
+    float pos_y[3];
+    float rot_xx[3];
+    float rot_yy[3];
+    float rot_zz[3];
+    float hrt;
+    float rrt;
+    int cnt;
+    u_short ligtime[3];
+    sceVu0FVECTOR rpos[32];
+    float rrad[32];
+    float rrot[32];
+    float racc[32];
+    float ralp[32];
+    float rlif[32];
+    int fl;
+    sceVu0FVECTOR ncf[2][33];
 } CAMSLOW_STR;
 
 typedef struct {
-	int cam_stop_flow;
-	int flow2;
-	int cnt;
-	u_short ligtime[3];
-	float rot_z;
-	float size[3];
-	u_char alp[3];
-	float rrad[32];
-	float rrotx[32];
-	float rroty[32];
-	float racc[32];
-	float rbrk[32];
-	u_char rscl[32];
+    int cam_stop_flow;
+    int flow2;
+    int cnt;
+    u_short ligtime[3];
+    float rot_z;
+    float size[3];
+    u_char alp[3];
+    float rrad[32];
+    float rrotx[32];
+    float rroty[32];
+    float racc[32];
+    float rbrk[32];
+    u_char rscl[32];
 } CAMSTOP_STR;
 
 extern u_char sr1;

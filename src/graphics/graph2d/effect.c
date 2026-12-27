@@ -8,9 +8,7 @@ float sinf(float x);
 // gcc/src/newlib/libm/math/wf_sqrt.c
 float sqrtf(float x);
 
-#define INCLUDING_FROM_EFFECT_C
 #include "effect.h"
-#undef INCLUDING_FROM_EFFECT_C
 
 #include "gcc/stdarg.h"
 
@@ -34,6 +32,8 @@ float sqrtf(float x);
 #include "ingame/ig_glob.h"
 #include "ingame/photo/pht_make.h"
 #include "main/glob.h"
+
+void* SetEffects(int id, int fl, ...);
 
 #include "data/effdat.h" // SPRT_DAT effdat[];
 #include "data/camdat.h" // SPRT_DAT camdat[];

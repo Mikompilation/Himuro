@@ -4,20 +4,20 @@
 #include "typedefs.h"
 
 typedef struct {
-	u_char mode;
-	u_char csr[4];
-	u_char stage_no;
-	u_char load_mode;
-	u_char load_count;
-	u_char load_id;
-	u_short time;
-	u_short count;
+    u_char mode;
+    u_char csr[4];
+    u_char stage_no;
+    u_char load_mode;
+    u_char load_count;
+    u_char load_id;
+    u_short time;
+    u_short count;
 } BTL_MODE_WRK;
 
 typedef struct {
-	u_char rank;
-	u_short best_time;
-	long int best_shot;
+    u_char rank;
+    u_short best_time;
+    long int best_shot;
 } STAGE_WRK;
 
 // extern int rank_dat[];

@@ -43,11 +43,11 @@
 #include "os/eeiop/se_ev.h"
 #include "os/system.h"
 #include "outgame/mode_slct.h"
+// #include "ingame/map/furn_spe/furn_spe.h"
+#include "ingame/plyr/unit_ctl.h"
 
-#define INCLUDING_FROM_EV_MAIN_C
-#include "ingame/map/furn_spe/furn_spe.h" // `FurnActOffEve` ans `FurnActOnEve` need to be implicitly declared
-#include "ingame/plyr/unit_ctl.h" // `ReqEneStop` needs to be implicitly declared
-#undef INCLUDING_FROM_EV_MAIN_C
+// ingame/map/furn_ctl.c
+void SetFurnAttrEve(u_short id, u_short flg, int on_flg);
 
 u_char event_stts[250] = {0};
 EVENT_WRK ev_wrk = {0};

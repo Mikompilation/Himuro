@@ -21,18 +21,10 @@ options:
     section_order: [".text", ".vutext", ".data", ".vudata", ".rodata", ".lit4", ".sdata", ".sbss", ".bss", ".vubss"]
     #auto_all_sections: [".data", ".sdata", ".sbss", ".lit4", ".rodata", ".bss"]
     disasm_unknown: True
-    subalign: 4
+    emit_subalign: False # let each object keep its own natural alignment
     named_regs_for_c_funcs: False
     gp_value: 0x35d070
     ld_bss_is_noload: true
-# custom field used by fix_linkerscript.py to fix linkerscript alignments
-_section_subalign:
-    elf_header: 8
-    main: 2
-    main_bss: 1
-    reg_info: 4
-    mips_debug: 4
-    rest: 4
 segments:
     - [0, databin, elf_header]
     - name: main
@@ -40,12 +32,7 @@ segments:
       start: 0x1000
       vram: 0x100000
       bss_size: 0x0b3024 # size of .sbss + size of .bss
-      align: 1
-      subalign: 2 # safe subalign value. proper values are applied by fix_linkerscript.py where necessary
-      # text has align 8 but other sections may have a different alignment ...
-      # explicit align correction is performed by fix_linkerscript.py during
-      # project configuration. vram address is used, when reported, in non text
-      # sections to calculate the correct align value.
+      align: 0x80 # every section (.data, .rodata, .lit4, ...) starts at a 128 byte boundary
       subsegments:
           - [0x1000,   asm, crt0]
           - [0x10c8,   c,   main/main]
@@ -215,7 +202,7 @@ segments:
           - [0x11f5d0, c,   ingame/event/wan_soul]
           - [0x121030, c,   ingame/event/wan_dat]
           - [0x121098, c,   outgame/sound_test]
-          - [0x1225c0, textbin, text_rest]
+          - [0x1225bc, textbin, text_rest]
           - [0x1475b0, textbin, vutext]
           # ######################## DATA    (vram: 0x250180) #####################################
           - { start: 0x151180, type: .data,   vram: 0x250180, name: outgame/mode_slct             }
@@ -325,7 +312,7 @@ segments:
           - { start: 0x246750, type: .data,   vram: 0x345750, name: ingame/event/wan_soul         }
           - { start: 0x246820, type: .data,   vram: 0x345820, name: ingame/event/wan_dat          }
           - { start: 0x246de8, type: .data,   vram: 0x345de8, name: outgame/sound_test            }
-          - { start: 0x246e80, type:  data,   vram: 0x345e80, name: data_rest                     }
+          - { start: 0x246e48, type:  data,   vram: 0x345e48, name: data_rest                     }
           # ######################## VUDATA  (vram: 0x349608) #####################################
           - { start: 0x24a608, type: databin, vram: 0x349608, name: vudata                        }
           # ######################## RODATA  (vram: 0x349680) #####################################
@@ -565,7 +552,7 @@ segments:
           - { start: 0x257f00, type: .sdata,  vram: 0x356f00, name: ingame/ig_glob                }
           - { start: 0x257f10, type: .sdata,  vram: 0x356f10, name: ingame/camera/camera          }
           - { start: 0x257f68, type: .sdata,  vram: 0x356f68, name: ingame/enemy/ene_ctl          }
-          - { start: 0x257fa8, type: .sdata,  vram: 0x356fa8, name: ingame/enemy/move_ctl         }
+          - { start: 0x257fb0, type: .sdata,  vram: 0x356fb0, name: ingame/enemy/move_ctl         }
           - { start: 0x257fc0, type: .sdata,  vram: 0x356fc0, name: ingame/entry/ap_dgost         }
           - { start: 0x257fc8, type: .sdata,  vram: 0x356fc8, name: ingame/entry/ap_fgost         }
           - { start: 0x257fcc, type: .sdata,  vram: 0x356fcc, name: ingame/entry/ap_ggost         }
@@ -728,7 +715,7 @@ segments:
           - { start: 0x25888c, type: .bss,    vram: 0x402d80, name: outgame/title                 }
           - { start: 0x25888c, type: .bss,    vram: 0x402e50, name: ingame/event/wan_soul         }
           - { start: 0x25888c, type: .bss,    vram: 0x402ea0, name: outgame/sound_test            }
-          - { start: 0x25888c, type:  bss,    vram: 0x402f00, name: bss_rest                      }
+          - { start: 0x25888c, type:  bss,    vram: 0x402ec8, name: bss_rest                      }
           # ######################## VUBSS   (vram: 0x40a8b0) #####################################
           - { start: 0x25888c, type:  bss,    vram: 0x40a8b0, name: vubss_1                       }
     - [0x258880, databin, reg_info]

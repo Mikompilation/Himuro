@@ -4,8 +4,8 @@
 #include "typedefs.h"
 
 typedef struct {
-	int file_no;
-	u_short vol;
+    int file_no;
+    u_short vol;
 } ADPCM_VOL;
 
 #define MAX_VOLUME 0x3fff

@@ -28,10 +28,7 @@
 #include "graphics/graph2d/effect_sub.h"
 #include "ingame/map/map_htck.h"
 #include "ingame/map/map_ctrl.h"
-
-#define INCLUDING_FROM_ENE_CTL_C
 #include "ingame/camera/camera.h"
-#undef INCLUDING_FROM_ENE_CTL_C
 
 #include "data/jene_dat0.h"      // ENE_DAT jene_dat0[];
 #include "data/aene_info_dat0.h" // AENE_INFO_DAT aene_info_dat0[];
@@ -2180,3 +2177,5 @@ void EneAdpcmPlayChk(ENE_WRK *ew)
         AdpcmPlayGhost(ew->dat->adpcm_no, &ew->move_box.pos, MAX_VOLUME, ew->move_box.idx, 200);
     }
 }
+
+u_char er_max_tbl[3] = {0};

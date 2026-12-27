@@ -44,10 +44,7 @@ extern u_short item_ap[300][2];
 void MapItemInit();
 void MissionStartMapItemInit(int msn_no);
 void FileDateInit();
-#ifndef INCLUDING_FROM_ITEM_GET
-// fix for static redefinition of ItemGetMain in item_get.c
-int ItemGetMain();
-#endif
+// int ItemGetMain(); // `item_get.c` has its own static `ItemGetMain`
 void ItemCtrl();
 void ItemDispCtrl();
 void SetItemDispData(u_char id);

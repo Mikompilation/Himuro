@@ -42,10 +42,10 @@ void mcSetMessage(int msg_no)
 #if defined(BUILD_JP_VERSION)
 void mcDispHeader()
 {
-	int i;
-	char maru[2] = "o";
-	char str[256];
-	char num;
+    int i;
+    char maru[2] = "o";
+    char str[256];
+    char num;
 
     switch(mc_ctrl.step)
     {

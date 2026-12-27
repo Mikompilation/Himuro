@@ -27,7 +27,6 @@ from splat.segtypes.linker_entry import LinkerEntry
 
 # from tools.python.fix_gp import fix_gp
 from tools.python.fix_assets import fix_assets
-from tools.python.fix_linkerscript import fix_linkerscript
 
 
 @contextmanager
@@ -51,7 +50,8 @@ TOOLS_DIR = ROOT / "tools"
 CROSS = "mips-ps2-decompals-"
 
 COMPILER = "ee-gcc2.9-991111-01"
-COMPILER_FLAGS = "-DMATCHING_DECOMP -O2 -g2 -gstabs -Wa,-as=/dev/null"  # -malign-functions=3
+# -w: hide warnings from the original's implicit declarations, to avoid cluttering the console while matching
+COMPILER_FLAGS = "-DMATCHING_DECOMP -w -O2 -g2 -gstabs -Wa,-as=/dev/null"  # -malign-functions=3
 
 LANGUAGES: dict[str, str] = {
     "SLUS_203.88": "us",
@@ -703,12 +703,6 @@ def main():
     # assert asm_rel_path.is_dir(), f"{asm_rel_path} not found or not a directory"
     # assert symbol_addrs_rel_path.is_file(), f"{symbol_addrs_rel_path} not found"
     # fix_gp(asm_rel_path, gp_value, symbol_addrs_rel_path)
-
-    # fix linkerscript by applying explicit alignments as
-    # specified in the config yaml
-    linkerscript_path = (config_dir / f"{basename}.ld").resolve().relative_to(ROOT)
-    assert linkerscript_path.is_file(), f"{linkerscript_path} not found"
-    fix_linkerscript(split.config, linkerscript_path)
 
     generate_objdiff_configuration(config_dir, split.config, language)
 

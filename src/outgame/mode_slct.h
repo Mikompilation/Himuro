@@ -6,8 +6,8 @@
 #include "graphics/graph2d/sprt.h"
 
 typedef struct {
-	u_char costume;
-	u_char clear_info;
+    u_char costume;
+    u_char clear_info;
 } CLEAR_BONUS;
 
 typedef struct {

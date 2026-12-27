@@ -160,9 +160,7 @@ int MissionTitleLoad(int msn_no);
 int MissionDataLoadReq(MSN_LOAD_DAT *dat);
 void MissionDataLoadAfterInit(MSN_LOAD_DAT *dat);
 void DataLoadWrkInit();
-#ifdef INCLUDING_FROM_EV_LOAD_C
-void SetDataLoadWrk(MSN_LOAD_DAT *dat);
-#endif
+// void SetDataLoadWrk(MSN_LOAD_DAT *dat); // `btl_menu.c` and `ap_dgost.c` need it to be implicitly declared
 // void DelDataLoadWrk(u_short file_no);
 u_int GetLoadDataAddr(u_short file_no);
 void SortLoadDataAddr();

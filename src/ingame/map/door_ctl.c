@@ -2,9 +2,7 @@
 #include "typedefs.h"
 #include "addresses.h"
 #include "enums.h"
-#define INCLUDING_FROM_DOOR_CTL_C
 #include "door_ctl.h"
-#undef INCLUDING_FROM_DOOR_CTL_C
 
 // gcc/src/newlib/libm/math/sf_sin.c
 float sinf(float x);
@@ -50,6 +48,8 @@ float atan2f(float y, float x);
 #include "os/eeiop/se_foot.h"
 #include "os/eeiop/se_srund.h"
 #include "os/eeiop/se_trans.h"
+
+int DoorSttsChange(u_short door_id, u_char stts);
 
 static short int SearchAcDoor(int door_id);
 static short int SearchNcDoor(int door_id);

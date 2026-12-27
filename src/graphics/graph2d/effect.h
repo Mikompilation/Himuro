@@ -6,73 +6,73 @@
 #include "graphics/graph2d/sprt.h"
 
 typedef struct {
-	Q_WORDDATA dat;
-	void *pnt[6];
-	float fw[3];
-	u_int z;
-	u_int flow;
-	u_int cnt;
-	u_int in;
-	u_int keep;
-	u_int out;
-	u_int max;
+    Q_WORDDATA dat;
+    void *pnt[6];
+    float fw[3];
+    u_int z;
+    u_int flow;
+    u_int cnt;
+    u_int in;
+    u_int keep;
+    u_int out;
+    u_int max;
 } EFFECT_CONT;
 
 typedef struct {
-	u_char sw;
-	u_char alp;
-	int scl;
-	int rot;
-	float x;
-	float y;
+    u_char sw;
+    u_char alp;
+    int scl;
+    int rot;
+    float x;
+    float y;
 } BLUR_STR;
 
 typedef struct {
-	u_char sw;
-	u_char type;
-	u_char col;
-	u_char alp;
+    u_char sw;
+    u_char type;
+    u_char col;
+    u_char alp;
 } CONTRAST_STR;
 
 typedef struct {
-	u_char sw;
-	u_char alp;
+    u_char sw;
+    u_char alp;
 } FFRAME_STR;
 
 typedef struct {
-	u_char sw;
-	u_char type;
-	float spd;
-	float alp;
-	u_char amax;
-	u_char cmax;
+    u_char sw;
+    u_char type;
+    float spd;
+    float alp;
+    u_char amax;
+    u_char cmax;
 } DITHER_STR;
 
 typedef struct {
-	u_char sw;
-	u_char type;
-	u_char rate;
+    u_char sw;
+    u_char type;
+    u_char rate;
 } DEFORM_STR;
 
 typedef struct {
-	u_char sw;
-	u_char col;
-	u_char alp;
-	u_char alp2;
+    u_char sw;
+    u_char col;
+    u_char alp;
+    u_char alp2;
 } NEGA_STR;
 
 typedef struct {
-	u_char sw;
+    u_char sw;
 } MONO_STR;
 
 typedef struct {
-	BLUR_STR bl;
-	CONTRAST_STR cn;
-	FFRAME_STR ff;
-	DITHER_STR dt;
-	DEFORM_STR df;
-	NEGA_STR ng;
-	MONO_STR mn;
+    BLUR_STR bl;
+    CONTRAST_STR cn;
+    FFRAME_STR ff;
+    DITHER_STR dt;
+    DEFORM_STR df;
+    NEGA_STR ng;
+    MONO_STR mn;
 } SBTSET;
 
 extern SPRT_DAT effdat[]; // [60] = {...}
@@ -99,14 +99,8 @@ void InitEffects();
 void InitEffectsEF();
 void EffectEndSet();
 
-#ifdef MATCHING_DECOMP
-#ifdef INCLUDING_FROM_EFFECT_C
-// fix for undeclared SetEffects in header
-void* SetEffects(int id, int fl, ...);
-#else
-#define SetEffects(args...) (void *)SetEffects(args)
-#endif
-#else
+#ifndef MATCHING_DECOMP
+// every other file needs it to be implicitly declared
 void* SetEffects(int id, int fl, ...);
 #endif
 

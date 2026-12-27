@@ -13,27 +13,27 @@
 #include "graphics/graph2d/tim2.h"
 
 typedef struct {
-	int mesno;
-	u_int in;
-	u_int out;
-	u_int attr;
+    int mesno;
+    u_int in;
+    u_int out;
+    u_int attr;
 } SUBTITLES;
 
 typedef struct {
-	int pos_x;
-	int pos_y;
-	int path;
-	int fr_rate;
-	int pri;
-	u_int attr;
-	int *tbl;
-	SUBTITLES **list;
+    int pos_x;
+    int pos_y;
+    int path;
+    int fr_rate;
+    int pri;
+    u_int attr;
+    int *tbl;
+    SUBTITLES **list;
 } SUBTITLES_DAT;
 
 typedef struct {
-	u_int num;
-	u_int pflg;
-	u_short inout[64][2];
+    u_int num;
+    u_int pflg;
+    u_short inout[64][2];
 } SUBTITLES_DBG;
 
 #include "data/subtitles_dummy.h"
@@ -145,7 +145,7 @@ typedef struct {
 #include "data/subtitles_priest_03.h"
 #include "data/subtitles_priest_04.h"
 
-SUBTITLES *subtitles_mov_list[] = {
+static SUBTITLES *subtitles_mov_list[] = {
     subtitles0010,
     subtitles0020,
     subtitles0022,
@@ -247,7 +247,7 @@ SUBTITLES *subtitles_mov_list[] = {
     subtitles0010,
     subtitles1000,
 };
-SUBTITLES *subtitles_tape_list[] = {
+static SUBTITLES *subtitles_tape_list[] = {
     subtitles_tape_w1,
     subtitles_tape_w2,
     subtitles_tape_r1,
@@ -257,11 +257,11 @@ SUBTITLES *subtitles_tape_list[] = {
     subtitles_tape_b1,
     subtitles_tape_b2,
 };
-SUBTITLES *subtitles_mafuyu_list[] = {
+static SUBTITLES *subtitles_mafuyu_list[] = {
     subtitles_mafuyu_1,
     subtitles_mafuyu_2,
 };
-SUBTITLES *subtitles_aghost_list[] = {
+static SUBTITLES *subtitles_aghost_list[] = {
     subtitles_ag28_hen05,
     subtitles_ag29_hen06,
     subtitles_ag26_hen03,
@@ -295,7 +295,7 @@ SUBTITLES *subtitles_aghost_list[] = {
     subtitles_ag09_minzoku09,
     subtitles_ag07_kokirie07,
 };
-SUBTITLES *subtitles_ghost_d_list[] = {
+static SUBTITLES *subtitles_ghost_d_list[] = {
     subtitles_gd_editor,
     subtitles_gd_assistant,
     subtitles_gd_novelist,
@@ -311,7 +311,7 @@ SUBTITLES *subtitles_ghost_d_list[] = {
     subtitles_gd_priest3,
     subtitles_gd_priest4,
 };
-SUBTITLES *subtitles_priest_list[] = {
+static SUBTITLES *subtitles_priest_list[] = {
     subtitles_master_00,
     subtitles_priest_01,
     subtitles_priest_02,
@@ -333,10 +333,10 @@ static SUBTITLES_DBG st_dbg;
 
 void ContSubtitlesTime(int path, u_int frame)
 {
-	int i;
-	int n;
-	DISP_STR ds;
-	STR_DAT sdt = {
+    int i;
+    int n;
+    DISP_STR ds;
+    STR_DAT sdt = {
         .str = NULL,
         .pos_x = 484,
         .pos_y = 70,
@@ -347,7 +347,7 @@ void ContSubtitlesTime(int path, u_int frame)
         .alpha = 0x80,
         .pri = 0x10,
     };
-	u_char time[12] = {0, 0, 0, 0, 0, 0x8e, 0, 0, 0, 0, 0, 0xff};
+    u_char time[12] = {0, 0, 0, 0, 0, 0x8e, 0, 0, 0, 0, 0, 0xff};
 
     if (*key_now[8] != 0 && st_dbg.pflg == 0)
     {
@@ -412,8 +412,8 @@ void ContSubtitlesTime(int path, u_int frame)
 
 void DispNowFrame(int path, u_int frame)
 {
-	DISP_STR ds;
-	STR_DAT sd = {
+    DISP_STR ds;
+    STR_DAT sd = {
         .str = NULL,
         .pos_x = 520,
         .pos_y = 16,
@@ -424,7 +424,7 @@ void DispNowFrame(int path, u_int frame)
         .alpha = 0x80,
         .pri = 0x10,
     };
-	STR_DAT sd2 = {
+    STR_DAT sd2 = {
         .str = NULL,
         .pos_x = 556,
         .pos_y = 40,
@@ -435,8 +435,8 @@ void DispNowFrame(int path, u_int frame)
         .alpha = 0x80,
         .pri = 0x10,
     };
-	u_char time[9] = {0x3f, 0x3f, 0x94, 0x3f, 0x3f, 0x94, 0x3f, 0x3f, 0xff}; // 00:00:00
-	u_char time2[6] = {0x3f, 0x3f, 0x3f, 0x3f, 0x3f, 0xff}; // 00000
+    u_char time[9] = {0x3f, 0x3f, 0x94, 0x3f, 0x3f, 0x94, 0x3f, 0x3f, 0xff}; // 00:00:00
+    u_char time2[6] = {0x3f, 0x3f, 0x3f, 0x3f, 0x3f, 0xff}; // 00000
     u_int h;
     u_int m;
     u_int s;
@@ -475,7 +475,7 @@ void DispNowFrame(int path, u_int frame)
 
 int GetIndexNums(int *tbl, int no)
 {
-	int i;
+    int i;
 
     i = 0;
 
@@ -505,7 +505,7 @@ void MakeMovMes()
 
 void DrawMovMes(Q_WORDDATA *packet_buf)
 {
-	sceDmaChan *DmaGif;
+    sceDmaChan *DmaGif;
 
     if (sys_wrk.language != 0)
     {
@@ -557,16 +557,16 @@ void CallSubtitles()
 
 void SetSubtitles(int type, int no, u_int mframe)
 {
-	int i;
-	int pass;
-	int path;
-	int posx;
-	int posy;
-	int frm;
-	int add;
-	u_int frame;
-	DISP_STR ds;
-	STR_DAT sd = {
+    int i;
+    int pass;
+    int path;
+    int posx;
+    int posy;
+    int frm;
+    int add;
+    u_int frame;
+    DISP_STR ds;
+    STR_DAT sd = {
         .str = NULL,
         .pos_x = 0,
         .pos_y = 0,
@@ -577,9 +577,9 @@ void SetSubtitles(int type, int no, u_int mframe)
         .alpha = 0x80,
         .pri = 0x10,
     };
-	SUBTITLES *stp;
-	SUBTITLES *stlp;
-	SUBTITLES_DAT *stdp;
+    SUBTITLES *stp;
+    SUBTITLES *stlp;
+    SUBTITLES_DAT *stdp;
 
     pass = 0;
 

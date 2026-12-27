@@ -2,14 +2,7 @@
 #include "typedefs.h"
 #include "addresses.h"
 #include "enums.h"
-
-#if defined(MATCHING_DECOMP)
-#define INCLUDING_FROM_MDLWORK_C
 #include "mdlwork.h"
-#undef INCLUDING_FROM_MDLWORK_C
-#else
-#include "mdlwork.h"
-#endif
 
 #include "sce/misc/diei.h"
 
@@ -29,6 +22,8 @@
 #include "outgame/mode_slct.h"
 
 #include "data/plyr_file_id.h" // static PLYR_FILE_ID plyr_file_id[];
+
+void motInitAniMdlBuf();
 
 void ManmdlSetAlpha(void *sgd_top, u_char alpha)
 {

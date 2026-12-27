@@ -4,8 +4,8 @@
 #include "typedefs.h"
 
 typedef struct {
-	u_int start;
-	u_int size;
+    u_int start;
+    u_int size;
 } IMG_ARRANGEMENT;
 
 void CdvdInit();

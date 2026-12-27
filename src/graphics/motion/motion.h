@@ -8,61 +8,61 @@
 #include "graphics/graph3d/sg_dat.h"
 
 typedef struct {
-	C_PARTICLE *particle;
-	SPRING *spring;
-	ROPE_DAT *rdat;
-	sceVu0FVECTOR dir;
-	sceVu0FVECTOR top;
-	float pow;
-	u_int furn_id;
-	u_char p_num;
-	u_char spring_num;
-	u_char stat;
-	u_char move_mode;
+    C_PARTICLE *particle;
+    SPRING *spring;
+    ROPE_DAT *rdat;
+    sceVu0FVECTOR dir;
+    sceVu0FVECTOR top;
+    float pow;
+    u_int furn_id;
+    u_char p_num;
+    u_char spring_num;
+    u_char stat;
+    u_char move_mode;
 } ROPE_CTRL;
 
 typedef struct {
-	u_int *mdl_p;
-	u_int flg;
-	u_int mdl_no;
-	int offset;
+    u_int *mdl_p;
+    u_int flg;
+    u_int mdl_no;
+    int offset;
 } ENE_VRAM_CTRL;
 
 typedef struct {
-	float r;
-	float ry;
-	u_char bone_id;
-	u_char flg;
+    float r;
+    float ry;
+    u_char bone_id;
+    u_char flg;
 } ENE_CHILD_CTRL;
 
 typedef struct {
-	u_char buf_no;
-	u_char pkt_no;
+    u_char buf_no;
+    u_char pkt_no;
 } ENE_PKT_CTRL;
 
 typedef struct {
-	u_char msn_no;
-	u_char step;
+    u_char msn_no;
+    u_char step;
 } MSN_PLYR_INIT;
 
 typedef struct {
-	float pow[2];
-	int cnt;
-	int all_cnt;
-	short int req;
-	char loop;
-	char flg;
+    float pow[2];
+    int cnt;
+    int all_cnt;
+    short int req;
+    char loop;
+    char flg;
 } QUAKE_CTRL;
 
 typedef struct {
-	sceVu0FVECTOR pos;
-	sceVu0FVECTOR trot;
-	float spd;
-	u_int timer;
-	u_short timer2;
-	u_int move_type;
-	u_char req;
-	u_char act_no;
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR trot;
+    float spd;
+    u_int timer;
+    u_short timer2;
+    u_int move_type;
+    u_char req;
+    u_char act_no;
 } PLYR_ACT_WRK;
 
 extern MIME_CTRL mim_chodo[20];

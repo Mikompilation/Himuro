@@ -158,10 +158,6 @@ int DoorKeyLock(u_short door_id);
 int DoorKeyLockOnly(u_short door_id);
 int DoorKeyUnlock(u_short door_id);
 // int DoorKeyUnlockOnly(u_short door_id); // `EventMain` in ev_main.c needs them to implicitly declared
-#ifdef INCLUDING_FROM_DOOR_CTL_C
-int DoorSttsChange(u_short door_id, u_char stts); // `EventMain` in ev_main.c needs them to implicitly declared
-#else
-#endif
 // int DoorSttsChange(u_short door_id, u_char stts); // `EventMain` in ev_main.c needs them to implicitly declared
 u_char DoorHitCheck(u_char *dx_max, u_char *dz_max, float *dst, float *ppos, u_char div);
 u_char DoorHitCheck2(u_short pos_x, u_short pos_y, u_char room_id);

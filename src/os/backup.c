@@ -30,8 +30,8 @@ void SaveDataSet(u_char *addr0)
 
 void SavePCFile()
 {
-	int fd;
-	u_char fname[27] = "host0:../bin/data/save.dat";
+    int fd;
+    u_char fname[27] = "host0:../bin/data/save.dat";
   
     scePcStop();
 
@@ -49,8 +49,8 @@ void SavePCFile()
 
 void LoadPCFile()
 {
-	int fd;
-	u_char fname[27] = "host0:../bin/data/save.dat";
+    int fd;
+    u_char fname[27] = "host0:../bin/data/save.dat";
     
     scePcStop();
 
@@ -67,9 +67,9 @@ void LoadPCFile()
 
 void LoadDataDevelop(u_char *addr0)
 {
-	u_char *addr1;
-	int i;
-	int j;
+    u_char *addr1;
+    int i;
+    int j;
 
     for (i = 0; i < mc_gamedata_str_num; i++)
     {

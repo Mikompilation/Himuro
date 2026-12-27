@@ -15,12 +15,8 @@ void SetAnlgInfo(PAD_STRUCT *psp, int p_id);
 // u_short VibrateRequest2(u_short p_id, u_short act_2);
 void PadClearCount(int p_id);
 
-#ifdef MATCHING_DECOMP
-#ifdef INCLUDING_FROM_PAD_C
-// fix for undeclared VibrateRequest in header
-u_short VibrateRequest(u_short p_id, u_short act1, u_short act2);
-#endif
-#else
+#ifndef MATCHING_DECOMP
+// `movie.c` and `scn_test.c` need it to be implicitly declared
 u_short VibrateRequest(u_short p_id, u_short act1, u_short act2);
 #endif
 

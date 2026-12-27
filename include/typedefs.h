@@ -20,42 +20,42 @@ typedef float sceVu0FVECTOR[4] __attribute__((aligned (16)));
 typedef float sceVu0FMATRIX[4][4] __attribute__((aligned (16)));
 
 typedef union {
-	int ui32;
-	float fl32;
+    int ui32;
+    float fl32;
 } U32DATA;
 
 typedef union {
-	u_long128 ul128;
-	u_long ul64[2];
-	u_int ui32[4];
-	float fl32[4];
-	u_short us16[8];
-	u_char uc8[16];
-	sceVu0FVECTOR fv;
-	sceVu0IVECTOR iv;
+    u_long128 ul128;
+    u_long ul64[2];
+    u_int ui32[4];
+    float fl32[4];
+    u_short us16[8];
+    u_char uc8[16];
+    sceVu0FVECTOR fv;
+    sceVu0IVECTOR iv;
 } Q_WORDDATA;
 
 typedef union {
-	u_char *pu8;
-	u_short *pu16;
-	u_int *pu32;
-	u_long *pu64;
-	s_char *ps8;
-	s_short *ps16;
-	int *ps32;
-	s_long *ps64;
-	long int wrk;
+    u_char *pu8;
+    u_short *pu16;
+    u_int *pu32;
+    u_long *pu64;
+    s_char *ps8;
+    s_short *ps16;
+    int *ps32;
+    s_long *ps64;
+    long int wrk;
 } P_INT;
 
 #if defined(BUILD_JP_VERSION)
     #define VER_LOAD_REQ_LANG LoadReq
-	#define VER_LANG_NUM 1
+    #define VER_LANG_NUM 1
 #elif defined(BUILD_US_VERSION)
     #define VER_LOAD_REQ_LANG LoadReq
-	#define VER_LANG_NUM 1
+    #define VER_LANG_NUM 1
 #elif defined(BUILD_EU_VERSION)
     #define VER_LOAD_REQ_LANG LoadReqLanguage
-	#define VER_LANG_NUM 5
+    #define VER_LANG_NUM 5
 #endif
 
 #define PI 3.1415927f
@@ -65,44 +65,44 @@ typedef union {
 #define RAD2DEG(x) ((float)(x)*180.0f/PI)
 
 #if defined(BUILD_JP_VERSION)
-	#define VER_ATANF atanf
-	#define VER_ATAN2F atan2f
-	#define VER_SIN sin
-	#define VER_SINF sinf
-	#define VER_COS cos
-	#define VER_COSF cosf
-	#define VER_ACOSF acosf
-	#define VER_SQRTF sqrtf
+    #define VER_ATANF atanf
+    #define VER_ATAN2F atan2f
+    #define VER_SIN sin
+    #define VER_SINF sinf
+    #define VER_COS cos
+    #define VER_COSF cosf
+    #define VER_ACOSF acosf
+    #define VER_SQRTF sqrtf
     #define VER_RSQRTF(x) 1.0f / sqrtf(x)
-	#define VER_SINFD(d) sinf(((d) * PI) / 180.0f)
-	#define VER_COSFD(d) cosf(((d) * PI) / 180.0f)
-	#define VER_SG_COSFD(d) cosf(((d) * SG_PI) / 180.0f)
+    #define VER_SINFD(d) sinf(((d) * PI) / 180.0f)
+    #define VER_COSFD(d) cosf(((d) * PI) / 180.0f)
+    #define VER_SG_COSFD(d) cosf(((d) * SG_PI) / 180.0f)
 #elif defined(BUILD_US_VERSION)
-	#define VER_ATANF SgAtanf
-	#define VER_ATAN2F SgAtan2f
-	#define VER_SIN SgSinf
-	#define VER_SINF SgSinf
-	#define VER_COS SgCosf
-	#define VER_COSF SgCosf
-	#define VER_ACOSF SgACosf
-	#define VER_SQRTF SgSqrtf
+    #define VER_ATANF SgAtanf
+    #define VER_ATAN2F SgAtan2f
+    #define VER_SIN SgSinf
+    #define VER_SINF SgSinf
+    #define VER_COS SgCosf
+    #define VER_COSF SgCosf
+    #define VER_ACOSF SgACosf
+    #define VER_SQRTF SgSqrtf
     #define VER_RSQRTF SgRSqrtf
-	#define VER_SINFD SgSinfd
-	#define VER_COSFD SgCosfd
-	#define VER_SG_COSFD SgCosfd
+    #define VER_SINFD SgSinfd
+    #define VER_COSFD SgCosfd
+    #define VER_SG_COSFD SgCosfd
 #elif defined(BUILD_EU_VERSION)
-	#define VER_ATANF SgAtanf
-	#define VER_ATAN2F SgAtan2f
-	#define VER_SIN SgSinf
-	#define VER_SINF SgSinf
-	#define VER_COS SgCosf
-	#define VER_COSF SgCosf
-	#define VER_ACOSF SgACosf
-	#define VER_SQRTF SgSqrtf
+    #define VER_ATANF SgAtanf
+    #define VER_ATAN2F SgAtan2f
+    #define VER_SIN SgSinf
+    #define VER_SINF SgSinf
+    #define VER_COS SgCosf
+    #define VER_COSF SgCosf
+    #define VER_ACOSF SgACosf
+    #define VER_SQRTF SgSqrtf
     #define VER_RSQRTF SgRSqrtf
-	#define VER_SINFD SgSinfd
-	#define VER_COSFD SgCosfd
-	#define VER_SG_COSFD SgCosfd
+    #define VER_SINFD SgSinfd
+    #define VER_COSFD SgCosfd
+    #define VER_SG_COSFD SgCosfd
 #endif
 
 // #include <cstdlib.h>

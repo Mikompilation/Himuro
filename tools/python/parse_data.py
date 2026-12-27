@@ -101,8 +101,8 @@ class FG_FILE_TBL(CStructure):
 
 
 # typedef struct {
-# 	int file_no;
-# 	u_short vol;
+#     int file_no;
+#     u_short vol;
 # } ADPCM_ROOM_PLAY;
 class ADPCM_ROOM_PLAY(CStructure):
     file_no: c_int32
@@ -110,12 +110,12 @@ class ADPCM_ROOM_PLAY(CStructure):
 
 
 # typedef struct {
-# 	u_short rvol;
-# 	u_char door_no;
-# 	u_char foot_no;
-# 	u_char srund_no;
-# 	u_char event_no;
-# 	u_char adpcm[5];
+#     u_short rvol;
+#     u_char door_no;
+#     u_char foot_no;
+#     u_char srund_no;
+#     u_char event_no;
+#     u_char adpcm[5];
 # } ROOM_SOUND_INFO;
 class ROOM_SOUND_INFO(CStructure):
     rvol: c_uint16
@@ -150,14 +150,14 @@ class SE_FOOT_RAND_ITA(CStructure):
 
 
 # typedef struct { // 0x40
-# 	/* 0x00 */ sceVu0FVECTOR fall_speed;
-# 	/* 0x10 */ sceVu0IVECTOR wind;
-# 	/* 0x20 */ sceVu0FVECTOR rotate;
-# 	/* 0x30 */ int stop_time;
-# 	/* 0x34 */ short int r;
-# 	/* 0x36 */ short int g;
-# 	/* 0x38 */ short int b;
-# 	/* 0x3a */ short int a;
+#     /* 0x00 */ sceVu0FVECTOR fall_speed;
+#     /* 0x10 */ sceVu0IVECTOR wind;
+#     /* 0x20 */ sceVu0FVECTOR rotate;
+#     /* 0x30 */ int stop_time;
+#     /* 0x34 */ short int r;
+#     /* 0x36 */ short int g;
+#     /* 0x38 */ short int b;
+#     /* 0x3a */ short int a;
 # } FALL_TABLE;
 class FALL_TABLE(CStructure, align=64):
     fall_speed: sceVu0FVECTOR
@@ -171,14 +171,14 @@ class FALL_TABLE(CStructure, align=64):
 
 
 # typedef struct { // 0xe
-# 	/* 0x0 */ short int u;
-# 	/* 0x2 */ short int v;
-# 	/* 0x4 */ short int w;
-# 	/* 0x6 */ short int h;
-# 	/* 0x8 */ short int x;
-# 	/* 0xa */ short int y;
-# 	/* 0xc */ u_char pri;
-# 	/* 0xd */ u_char alp;
+#     /* 0x0 */ short int u;
+#     /* 0x2 */ short int v;
+#     /* 0x4 */ short int w;
+#     /* 0x6 */ short int h;
+#     /* 0x8 */ short int x;
+#     /* 0xa */ short int y;
+#     /* 0xc */ u_char pri;
+#     /* 0xd */ u_char alp;
 # } SPRT_SDAT;
 class SPRT_SDAT(CStructure):
     u: c_int16
@@ -192,9 +192,9 @@ class SPRT_SDAT(CStructure):
 
 
 # typedef struct { // 0x8
-# 	/* 0x0 */ short int cx;
-# 	/* 0x2 */ short int cy;
-# 	/* 0x4 */ float rot;
+#     /* 0x0 */ short int cx;
+#     /* 0x2 */ short int cy;
+#     /* 0x4 */ float rot;
 # } SPRT_SROT;
 class SPRT_SROT(CStructure):
     cx: c_int16
@@ -203,10 +203,10 @@ class SPRT_SROT(CStructure):
 
 
 # typedef struct { // 0x8
-# 	/* 0x0 */ short int cx;
-# 	/* 0x2 */ short int cy;
-# 	/* 0x4 */ short int sw;
-# 	/* 0x6 */ short int sh;
+#     /* 0x0 */ short int cx;
+#     /* 0x2 */ short int cy;
+#     /* 0x4 */ short int sw;
+#     /* 0x6 */ short int sh;
 # } SPRT_SSCL;
 class SPRT_SSCL(CStructure):
     cx: c_int16
@@ -272,19 +272,19 @@ class ANM2D_WRK_TABLE(CStructure):
 
 
 # typedef struct { // 0x17b0
-# 	/* 0x0000 */ sceVu0FVECTOR mpos_keep;
-# 	/* 0x0010 */ void *pos_p;
-# 	/* 0x0014 */ short int at_ground[600];
-# 	/* 0x04c4 */ short int rgba[600][4];
-# 	/* 0x1784 */ int fnum_keep;
-# 	/* 0x1788 */ int fall_count;
-# 	/* 0x178c */ float fall_rate;
-# 	/* 0x1790 */ float rate_remain;
-# 	/* 0x1794 */ short int mode_keep;
-# 	/* 0x1796 */ short int area_keep;
-# 	/* 0x1798 */ short int dist;
-# 	/* 0x179a */ short int init_flg;
-# 	/* 0x179c */ short int offs[3];
+#     /* 0x0000 */ sceVu0FVECTOR mpos_keep;
+#     /* 0x0010 */ void *pos_p;
+#     /* 0x0014 */ short int at_ground[600];
+#     /* 0x04c4 */ short int rgba[600][4];
+#     /* 0x1784 */ int fnum_keep;
+#     /* 0x1788 */ int fall_count;
+#     /* 0x178c */ float fall_rate;
+#     /* 0x1790 */ float rate_remain;
+#     /* 0x1794 */ short int mode_keep;
+#     /* 0x1796 */ short int area_keep;
+#     /* 0x1798 */ short int dist;
+#     /* 0x179a */ short int init_flg;
+#     /* 0x179c */ short int offs[3];
 # } LEAVES_TABLE;
 class LEAVES_TABLE(CStructure):
     mpos_keep: sceVu0FVECTOR
@@ -303,11 +303,11 @@ class LEAVES_TABLE(CStructure):
 
 
 # typedef struct { // 0x10
-# 	/* 0x0 */ u_long tex_keep;
-# 	/* 0x8 */ short int tm2_id;
-# 	/* 0xa */ short int mode;
-# 	/* 0xc */ short int load_id;
-# 	/* 0xe */ short int pad;
+#     /* 0x0 */ u_long tex_keep;
+#     /* 0x8 */ short int tm2_id;
+#     /* 0xa */ short int mode;
+#     /* 0xc */ short int load_id;
+#     /* 0xe */ short int pad;
 # } BTL_ANM_LOAD;
 class BTL_ANM_LOAD(CStructure):
     tex_keep: c_uint64
@@ -318,28 +318,28 @@ class BTL_ANM_LOAD(CStructure):
 
 
 # typedef struct { // 0x60
-# 	/* 0x00 */ sceGsTex0 g_GsTex0;
-# 	/* 0x08 */ u_int g_nTexSizeW;
-# 	/* 0x0c */ u_int g_nTexSizeH;
-# 	/* 0x10 */ u_char g_bMipmapLv;
-# 	/* 0x18 */ long unsigned int g_GsMiptbp1;
-# 	/* 0x20 */ long unsigned int g_GsMiptbp2;
-# 	/* 0x28 */ float pos_x;
-# 	/* 0x2c */ float pos_y;
-# 	/* 0x30 */ int pos_z;
-# 	/* 0x34 */ float size_w;
-# 	/* 0x38 */ float size_h;
-# 	/* 0x3c */ float scale_w;
-# 	/* 0x40 */ float scale_h;
-# 	/* 0x44 */ int clamp_u;
-# 	/* 0x48 */ int clamp_v;
-# 	/* 0x4c */ u_int rot_center;
-# 	/* 0x50 */ float angle;
-# 	/* 0x54 */ u_char r;
-# 	/* 0x55 */ u_char g;
-# 	/* 0x56 */ u_char b;
-# 	/* 0x57 */ u_char alpha;
-# 	/* 0x58 */ u_int mask;
+#     /* 0x00 */ sceGsTex0 g_GsTex0;
+#     /* 0x08 */ u_int g_nTexSizeW;
+#     /* 0x0c */ u_int g_nTexSizeH;
+#     /* 0x10 */ u_char g_bMipmapLv;
+#     /* 0x18 */ long unsigned int g_GsMiptbp1;
+#     /* 0x20 */ long unsigned int g_GsMiptbp2;
+#     /* 0x28 */ float pos_x;
+#     /* 0x2c */ float pos_y;
+#     /* 0x30 */ int pos_z;
+#     /* 0x34 */ float size_w;
+#     /* 0x38 */ float size_h;
+#     /* 0x3c */ float scale_w;
+#     /* 0x40 */ float scale_h;
+#     /* 0x44 */ int clamp_u;
+#     /* 0x48 */ int clamp_v;
+#     /* 0x4c */ u_int rot_center;
+#     /* 0x50 */ float angle;
+#     /* 0x54 */ u_char r;
+#     /* 0x55 */ u_char g;
+#     /* 0x56 */ u_char b;
+#     /* 0x57 */ u_char alpha;
+#     /* 0x58 */ u_int mask;
 # } SPRITE_DATA;
 class SPRITE_DATA(CStructure):
     g_GsTex0: c_uint64  # sceGsTex0
@@ -367,12 +367,12 @@ class SPRITE_DATA(CStructure):
 
 
 # typedef struct { // 0x30
-# 	/* 0x00 */ u_long tex1;
-# 	/* 0x08 */ u_long alpha;
-# 	/* 0x10 */ u_long zbuf;
-# 	/* 0x18 */ u_long test;
-# 	/* 0x20 */ u_long clamp;
-# 	/* 0x28 */ u_long prim;
+#     /* 0x00 */ u_long tex1;
+#     /* 0x08 */ u_long alpha;
+#     /* 0x10 */ u_long zbuf;
+#     /* 0x18 */ u_long test;
+#     /* 0x20 */ u_long clamp;
+#     /* 0x28 */ u_long prim;
 # } DRAW_ENV;
 class DRAW_ENV(CStructure):
     tex1: c_uint64
@@ -387,12 +387,12 @@ class DRAW_ENV(CStructure):
 
 
 # typedef struct { // 0x14
-# 	/* 0x00 */ u_char sw;
-# 	/* 0x01 */ u_char alp;
-# 	/* 0x04 */ int scl;
-# 	/* 0x08 */ int rot;
-# 	/* 0x0c */ float x;
-# 	/* 0x10 */ float y;
+#     /* 0x00 */ u_char sw;
+#     /* 0x01 */ u_char alp;
+#     /* 0x04 */ int scl;
+#     /* 0x08 */ int rot;
+#     /* 0x0c */ float x;
+#     /* 0x10 */ float y;
 # } BLUR_STR;
 class BLUR_STR(CStructure):
     sw: c_uint8
@@ -404,10 +404,10 @@ class BLUR_STR(CStructure):
 
 
 # typedef struct { // 0x4
-# 	/* 0x0 */ u_char sw;
-# 	/* 0x1 */ u_char type;
-# 	/* 0x2 */ u_char col;
-# 	/* 0x3 */ u_char alp;
+#     /* 0x0 */ u_char sw;
+#     /* 0x1 */ u_char type;
+#     /* 0x2 */ u_char col;
+#     /* 0x3 */ u_char alp;
 # } CONTRAST_STR;
 class CONTRAST_STR(CStructure):
     sw: c_uint8
@@ -417,8 +417,8 @@ class CONTRAST_STR(CStructure):
 
 
 # typedef struct { // 0x2
-# 	/* 0x0 */ u_char sw;
-# 	/* 0x1 */ u_char alp;
+#     /* 0x0 */ u_char sw;
+#     /* 0x1 */ u_char alp;
 # } FFRAME_STR;
 class FFRAME_STR(CStructure):
     sw: c_uint8
@@ -426,12 +426,12 @@ class FFRAME_STR(CStructure):
 
 
 # typedef struct { // 0x10
-# 	/* 0x0 */ u_char sw;
-# 	/* 0x1 */ u_char type;
-# 	/* 0x4 */ float spd;
-# 	/* 0x8 */ float alp;
-# 	/* 0xc */ u_char amax;
-# 	/* 0xd */ u_char cmax;
+#     /* 0x0 */ u_char sw;
+#     /* 0x1 */ u_char type;
+#     /* 0x4 */ float spd;
+#     /* 0x8 */ float alp;
+#     /* 0xc */ u_char amax;
+#     /* 0xd */ u_char cmax;
 # } DITHER_STR;
 class DITHER_STR(CStructure):
     sw: c_uint8
@@ -443,9 +443,9 @@ class DITHER_STR(CStructure):
 
 
 # typedef struct { // 0x3
-# 	/* 0x0 */ u_char sw;
-# 	/* 0x1 */ u_char type;
-# 	/* 0x2 */ u_char rate;
+#     /* 0x0 */ u_char sw;
+#     /* 0x1 */ u_char type;
+#     /* 0x2 */ u_char rate;
 # } DEFORM_STR;
 class DEFORM_STR(CStructure):
     sw: c_uint8
@@ -454,10 +454,10 @@ class DEFORM_STR(CStructure):
 
 
 # typedef struct { // 0x4
-# 	/* 0x0 */ u_char sw;
-# 	/* 0x1 */ u_char col;
-# 	/* 0x2 */ u_char alp;
-# 	/* 0x3 */ u_char alp2;
+#     /* 0x0 */ u_char sw;
+#     /* 0x1 */ u_char col;
+#     /* 0x2 */ u_char alp;
+#     /* 0x3 */ u_char alp2;
 # } NEGA_STR;
 class NEGA_STR(CStructure):
     sw: c_uint8
@@ -467,20 +467,20 @@ class NEGA_STR(CStructure):
 
 
 # typedef struct { // 0x1
-# 	/* 0x0 */ u_char sw;
+#     /* 0x0 */ u_char sw;
 # } MONO_STR;
 class MONO_STR(CStructure):
     sw: c_uint8
 
 
 # typedef struct { // 0x34
-# 	/* 0x00 */ BLUR_STR bl;
-# 	/* 0x14 */ CONTRAST_STR cn;
-# 	/* 0x18 */ FFRAME_STR ff;
-# 	/* 0x1c */ DITHER_STR dt;
-# 	/* 0x2c */ DEFORM_STR df;
-# 	/* 0x2f */ NEGA_STR ng;
-# 	/* 0x33 */ MONO_STR mn;
+#     /* 0x00 */ BLUR_STR bl;
+#     /* 0x14 */ CONTRAST_STR cn;
+#     /* 0x18 */ FFRAME_STR ff;
+#     /* 0x1c */ DITHER_STR dt;
+#     /* 0x2c */ DEFORM_STR df;
+#     /* 0x2f */ NEGA_STR ng;
+#     /* 0x33 */ MONO_STR mn;
 # } SBTSET;
 class SBTSET(CStructure):
     bl: BLUR_STR
@@ -493,16 +493,16 @@ class SBTSET(CStructure):
 
 
 # typedef struct { // 0x28
-# 	/* 0x00 */ u_int flow;
-# 	/* 0x04 */ u_int cnt;
-# 	/* 0x08 */ u_int in;
-# 	/* 0x0c */ u_int keep;
-# 	/* 0x10 */ u_int out;
-# 	/* 0x14 */ u_int alp;
-# 	/* 0x18 */ float scl;
-# 	/* 0x1c */ float rot;
-# 	/* 0x20 */ float cx;
-# 	/* 0x24 */ float cy;
+#     /* 0x00 */ u_int flow;
+#     /* 0x04 */ u_int cnt;
+#     /* 0x08 */ u_int in;
+#     /* 0x0c */ u_int keep;
+#     /* 0x10 */ u_int out;
+#     /* 0x14 */ u_int alp;
+#     /* 0x18 */ float scl;
+#     /* 0x1c */ float rot;
+#     /* 0x20 */ float cx;
+#     /* 0x24 */ float cy;
 # } EFF_BLUR;
 class EFF_BLUR(CStructure):
     flow: c_uint32
@@ -518,12 +518,12 @@ class EFF_BLUR(CStructure):
 
 
 # typedef struct { // 0x18
-# 	/* 0x00 */ u_int flow;
-# 	/* 0x04 */ u_int cnt;
-# 	/* 0x08 */ u_int in;
-# 	/* 0x0c */ u_int keep;
-# 	/* 0x10 */ u_int out;
-# 	/* 0x14 */ u_int max;
+#     /* 0x00 */ u_int flow;
+#     /* 0x04 */ u_int cnt;
+#     /* 0x08 */ u_int in;
+#     /* 0x0c */ u_int keep;
+#     /* 0x10 */ u_int out;
+#     /* 0x14 */ u_int max;
 # } EFF_FOCUS;
 class EFF_FOCUS(CStructure):
     flow: c_uint32
@@ -535,10 +535,10 @@ class EFF_FOCUS(CStructure):
 
 
 # typedef struct { // 0x4
-# 	/* 0x0 */ u_char type;
-# 	/* 0x1 */ u_char otype;
-# 	/* 0x2 */ u_char init;
-# 	/* 0x3 */ u_char pass;
+#     /* 0x0 */ u_char type;
+#     /* 0x1 */ u_char otype;
+#     /* 0x2 */ u_char init;
+#     /* 0x3 */ u_char pass;
 # } EFF_DEFORM;
 class EFF_DEFORM(CStructure):
     type: c_uint8
@@ -551,10 +551,10 @@ class EFF_DEFORM(CStructure):
 
 
 # typedef struct { // 0x10
-# 	/* 0x0 */ int mesno;
-# 	/* 0x4 */ u_int in;
-# 	/* 0x8 */ u_int out;
-# 	/* 0xc */ u_int attr;
+#     /* 0x0 */ int mesno;
+#     /* 0x4 */ u_int in;
+#     /* 0x8 */ u_int out;
+#     /* 0xc */ u_int attr;
 # } SUBTITLES;
 class SUBTITLES(CStructure):
     mesno: c_int32
@@ -564,14 +564,14 @@ class SUBTITLES(CStructure):
 
 
 # typedef struct { // 0x20
-# 	/* 0x00 */ int pos_x;
-# 	/* 0x04 */ int pos_y;
-# 	/* 0x08 */ int path;
-# 	/* 0x0c */ int fr_rate;
-# 	/* 0x10 */ int pri;
-# 	/* 0x14 */ u_int attr;
-# 	/* 0x18 */ int *tbl;
-# 	/* 0x1c */ SUBTITLES **list;
+#     /* 0x00 */ int pos_x;
+#     /* 0x04 */ int pos_y;
+#     /* 0x08 */ int path;
+#     /* 0x0c */ int fr_rate;
+#     /* 0x10 */ int pri;
+#     /* 0x14 */ u_int attr;
+#     /* 0x18 */ int *tbl;
+#     /* 0x1c */ SUBTITLES **list;
 # } SUBTITLES_DAT;
 class SUBTITLES_DAT(CStructure):
     pos_x: c_int32
@@ -585,13 +585,13 @@ class SUBTITLES_DAT(CStructure):
 
 
 # typedef struct { // 0x10
-# 	/* 0x0 */ u_int type;
-# 	/* 0x4 */ u_int no;
-# 	/* 0x8 */ u_int cnt;
-# 	/* 0xc */ u_char alp;
-# 	/* 0xd */ u_char flg;
-# 	/* 0xe */ u_char run;
-# 	/* 0xf */ u_char dummy;
+#     /* 0x0 */ u_int type;
+#     /* 0x4 */ u_int no;
+#     /* 0x8 */ u_int cnt;
+#     /* 0xc */ u_char alp;
+#     /* 0xd */ u_char flg;
+#     /* 0xe */ u_char run;
+#     /* 0xf */ u_char dummy;
 # } SUBTITLES_SYS;
 class SUBTITLES_SYS(CStructure):
     type: c_uint32
@@ -617,14 +617,14 @@ class DEBUG_SUB_MENU(CStructure, pack=1):
 
 
 # typedef struct {
-# 	int parent;
-# 	int off_num;
-# 	int mnum;
-# 	int kai;
-# 	int max;
-# 	int pos;
-# 	char *title;
-# 	DEBUG_SUB_MENU submenu[10];
+#     int parent;
+#     int off_num;
+#     int mnum;
+#     int kai;
+#     int max;
+#     int pos;
+#     char *title;
+#     DEBUG_SUB_MENU submenu[10];
 # } DEBUG_MENU;
 class DEBUG_MENU(CStructure):
     parent: c_int32
@@ -639,10 +639,10 @@ class DEBUG_MENU(CStructure):
 
 ###########################################################################
 # typedef struct { // 0x10
-# 	/* 0x0 */ u_int type;
-# 	/* 0x4 */ u_char rgba[4];
-# 	/* 0x8 */ float lscl;
-# 	/* 0xc */ float tscl;
+#     /* 0x0 */ u_int type;
+#     /* 0x4 */ u_char rgba[4];
+#     /* 0x8 */ float lscl;
+#     /* 0xc */ float tscl;
 # } EFRENZ;
 class EFRENZ(CStructure):
     type: c_uint32
@@ -653,17 +653,17 @@ class EFRENZ(CStructure):
 
 ###########################################################################
 # typedef struct { // 0x50
-# 	/* 0x00 */ sceVu0FVECTOR bpos;
-# 	/* 0x10 */ sceVu0FVECTOR brot;
-# 	/* 0x20 */ sceVu0FVECTOR lpos;
-# 	/* 0x30 */ float ww;
-# 	/* 0x34 */ float hh;
-# 	/* 0x38 */ int power;
-# 	/* 0x3c */ u_char r;
-# 	/* 0x3d */ u_char g;
-# 	/* 0x3e */ u_char b;
-# 	/* 0x3f */ u_char a;
-# 	/* 0x40 */ void *adr;
+#     /* 0x00 */ sceVu0FVECTOR bpos;
+#     /* 0x10 */ sceVu0FVECTOR brot;
+#     /* 0x20 */ sceVu0FVECTOR lpos;
+#     /* 0x30 */ float ww;
+#     /* 0x34 */ float hh;
+#     /* 0x38 */ int power;
+#     /* 0x3c */ u_char r;
+#     /* 0x3d */ u_char g;
+#     /* 0x3e */ u_char b;
+#     /* 0x3f */ u_char a;
+#     /* 0x40 */ void *adr;
 # } SUNSHINE;
 class SUNSHINE(CStructure, align=16):
     bpos: sceVu0FVECTOR
@@ -680,21 +680,21 @@ class SUNSHINE(CStructure, align=16):
 
 
 # typedef struct {
-# 	sceVu0FVECTOR ligdiff;
-# 	sceVu0FVECTOR ligpos;
-# 	sceVu0FVECTOR fpos;
-# 	void *ebuf;
-# 	float ligpow;
-# 	float wavew;
-# 	float rate;
-# 	float szw;
-# 	float szh;
-# 	float sw;
-# 	float sh;
-# 	u_short furn_id;
-# 	u_char lignum;
-# 	u_char usefl;
-# 	u_char sta;
+#     sceVu0FVECTOR ligdiff;
+#     sceVu0FVECTOR ligpos;
+#     sceVu0FVECTOR fpos;
+#     void *ebuf;
+#     float ligpow;
+#     float wavew;
+#     float rate;
+#     float szw;
+#     float szh;
+#     float sw;
+#     float sh;
+#     u_short furn_id;
+#     u_char lignum;
+#     u_char usefl;
+#     u_char sta;
 # } BURN_FIRE;
 class BURN_FIRE(CStructure, align=16):
     ligdiff: sceVu0FVECTOR
@@ -715,9 +715,9 @@ class BURN_FIRE(CStructure, align=16):
 
 
 # typedef struct {
-# 	void *adr;
-# 	short int furn_id;
-# 	u_short dummy;
+#     void *adr;
+#     short int furn_id;
+#     u_short dummy;
 # } EFFRDR_RSV;
 class EFFRDR_RSV(CStructure):
     adr: c_addr_ptr
@@ -727,12 +727,12 @@ class EFFRDR_RSV(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_short pk2;
-# 	u_short mpk;
-# 	u_short acs;
-# 	u_short anm;
-# 	u_short bwc;
-# 	u_short clt;
+#     u_short pk2;
+#     u_short mpk;
+#     u_short acs;
+#     u_short anm;
+#     u_short bwc;
+#     u_short clt;
 # } PLYR_FILE_ID;
 class PLYR_FILE_ID(CStructure):
     pk2: c_uint16
@@ -745,11 +745,11 @@ class PLYR_FILE_ID(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	float rot0;
-# 	float rot1;
-# 	float spd;
-# 	u_short timer;
-# 	u_short move_type;
+#     float rot0;
+#     float rot1;
+#     float spd;
+#     u_short timer;
+#     u_short move_type;
 # } PLYR_FURI_DAT;
 class PLYR_FURI_DAT(CStructure):
     rot0: c_float
@@ -761,8 +761,8 @@ class PLYR_FURI_DAT(CStructure):
 
 ###########################################################################
 # typedef struct { // 0x8
-# 	/* 0x0 */ SPRT_DAT *spr;
-# 	/* 0x4 */ u_int num;
+#     /* 0x0 */ SPRT_DAT *spr;
+#     /* 0x4 */ u_int num;
 # } RARE_ENE_1DAT;
 class RARE_ENE_1DAT(CStructure):
     spr: c_addr_ptr
@@ -770,12 +770,12 @@ class RARE_ENE_1DAT(CStructure):
 
 
 # typedef struct { // 0x10
-# 	/* 0x0 */ RARE_ENE_1DAT *re1d;
-# 	/* 0x4 */ float sclw;
-# 	/* 0x8 */ float sclh;
-# 	/* 0xc */ u_short attr;
-# 	/* 0xe */ u_char attr_sub;
-# 	/* 0xf */ u_char pat;
+#     /* 0x0 */ RARE_ENE_1DAT *re1d;
+#     /* 0x4 */ float sclw;
+#     /* 0x8 */ float sclh;
+#     /* 0xc */ u_short attr;
+#     /* 0xe */ u_char attr_sub;
+#     /* 0xf */ u_char pat;
 # } RARE_ENE_DAT;
 class RARE_ENE_DAT(CStructure):
     re1d: c_addr_ptr
@@ -788,34 +788,34 @@ class RARE_ENE_DAT(CStructure):
 
 ###########################################################################
 # typedef struct { // 0x40
-# 	/* 0x00 */ u_int attr1;
-# 	/* 0x04 */ u_short dst_gthr;
-# 	/* 0x06 */ u_char way_gthr;
-# 	/* 0x07 */ u_char atk_ptn;
-# 	/* 0x08 */ u_char wspd;
-# 	/* 0x09 */ u_char rspd;
-# 	/* 0x0a */ u_short hp;
-# 	/* 0x0c */ u_short atk_rng;
-# 	/* 0x0e */ u_short hit_rng;
-# 	/* 0x10 */ u_short chance_rng;
-# 	/* 0x12 */ short int hit_adjx;
-# 	/* 0x14 */ u_short atk_p;
-# 	/* 0x16 */ u_short atk_h;
-# 	/* 0x18 */ u_char atk;
-# 	/* 0x19 */ u_char atk_tm;
-# 	/* 0x1a */ u_short mdl_no;
-# 	/* 0x1c */ u_short anm_no;
-# 	/* 0x20 */ u_int se_no;
-# 	/* 0x24 */ u_int adpcm_no;
-# 	/* 0x28 */ int dead_adpcm;
-# 	/* 0x2c */ u_short point_base;
-# 	/* 0x2e */ u_char hint_pic;
-# 	/* 0x2f */ u_char aura_alp;
-# 	/* 0x30 */ u_char area[6];
-# 	/* 0x36 */ u_short dir;
-# 	/* 0x38 */ u_short px;
-# 	/* 0x3a */ short int py;
-# 	/* 0x3c */ u_short pz;
+#     /* 0x00 */ u_int attr1;
+#     /* 0x04 */ u_short dst_gthr;
+#     /* 0x06 */ u_char way_gthr;
+#     /* 0x07 */ u_char atk_ptn;
+#     /* 0x08 */ u_char wspd;
+#     /* 0x09 */ u_char rspd;
+#     /* 0x0a */ u_short hp;
+#     /* 0x0c */ u_short atk_rng;
+#     /* 0x0e */ u_short hit_rng;
+#     /* 0x10 */ u_short chance_rng;
+#     /* 0x12 */ short int hit_adjx;
+#     /* 0x14 */ u_short atk_p;
+#     /* 0x16 */ u_short atk_h;
+#     /* 0x18 */ u_char atk;
+#     /* 0x19 */ u_char atk_tm;
+#     /* 0x1a */ u_short mdl_no;
+#     /* 0x1c */ u_short anm_no;
+#     /* 0x20 */ u_int se_no;
+#     /* 0x24 */ u_int adpcm_no;
+#     /* 0x28 */ int dead_adpcm;
+#     /* 0x2c */ u_short point_base;
+#     /* 0x2e */ u_char hint_pic;
+#     /* 0x2f */ u_char aura_alp;
+#     /* 0x30 */ u_char area[6];
+#     /* 0x36 */ u_short dir;
+#     /* 0x38 */ u_short px;
+#     /* 0x3a */ short int py;
+#     /* 0x3c */ u_short pz;
 # } ENE_DAT;
 class ENE_DAT(CStructure):
     attr1: c_uint32
@@ -849,20 +849,20 @@ class ENE_DAT(CStructure):
 
 
 # typedef struct { // 0x20
-# 	/* 0x00 */ u_char dat_no;
-# 	/* 0x01 */ u_char soul_no;
-# 	/* 0x02 */ u_short dir;
-# 	/* 0x04 */ u_short px;
-# 	/* 0x06 */ short int py;
-# 	/* 0x08 */ u_short pz;
-# 	/* 0x0a */ u_short adpcm_tm;
-# 	/* 0x0c */ int adpcm_no;
-# 	/* 0x10 */ u_short rng;
-# 	/* 0x12 */ u_short mdl_no;
-# 	/* 0x14 */ u_short anm_no;
-# 	/* 0x16 */ u_short point_base;
-# 	/* 0x18 */ u_int se_no;
-# 	/* 0x1c */ int se_foot;
+#     /* 0x00 */ u_char dat_no;
+#     /* 0x01 */ u_char soul_no;
+#     /* 0x02 */ u_short dir;
+#     /* 0x04 */ u_short px;
+#     /* 0x06 */ short int py;
+#     /* 0x08 */ u_short pz;
+#     /* 0x0a */ u_short adpcm_tm;
+#     /* 0x0c */ int adpcm_no;
+#     /* 0x10 */ u_short rng;
+#     /* 0x12 */ u_short mdl_no;
+#     /* 0x14 */ u_short anm_no;
+#     /* 0x16 */ u_short point_base;
+#     /* 0x18 */ u_int se_no;
+#     /* 0x1c */ int se_foot;
 # } AENE_INFO_DAT;
 class AENE_INFO_DAT(CStructure):
     dat_no: c_uint8
@@ -882,10 +882,10 @@ class AENE_INFO_DAT(CStructure):
 
 
 # typedef struct { // 0x8
-# 	/* 0x0 */ u_short dmg;
-# 	/* 0x2 */ u_short hit_rng;
-# 	/* 0x4 */ u_short mdl_no;
-# 	/* 0x6 */ u_short cond;
+#     /* 0x0 */ u_short dmg;
+#     /* 0x2 */ u_short hit_rng;
+#     /* 0x4 */ u_short mdl_no;
+#     /* 0x6 */ u_short cond;
 # } FLY_DATA;
 class FLY_DATA(CStructure):
     dmg: c_uint16
@@ -896,10 +896,10 @@ class FLY_DATA(CStructure):
 
 ###########################################################################
 # typedef struct { // 0x6
-# 	/* 0x0 */ u_char destination_id;
-# 	/* 0x1 */ u_char message_id;
-# 	/* 0x2 */ u_short face_id;
-# 	/* 0x4 */ u_short adpcm_id;
+#     /* 0x0 */ u_char destination_id;
+#     /* 0x1 */ u_char message_id;
+#     /* 0x2 */ u_short face_id;
+#     /* 0x4 */ u_short adpcm_id;
 # } WANDER_SOUL_DAT;
 class WANDER_SOUL_DAT(CStructure):
     destination_id: c_uint8
@@ -910,8 +910,8 @@ class WANDER_SOUL_DAT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	float center[3];
-# 	float r;
+#     float center[3];
+#     float r;
 # } SPHERE;
 class SPHERE(CStructure):
     center: c_float * 3
@@ -919,10 +919,10 @@ class SPHERE(CStructure):
 
 
 # typedef struct {
-# 	float p0[3];
-# 	float p1[3];
-# 	float r;
-# 	u_int axis;
+#     float p0[3];
+#     float p1[3];
+#     float r;
+#     u_int axis;
 # } TUBE;
 class TUBE(CStructure):
     p0: c_float * 3
@@ -932,12 +932,12 @@ class TUBE(CStructure):
 
 
 # typedef struct {
-# 	u_char *name;
-# 	float mass;
-# 	float Ks;
-# 	float dec;
-# 	sceVu0FVECTOR pos;
-# 	sceVu0FVECTOR gravity;
+#     u_char *name;
+#     float mass;
+#     float Ks;
+#     float dec;
+#     sceVu0FVECTOR pos;
+#     sceVu0FVECTOR gravity;
 # } WMIM;
 class WMIM(CStructure):
     name: c_addr_ptr
@@ -949,8 +949,8 @@ class WMIM(CStructure):
 
 
 # typedef struct {
-# 	WMIM *dat;
-# 	u_char bone_id;
+#     WMIM *dat;
+#     u_char bone_id;
 # } WMIM_DAT;
 class WMIM_DAT(CStructure):
     dat: c_addr_ptr
@@ -958,11 +958,11 @@ class WMIM_DAT(CStructure):
 
 
 # typedef struct {
-# 	float *vtx;
-# 	float gravity;
-# 	float Kd;
-# 	float Ke;
-# 	u_int fixed_num;
+#     float *vtx;
+#     float gravity;
+#     float Kd;
+#     float Ke;
+#     u_int fixed_num;
 # } ROPE_DAT;
 class ROPE_DAT(CStructure):
     vtx: c_addr_ptr
@@ -973,12 +973,12 @@ class ROPE_DAT(CStructure):
 
 
 # typedef struct {
-# 	float gravity;
-# 	float Kd;
-# 	float Ke;
-# 	u_char w;
-# 	u_char h;
-# 	u_char type;
+#     float gravity;
+#     float Kd;
+#     float Ke;
+#     u_char w;
+#     u_char h;
+#     u_char type;
 # } CLOTH;
 class CLOTH(CStructure):
     gravity: c_float
@@ -990,9 +990,9 @@ class CLOTH(CStructure):
 
 
 # typedef struct {
-# 	void *dat;
-# 	u_char type;
-# 	u_char bone_id;
+#     void *dat;
+#     u_char type;
+#     u_char bone_id;
 # } COLLISION_DAT;
 class COLLISION_DAT(CStructure):
     dat: c_addr_ptr
@@ -1001,12 +1001,12 @@ class COLLISION_DAT(CStructure):
 
 
 # typedef struct {
-# 	CLOTH *dat;
-# 	sceVu0FVECTOR *rist_vtx;
-# 	u_char bone_id;
-# 	u_char bone_id2;
-# 	u_char sgd_id;
-# 	u_char flg;
+#     CLOTH *dat;
+#     sceVu0FVECTOR *rist_vtx;
+#     u_char bone_id;
+#     u_char bone_id2;
+#     u_char sgd_id;
+#     u_char flg;
 # } CLOTH_DAT;
 class CLOTH_DAT(CStructure):
     dat: c_addr_ptr
@@ -1019,28 +1019,28 @@ class CLOTH_DAT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	sceVu0FVECTOR p;
-# 	sceVu0FVECTOR i;
-# 	float roll;
-# 	float fov;
-# 	float nearz;
-# 	float farz;
-# 	float ax;
-# 	float ay;
-# 	float cx;
-# 	float cy;
-# 	float zmin;
-# 	float zmax;
-# 	float pad[2];
-# 	sceVu0FMATRIX vs;
-# 	sceVu0FMATRIX vc;
-# 	sceVu0FMATRIX vcv;
-# 	sceVu0FMATRIX wv;
-# 	sceVu0FMATRIX ws;
-# 	sceVu0FMATRIX wc;
-# 	sceVu0FMATRIX wcv;
-# 	sceVu0FVECTOR zd;
-# 	sceVu0FVECTOR yd;
+#     sceVu0FVECTOR p;
+#     sceVu0FVECTOR i;
+#     float roll;
+#     float fov;
+#     float nearz;
+#     float farz;
+#     float ax;
+#     float ay;
+#     float cx;
+#     float cy;
+#     float zmin;
+#     float zmax;
+#     float pad[2];
+#     sceVu0FMATRIX vs;
+#     sceVu0FMATRIX vc;
+#     sceVu0FMATRIX vcv;
+#     sceVu0FMATRIX wv;
+#     sceVu0FMATRIX ws;
+#     sceVu0FMATRIX wc;
+#     sceVu0FMATRIX wcv;
+#     sceVu0FVECTOR zd;
+#     sceVu0FVECTOR yd;
 # } SgCAMERA;
 class SgCAMERA(CStructure):
     p: sceVu0FVECTOR
@@ -1069,10 +1069,10 @@ class SgCAMERA(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_short file_no;
-# 	u_char file_type;
-# 	u_char tmp_no;
-# 	u_int addr;
+#     u_short file_no;
+#     u_char file_type;
+#     u_char tmp_no;
+#     u_int addr;
 # } MSN_LOAD_DAT;
 class MSN_LOAD_DAT(CStructure):
     file_no: c_uint16
@@ -1083,9 +1083,9 @@ class MSN_LOAD_DAT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_short start;
-# 	u_short end;
-# 	u_short type;
+#     u_short start;
+#     u_short end;
+#     u_short type;
 # } SCN_VIB_DATA;
 class SCN_VIB_DATA(CStructure):
     start: c_uint16
@@ -1094,9 +1094,9 @@ class SCN_VIB_DATA(CStructure):
 
 
 # typedef struct {
-# 	int time0;
-# 	int time1;
-# 	int val;
+#     int time0;
+#     int time1;
+#     int val;
 # } SCN_VIB_TYPE;
 class SCN_VIB_TYPE(CStructure):
     time0: c_int32
@@ -1105,12 +1105,12 @@ class SCN_VIB_TYPE(CStructure):
 
 
 # typedef struct {
-# 	u_int type;
-# 	float sclx;
-# 	float scly;
-# 	u_int alpha;
-# 	float rate;
-# 	float trate;
+#     u_int type;
+#     float sclx;
+#     float scly;
+#     u_int alpha;
+#     float rate;
+#     float trate;
 # } SCN_ENE_EF_PDF;
 class SCN_ENE_EF_PDF(CStructure):
     type: c_uint32
@@ -1122,16 +1122,16 @@ class SCN_ENE_EF_PDF(CStructure):
 
 
 # typedef struct {
-# 	u_short scene_no;
-# 	u_short mdl_no;
-# 	float aura_size;
-# 	float aura_rate;
-# 	u_int aura_rgba;
-# 	SCN_ENE_EF_PDF pdf1;
-# 	SCN_ENE_EF_PDF pdf2;
-# 	float pdf_dist;
-# 	float aura_pos_ajst;
-# 	int mdl_alpha;
+#     u_short scene_no;
+#     u_short mdl_no;
+#     float aura_size;
+#     float aura_rate;
+#     u_int aura_rgba;
+#     SCN_ENE_EF_PDF pdf1;
+#     SCN_ENE_EF_PDF pdf2;
+#     float pdf_dist;
+#     float aura_pos_ajst;
+#     int mdl_alpha;
 # } SCN_ENE_EFCT;
 class SCN_ENE_EFCT(CStructure):
     scene_no: c_int16
@@ -1148,13 +1148,13 @@ class SCN_ENE_EFCT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	float scale;
-# 	u_char neck_id;
-# 	u_char waist_id;
-# 	u_char leg_id;
-# 	WMIM_DAT *wdat;
-# 	CLOTH_DAT *cdat;
-# 	COLLISION_DAT *collision;
+#     float scale;
+#     u_char neck_id;
+#     u_char waist_id;
+#     u_char leg_id;
+#     WMIM_DAT *wdat;
+#     CLOTH_DAT *cdat;
+#     COLLISION_DAT *collision;
 # } MANMDL_DAT;
 class MANMDL_DAT(CStructure):
     scale: c_float
@@ -1168,9 +1168,9 @@ class MANMDL_DAT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_char scn_no;
-# 	MSN_LOAD_DAT *load_dat;
-# 	u_short *del_dat;
+#     u_char scn_no;
+#     MSN_LOAD_DAT *load_dat;
+#     u_short *del_dat;
 # } SCN_LOAD_DAT;
 class SCN_LOAD_DAT(CStructure):
     scn_no: c_uint8
@@ -1180,10 +1180,10 @@ class SCN_LOAD_DAT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_short score;
-# 	u_char efct_no;
-# 	u_char room;
-# 	short pos[3];
+#     u_short score;
+#     u_char efct_no;
+#     u_char room;
+#     short pos[3];
 # } PGOST_DAT;
 class PGOST_DAT(CStructure):
     score: c_uint16
@@ -1224,12 +1224,12 @@ class SGEF_DAT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_char room_no;
-# 	u_char ene_type;
-# 	u_char pos_num;
-# 	u_short cmr_no;
-# 	u_short rot[3];
-# 	int pos[3][3];
+#     u_char room_no;
+#     u_char ene_type;
+#     u_char pos_num;
+#     u_short cmr_no;
+#     u_short rot[3];
+#     int pos[3][3];
 # } FGST_AP_DAT;
 class FGST_AP_DAT(CStructure):
     room_no: c_uint8
@@ -1241,13 +1241,13 @@ class FGST_AP_DAT(CStructure):
 
 
 # typedef struct {
-# 	u_char room;
-# 	u_char ap_step0;
-# 	u_char ap_step1[4];
-# 	u_char ap_step2[6];
-# 	u_short ap_near;
-# 	u_short ap_far;
-# 	u_short ap_stts;
+#     u_char room;
+#     u_char ap_step0;
+#     u_char ap_step1[4];
+#     u_char ap_step2[6];
+#     u_short ap_near;
+#     u_short ap_far;
+#     u_short ap_stts;
 # } RGOST_AP_DAT;
 class RGOST_AP_DAT(CStructure):
     room: c_uint8
@@ -1260,14 +1260,14 @@ class RGOST_AP_DAT(CStructure):
 
 
 # typedef struct {
-# 	u_short score;
-# 	u_char center_no;
-# 	u_char center_num;
-# 	u_char start;
-# 	u_char inter;
-# 	u_char end;
-# 	u_char dummy;
-# 	short int pos[3];
+#     u_short score;
+#     u_char center_no;
+#     u_char center_num;
+#     u_char start;
+#     u_char inter;
+#     u_char end;
+#     u_char dummy;
+#     short int pos[3];
 # } RGOST_DAT;
 class RGOST_DAT(CStructure):
     score: c_uint16
@@ -1281,11 +1281,11 @@ class RGOST_DAT(CStructure):
 
 
 # typedef struct {
-# 	u_short flame;
-# 	u_char alp_no;
-# 	u_char ani_no;
-# 	u_char efct_no;
-# 	u_char rate_no;
+#     u_short flame;
+#     u_char alp_no;
+#     u_char ani_no;
+#     u_char efct_no;
+#     u_char rate_no;
 # } RG_DISP_DAT;
 class RG_DISP_DAT(CStructure):
     flame: c_uint16
@@ -1296,9 +1296,9 @@ class RG_DISP_DAT(CStructure):
 
 
 # typedef struct {
-# 	u_short flame;
-# 	u_char alp;
-# 	u_char stts;
+#     u_short flame;
+#     u_char alp;
+#     u_char stts;
 # } RG_ALP_DAT;
 class RG_ALP_DAT(CStructure):
     flame: c_uint16
@@ -1307,8 +1307,8 @@ class RG_ALP_DAT(CStructure):
 
 
 # typedef struct {
-# 	u_char flame;
-# 	u_char tim_no;
+#     u_char flame;
+#     u_char tim_no;
 # } RG_ANI_DAT;
 class RG_ANI_DAT(CStructure):
     flame: c_uint8
@@ -1316,9 +1316,9 @@ class RG_ANI_DAT(CStructure):
 
 
 # typedef struct {
-# 	u_short flame;
-# 	u_char rate;
-# 	u_char stts;
+#     u_short flame;
+#     u_char rate;
+#     u_char stts;
 # } RG_RATE_DAT;
 class RG_RATE_DAT(CStructure):
     flame: c_uint16
@@ -1368,23 +1368,23 @@ class FURN_DAT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_short time;
-# 	u_short score;
-# 	u_short rank[5];
-# 	u_char clear;
-# 	u_char film[2];
-# 	u_char reiseki;
-# 	u_char map_no;
-# 	u_char room;
-# 	u_char floor;
-# 	u_char ene_no[3];
-# 	u_char ene_ap[3];
-# 	u_char rgst_no[5];
-# 	u_short fly_mdl_no;
-# 	short int prot;
-# 	sceVu0FVECTOR ppos;
-# 	sceVu0FVECTOR epos[3];
-# 	sceVu0FVECTOR rgpos[5];
+#     u_short time;
+#     u_short score;
+#     u_short rank[5];
+#     u_char clear;
+#     u_char film[2];
+#     u_char reiseki;
+#     u_char map_no;
+#     u_char room;
+#     u_char floor;
+#     u_char ene_no[3];
+#     u_char ene_ap[3];
+#     u_char rgst_no[5];
+#     u_short fly_mdl_no;
+#     short int prot;
+#     sceVu0FVECTOR ppos;
+#     sceVu0FVECTOR epos[3];
+#     sceVu0FVECTOR rgpos[5];
 # } STAGE_DAT;
 class STAGE_DAT(CStructure):
     time: c_uint16
@@ -1409,15 +1409,15 @@ class STAGE_DAT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_char *str;
-# 	int pos_x;
-# 	int pos_y;
-# 	int type;
-# 	u_int r;
-# 	u_int g;
-# 	u_int b;
-# 	int alpha;
-# 	int pri;
+#     u_char *str;
+#     int pos_x;
+#     int pos_y;
+#     int type;
+#     u_int r;
+#     u_int g;
+#     u_int b;
+#     int alpha;
+#     int pri;
 # } STR_DAT;
 class STR_DAT(CStructure):
     str: c_str
@@ -1432,15 +1432,15 @@ class STR_DAT(CStructure):
 
 
 # typedef struct {
-# 	u_int w;
-# 	u_int h;
-# 	int x;
-# 	int y;
-# 	u_int pri;
-# 	u_char r;
-# 	u_char g;
-# 	u_char b;
-# 	u_char alpha;
+#     u_int w;
+#     u_int h;
+#     int x;
+#     int y;
+#     u_int pri;
+#     u_char r;
+#     u_char g;
+#     u_char b;
+#     u_char alpha;
 # } SQAR_DAT;
 class SQAR_DAT(CStructure):
     w: c_uint32
@@ -1608,13 +1608,13 @@ class DIAL_KEY_WRK(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_short attribute;
-# 	short int open_wait;
-# 	short int close_wait;
-# 	short int move_max;
-# 	int se_file;
-# 	u_char room_id;
-# 	u_short dbl_did;
+#     u_short attribute;
+#     short int open_wait;
+#     short int close_wait;
+#     short int move_max;
+#     int se_file;
+#     u_char room_id;
+#     u_short dbl_did;
 # } DOOR_TYPE_DAT;
 class DOOR_TYPE_DAT(CStructure):
     attribute: c_uint16
@@ -1627,15 +1627,15 @@ class DOOR_TYPE_DAT(CStructure):
 
 
 # typedef struct {
-# 	float sx;
-# 	float sy;
-# 	u_char dmd_no1;
-# 	u_char dmd_no2;
-# 	u_char anm_no;
-# 	u_char anm_last_no;
-# 	u_char c_dmd_no1;
-# 	u_char c_dmd_no2;
-# 	u_char c_anm_no;
+#     float sx;
+#     float sy;
+#     u_char dmd_no1;
+#     u_char dmd_no2;
+#     u_char anm_no;
+#     u_char anm_last_no;
+#     u_char c_dmd_no1;
+#     u_char c_dmd_no2;
+#     u_char c_anm_no;
 # } DOOR_MTN_DAT;
 class DOOR_MTN_DAT(CStructure):
     sx: c_float
@@ -1650,10 +1650,10 @@ class DOOR_MTN_DAT(CStructure):
 
 
 # typedef struct {
-# 	u_short st_tbl_pos;
-# 	u_short start_cnt;
-# 	u_short end_cnt;
-# 	u_short sel_cnt;
+#     u_short st_tbl_pos;
+#     u_short start_cnt;
+#     u_short end_cnt;
+#     u_short sel_cnt;
 # } DOOR_MOVE_DAT;
 class DOOR_MOVE_DAT(CStructure):
     st_tbl_pos: c_uint16
@@ -1664,12 +1664,12 @@ class DOOR_MOVE_DAT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_char type;
-# 	u_char dummy;
-# 	u_short after;
-# 	u_short pos_x;
-# 	u_short pos_y;
-# 	u_short msg_no;
+#     u_char type;
+#     u_char dummy;
+#     u_short after;
+#     u_short pos_x;
+#     u_short pos_y;
+#     u_short msg_no;
 # } FIND_DAT;
 class FIND_DAT(CStructure):
     type: c_uint8
@@ -1682,17 +1682,17 @@ class FIND_DAT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	float pos_x;
-# 	float pos_y;
-# 	float pos_z;
-# 	float fscl;
-# 	float kscl;
-# 	u_char fr;
-# 	u_char fg;
-# 	u_char fb;
-# 	u_char kr;
-# 	u_char kg;
-# 	u_char kb;
+#     float pos_x;
+#     float pos_y;
+#     float pos_z;
+#     float fscl;
+#     float kscl;
+#     u_char fr;
+#     u_char fg;
+#     u_char fb;
+#     u_char kr;
+#     u_char kg;
+#     u_char kb;
 # } FURN_EFCT_FIRE;
 class FURN_EFCT_FIRE(CStructure):
     pos_x: c_float
@@ -1709,21 +1709,21 @@ class FURN_EFCT_FIRE(CStructure):
 
 
 # typedef struct {
-# 	float pos_x;
-# 	float pos_y;
-# 	float pos_z;
-# 	float lpos_x;
-# 	float lpos_y;
-# 	float lpos_z;
-# 	float rot_x;
-# 	float rot_y;
-# 	float rot_z;
-# 	float w;
-# 	float h;
-# 	int power;
-# 	u_char r;
-# 	u_char g;
-# 	u_char b;
+#     float pos_x;
+#     float pos_y;
+#     float pos_z;
+#     float lpos_x;
+#     float lpos_y;
+#     float lpos_z;
+#     float rot_x;
+#     float rot_y;
+#     float rot_z;
+#     float w;
+#     float h;
+#     int power;
+#     u_char r;
+#     u_char g;
+#     u_char b;
 # } FURN_EFCT_SUNSHINE;
 class FURN_EFCT_SUNSHINE(CStructure):
     pos_x: c_float
@@ -1744,8 +1744,8 @@ class FURN_EFCT_SUNSHINE(CStructure):
 
 
 # typedef struct {
-# 	u_char sclw;
-# 	u_char sclh;
+#     u_char sclw;
+#     u_char sclh;
 # } FURN_EFCT_DEFORM;
 class FURN_EFCT_DEFORM(CStructure):
     sclw: c_uint8
@@ -1754,14 +1754,14 @@ class FURN_EFCT_DEFORM(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_char item_no;
-# 	u_char stts;
-# 	u_char room;
-# 	u_char msn_no;
-# 	short int pos_x;
-# 	short int pos_y;
-# 	short int pos_z;
-# 	u_short get_msg[2];
+#     u_char item_no;
+#     u_char stts;
+#     u_char room;
+#     u_char msn_no;
+#     short int pos_x;
+#     short int pos_y;
+#     short int pos_z;
+#     u_short get_msg[2];
 # } MAP_ITEM_DAT;
 class MAP_ITEM_DAT(CStructure):
     item_no: c_uint8
@@ -1775,15 +1775,15 @@ class MAP_ITEM_DAT(CStructure):
 
 
 # typedef struct {
-# 	u_char stts;
-# 	u_char room;
-# 	short int pos_x;
-# 	short int pos_y;
-# 	short int pos_z;
-# 	u_char get_msg[2];
-# 	u_char dsp_pct;
-# 	u_char msn_no;
-# 	u_char map_dsp;
+#     u_char stts;
+#     u_char room;
+#     short int pos_x;
+#     short int pos_y;
+#     short int pos_z;
+#     u_char get_msg[2];
+#     u_char dsp_pct;
+#     u_char msn_no;
+#     u_char map_dsp;
 # } MAP_FILE_DAT;
 class MAP_FILE_DAT(CStructure):
     stts: c_uint8
@@ -1809,9 +1809,9 @@ class FSPE_LIGHT_ANM(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_char type;
-# 	u_char value0;
-# 	short int value1;
+#     u_char type;
+#     u_char value0;
+#     short int value1;
 # } ITEM_USE_DAT;
 class ITEM_USE_DAT(CStructure):
     type: c_uint8
@@ -1821,17 +1821,17 @@ class ITEM_USE_DAT(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	RELATION_PRT *left_prt;
-# 	RELATION_PRT *right_prt;
-# 	SPRT_DAT *ssd_p;
-# 	short int st_index[4];
-# 	short int start_no;
-# 	short int end_no;
-# 	short int attribute;
-# 	int csr_y;
-# 	short int wk_scl[8][2];
-# 	short int wk_pos[2][4];
-# 	short int mission_no;
+#     RELATION_PRT *left_prt;
+#     RELATION_PRT *right_prt;
+#     SPRT_DAT *ssd_p;
+#     short int st_index[4];
+#     short int start_no;
+#     short int end_no;
+#     short int attribute;
+#     int csr_y;
+#     short int wk_scl[8][2];
+#     short int wk_pos[2][4];
+#     short int mission_no;
 # } RELATION_PRT;
 class RELATION_PRT(CStructure):
     left_prt: c_addr_ptr
@@ -2059,11 +2059,11 @@ class PLS_LIN(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	short int px;
-# 	short int py;
-# 	u_char rt;
-# 	u_char flr;
-# 	u_char id;
+#     short int px;
+#     short int py;
+#     u_char rt;
+#     u_char flr;
+#     u_char id;
 # } MAP_DOOR_POS;
 class MAP_DOOR_POS(CStructure):
     px: c_int16
@@ -2074,11 +2074,11 @@ class MAP_DOOR_POS(CStructure):
 
 
 # typedef struct {
-# 	u_short px;
-# 	u_short py;
-# 	short int rt;
-# 	u_char flr;
-# 	u_char room;
+#     u_short px;
+#     u_short py;
+#     short int rt;
+#     u_char flr;
+#     u_char room;
 # } MAP_SVP_POS;
 class MAP_SVP_POS(CStructure):
     px: c_uint16
@@ -2090,10 +2090,10 @@ class MAP_SVP_POS(CStructure):
 
 ###########################################################################
 # typedef struct {
-# 	u_short mdl_no;
-# 	u_short knd;
-# 	u_short no;
-# 	u_short msn;
+#     u_short mdl_no;
+#     u_short knd;
+#     u_short no;
+#     u_short msn;
 # } GLIST_ORDER;
 class GLIST_ORDER(CStructure):
     mdl_no: c_uint16

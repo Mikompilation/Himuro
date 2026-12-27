@@ -37,7 +37,7 @@
 #include "data/fntdat.h"          // SPRT_DAT fntdat[];
 #include "data/mesbox.h"          // SPRT_DAT mesbox[];
 #include "data/btntex.h"          // SPRT_DAT btntex[];
-int *mes_ex_nums[] = { &mc_ctrl.port_mes };
+static int *mes_ex_nums[] = { &mc_ctrl.port_mes };
 
 static MES_DAT msdat;
 #if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)

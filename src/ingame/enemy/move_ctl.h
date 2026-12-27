@@ -7,10 +7,7 @@
 #include "main/glob_types.h"
 #include "ingame/enemy/move_types.h"
 
-// in the symbols this has explicit size: er_max_tbl[3];
-// but in `move_ctl.c` it needs to be unsized,
-// so we suppose it's been defined sized but
-// exported unsized:
+// defined (sized) in `ene_ctl.c`, but `move_ctl.c` needs it to be unsized
 extern u_char er_max_tbl[];
 
 void InitMoveBox(MOVE_BOX *mb);

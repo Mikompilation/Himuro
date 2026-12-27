@@ -4,9 +4,9 @@
 #include "typedefs.h"
 
 typedef struct {
-	int count;
-	u_char sew_no0;
-	char mode;
+    int count;
+    u_char sew_no0;
+    char mode;
 } SE_EV_WRK;
 
 

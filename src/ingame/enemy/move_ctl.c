@@ -27,6 +27,11 @@
 #include "graphics/graph2d/effect_scr.h"
 #include "graphics/graph3d/gra3d.h"
 
+// ingame/camera/camera.c
+void ReqFinderInOverRap(u_short time);
+// ingame/plyr/unit_ctl.c
+void ReqEneStop(u_char req, u_char except);
+
 void (*CommJmpTbl[])(MOVE_BOX * mb) = {
     EJob000, EJob001, EJob002, EJob003, EJob004, EJob005, EJob006, EJob007,
     EJob008, EJob009, EJob00A, EJob00B, EJob00C, EJob00D, EJob00E, EJob00F,
@@ -49,8 +54,6 @@ void (*BCommJmpTbl[])(ENE_WRK *ew) = {
     BJobDammy, BJobDammy, BJob009,   BJob00A,   BJob00B,   BJob00C,   BJobDammy,
     BJobDammy, BJobDammy, BJob010,   BJob011,   BJob012,   BJob013,   BJob014,
 };
-
-u_char er_max_tbl[3] = {0};
 
 // read a 16-bit little-endian value from an arbitrary (and potentially unaligned) address
 #define READ_LE16(addr) \

@@ -5,7 +5,7 @@
 
 #include "os/eeiop/cdvd/eecdvd.h"
 
-static u_int sbuff[16];
+static u_int sbuff[16] __attribute__((aligned(64)));
 static sceSifClientData flCd;
 
 int FileLoadInit()
@@ -14,21 +14,21 @@ int FileLoadInit()
 
     while (1)
     {
-		if (sceSifBindRpc(&flCd, 0x12358, 0) < 0)
+        if (sceSifBindRpc(&flCd, 0x12358, 0) < 0)
         {
             // error ... loop forever!
-			while (1) {}
-		}
+            while (1) {}
+        }
 
-		i = 10000;
+        i = 10000;
 
-		while (i--) {}
+        while (i--) {}
 
-		if(flCd.serve != 0)
+        if(flCd.serve != 0)
         {
             break;
         }
-	}
+    }
     
     while (sceSifCheckStatRpc(&flCd.rpcd) != 0) {};
 

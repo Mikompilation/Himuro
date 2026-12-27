@@ -58,10 +58,10 @@ typedef struct { // 0x110
 // extern LEAVES_TABLE line_wrk[4];
 // extern BTL_ANM_LOAD banm;
 // extern enum T_LOAD_MODE {
-// 	BANM_NORM = 0,
-// 	BANM_LOAD = 1,
-// 	BANM_AFTLOAD = 2,
-// 	BANM_TEXDISP = 3
+//     BANM_NORM = 0,
+//     BANM_LOAD = 1,
+//     BANM_AFTLOAD = 2,
+//     BANM_TEXDISP = 3
 // };
 
 void InitEffectSub2();

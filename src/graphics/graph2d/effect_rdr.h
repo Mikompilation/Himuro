@@ -7,27 +7,27 @@
 #include "graphics/graph2d/effect.h"
 
 typedef struct {
-	void *adr;
-	short int furn_id;
-	u_short dummy;
+    void *adr;
+    short int furn_id;
+    u_short dummy;
 } EFFRDR_RSV;
 
 typedef struct {
-	sceVu0FVECTOR ligdiff;
-	sceVu0FVECTOR ligpos;
-	sceVu0FVECTOR fpos;
-	void *ebuf;
-	float ligpow;
-	float wavew;
-	float rate;
-	float szw;
-	float szh;
-	float sw;
-	float sh;
-	u_short furn_id;
-	u_char lignum;
-	u_char usefl;
-	u_char sta;
+    sceVu0FVECTOR ligdiff;
+    sceVu0FVECTOR ligpos;
+    sceVu0FVECTOR fpos;
+    void *ebuf;
+    float ligpow;
+    float wavew;
+    float rate;
+    float szw;
+    float szh;
+    float sw;
+    float sh;
+    u_short furn_id;
+    u_char lignum;
+    u_char usefl;
+    u_char sta;
 } BURN_FIRE;
 
 // extern BURN_FIRE burn_fire[10];

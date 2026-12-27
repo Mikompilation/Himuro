@@ -4,11 +4,11 @@
 #include "typedefs.h"
 
 typedef struct {
-	u_char dmg;
-	u_char hint;
-	u_char pazz;
-	u_char eneface;
-	u_char enedmg[4];
+    u_char dmg;
+    u_char hint;
+    u_char pazz;
+    u_char eneface;
+    u_char enedmg[4];
 } G2D_LOAD_FLG;
 
 extern G2D_LOAD_FLG g2d_load_flg;

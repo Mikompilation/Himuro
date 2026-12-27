@@ -13,9 +13,7 @@ float sinf(float x);
 #include "graphics/graph2d/tim2.h"
 #include "graphics/graph3d/sglib.h"
 // #include "graphics/motion/mdlwork.h"
-#define INCLUDING_FROM_ITEM_GET
 #include "ingame/map/item_ctl.h"
-#undef INCLUDING_FROM_ITEM_GET
 #include "ingame/menu/ig_file.h"
 #include "ingame/menu/ig_menu.h"
 #include "ingame/menu/item.h"

@@ -4,27 +4,27 @@
 #include "typedefs.h"
 
 typedef struct {
-	u_int *pk2;
-	u_int *near_sgd;
-	u_int *far_sgd;
-	u_int *ss_sgd;
-	u_int *sh_sgd;
-	u_int *lit_data;
-	u_int room_id;
+    u_int *pk2;
+    u_int *near_sgd;
+    u_int *far_sgd;
+    u_int *ss_sgd;
+    u_int *sh_sgd;
+    u_int *lit_data;
+    u_int room_id;
 } RMDL_ADDR;
 
 typedef struct {
-	u_short furn_id[30];
-	u_short door_id[16];
-	u_int *door_addr[16];
-	u_int *load_addr;
-	u_int furn_num;
-	u_int door_num;
-	u_int room_file_no;
-	short int block_no;
-	u_char room_no;
-	u_char chapter_no;
-	u_char sereq_type;
+    u_short furn_id[30];
+    u_short door_id[16];
+    u_int *door_addr[16];
+    u_int *load_addr;
+    u_int furn_num;
+    u_int door_num;
+    u_int room_file_no;
+    short int block_no;
+    u_char room_no;
+    u_char chapter_no;
+    u_char sereq_type;
 } ROOM_LOAD_BLOCK;
 
 extern ROOM_LOAD_BLOCK room_load_block[2];

@@ -4,8 +4,8 @@
 #include "typedefs.h"
 
 typedef struct {
-	u_char sta;
-	u_char cnt;
+    u_char sta;
+    u_char cnt;
 } PHOTO_EXPAND;
 
 typedef struct {
@@ -14,8 +14,8 @@ typedef struct {
 } DCT_ROOT;
 
 #define N           8
-#define BUF_SIZE 2048	// tmp of ring buffer
-#define F		   18	// upper limit for match_length
+#define BUF_SIZE 2048   // tmp of ring buffer
+#define F          18   // upper limit for match_length
 
 extern DCT_ROOT ZigZag[N * N];
 extern PHOTO_EXPAND photo_expand;

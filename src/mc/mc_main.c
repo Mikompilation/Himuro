@@ -1271,7 +1271,9 @@ u_int mc_game_size = 0;
 u_int mc_album_size = 0;
 u_char mc_start_flg = 0;
 u_char mc_msn_flg = 0;
+#if defined(BUILD_US_VERSION) || defined(BUILD_EU_VERSION)
 u_char mc_newalbum_flg = 0;
+#endif
 u_int mc_album_type = 0;
 u_int mc_photo_num = 0;
 #if defined(BUILD_EU_VERSION)

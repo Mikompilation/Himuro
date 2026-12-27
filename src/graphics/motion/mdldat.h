@@ -7,13 +7,13 @@
 #include "graphics/motion/ani_dat.h"
 
 typedef struct {
-	float scale;
-	u_char neck_id;
-	u_char waist_id;
-	u_char leg_id;
-	WMIM_DAT *wdat;
-	CLOTH_DAT *cdat;
-	COLLISION_DAT *collision;
+    float scale;
+    u_char neck_id;
+    u_char waist_id;
+    u_char leg_id;
+    WMIM_DAT *wdat;
+    CLOTH_DAT *cdat;
+    COLLISION_DAT *collision;
 } MANMDL_DAT;
 
 extern ANI_CODE m000anm000[];

@@ -2,14 +2,7 @@
 #include "typedefs.h"
 #include "addresses.h"
 #include "enums.h"
-
-#if defined(MATCHING_DECOMP)
-#define INCLUDING_FROM_IG_ALBUM_C
 #include "ig_album.h"
-#undef INCLUDING_FROM_IG_ALBUM_C
-#else
-#include "ig_album.h"
-#endif
 
 #include "graphics/graph2d/compress.h"
 #include "graphics/graph2d/message.h"
@@ -20,6 +13,8 @@
 // #include "ingame/photo/pht_make.h"
 #include "main/glob.h"
 #include "os/eeiop/eese.h"
+
+void PutDate(PICTURE_WRK *pic_inf, short int pos_x, short int pos_y, short int alpha, int pri);
 
 static void IngameAlbumMenu(u_char *csr0, u_char *csr1, u_char *pic, u_char *mode, u_char *list_top);
 static void CmndMenuVrgn(u_char *csr0, u_char *csr1, u_char *pic, u_char *mode, u_char *list_top);

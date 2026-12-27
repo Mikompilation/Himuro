@@ -75,8 +75,8 @@ void FurnPicDispOn();
 void FurnPicDispOff();
 void ClearFurnAttrFlg();
 void InitFurnAttrFlg();
-#ifndef INCLUDING_FROM_PHT_MAKE_C
-// fix for `SetFurnAttrEve` needing to be undeclared in `pht_make.c`
+#ifndef MATCHING_DECOMP
+// `pht_make.c` needs it to be implicitly declared
 void SetFurnAttrEve(u_short id, u_short flg, int on_flg);
 #endif
 u_int GetFurnAttrF(FURN_WRK *fwp, u_char msn_no);

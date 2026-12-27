@@ -4,17 +4,17 @@
 #include "typedefs.h"
 
 typedef struct {
-	int file_no;
-	u_short vol;
+    int file_no;
+    u_short vol;
 } ADPCM_ROOM_PLAY;
 
 typedef struct {
-	u_short rvol;
-	u_char door_no;
-	u_char foot_no;
-	u_char srund_no;
-	u_char event_no;
-	u_char adpcm[5];
+    u_short rvol;
+    u_char door_no;
+    u_char foot_no;
+    u_char srund_no;
+    u_char event_no;
+    u_char adpcm[5];
 } ROOM_SOUND_INFO;
 
 extern ADPCM_ROOM_PLAY adpcm_param_tbl[];

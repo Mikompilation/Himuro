@@ -7,15 +7,16 @@
 #include "graphics/graph2d/compress.h"
 #include "graphics/graph2d/message.h"
 #include "graphics/motion/mdlact.h"
-#define INCLUDING_FROM_IG_RANK_C
 #include "ingame/menu/ig_album.h"
-#undef INCLUDING_FROM_IG_RANK_C
 #include "ingame/menu/ig_file.h"
 #include "ingame/menu/ig_menu.h"
 #include "ingame/menu/item.h"
 #include "ingame/photo/pht_make.h"
 #include "main/glob.h"
 #include "os/eeiop/eese.h"
+
+// ingame/menu/ig_album.c
+void PutDate(PICTURE_WRK *pic_inf, short int pos_x, short int pos_y, short int alpha, int pri);
 
 static void IngameMenuRankData(u_char dsp);
 static void IngameMenuRankDataDisp(u_char dsp);

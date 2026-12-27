@@ -2,9 +2,7 @@
 #include "typedefs.h"
 #include "addresses.h"
 #include "enums.h"
-#define INCLUDING_FROM_EV_LOAD_C
 #include "ev_load.h"
-#undef INCLUDING_FROM_EV_LOAD_C
 
 #include "main/glob.h"
 #include "os/eeiop/adpcm/ea_cmd.h"
@@ -30,6 +28,8 @@
 #include "graphics/graph2d/effect_ene.h"
 #include "graphics/graph3d/load3d.h"
 #include "graphics/graph2d/tim2.h"
+
+void SetDataLoadWrk(MSN_LOAD_DAT *dat);
 
 #include "data/msn0_title_load_dat.h" // MSN_LOAD_DAT msn0_title_load_dat[];
 #include "data/scn0022_load.h" // MSN_LOAD_DAT scn0022_load[];

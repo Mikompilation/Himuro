@@ -4,99 +4,99 @@
 #include "typedefs.h"
 
 typedef struct {
-	float center[3];
-	float r;
+    float center[3];
+    float r;
 } SPHERE;
 
 typedef struct {
-	float p0[3];
-	float p1[3];
-	float r;
-	u_int axis;
+    float p0[3];
+    float p1[3];
+    float r;
+    u_int axis;
 } TUBE;
 
 typedef struct {
-	void *dat;
-	u_char type;
-	u_char bone_id;
+    void *dat;
+    u_char type;
+    u_char bone_id;
 } COLLISION_DAT;
 
 typedef struct {
-	float *vtx;
-	float gravity;
-	float Kd;
-	float Ke;
-	u_int fixed_num;
+    float *vtx;
+    float gravity;
+    float Kd;
+    float Ke;
+    u_int fixed_num;
 } ROPE_DAT;
 
 typedef struct {
-	float gravity;
-	float Kd;
-	float Ke;
-	u_char w;
-	u_char h;
-	u_char type;
+    float gravity;
+    float Kd;
+    float Ke;
+    u_char w;
+    u_char h;
+    u_char type;
 } CLOTH;
 
 typedef struct {
-	CLOTH *dat;
-	sceVu0FVECTOR *rist_vtx;
-	u_char bone_id;
-	u_char bone_id2;
-	u_char sgd_id;
-	u_char flg;
+    CLOTH *dat;
+    sceVu0FVECTOR *rist_vtx;
+    u_char bone_id;
+    u_char bone_id2;
+    u_char sgd_id;
+    u_char flg;
 } CLOTH_DAT;
 
 typedef struct {
-	sceVu0FVECTOR p;
-	sceVu0FVECTOR old;
-	sceVu0FVECTOR v;
-	sceVu0FVECTOR f;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR old;
+    sceVu0FVECTOR v;
+    sceVu0FVECTOR f;
 } C_PARTICLE;
 
 typedef struct {
-	u_short p1;
-	u_short p2;
-	float ldef;
+    u_short p1;
+    u_short p2;
+    float ldef;
 } SPRING;
 
 typedef struct {
-	C_PARTICLE *particle;
-	SPRING *spring;
-	CLOTH_DAT *cdat;
-	u_short p_num;
-	u_short spring_num;
-	u_char w;
-	u_char h;
-	u_char reset_flg;
-	u_char pad;
+    C_PARTICLE *particle;
+    SPRING *spring;
+    CLOTH_DAT *cdat;
+    u_short p_num;
+    u_short spring_num;
+    u_char w;
+    u_char h;
+    u_char reset_flg;
+    u_char pad;
 } CLOTH_CTRL;
 
 typedef struct {
-	short int alpha;
-	short int stat;
+    short int alpha;
+    short int stat;
 } ACS_ALPHA;
 
 typedef struct {
-	u_int type;
-	u_int furn_id;
-	u_int timer;
-	u_int req;
-	u_char alpha;
+    u_int type;
+    u_int furn_id;
+    u_int timer;
+    u_int req;
+    u_char alpha;
 } CMOVE_CTRL;
 
 typedef struct {
-	u_char *name;
-	float mass;
-	float Ks;
-	float dec;
-	sceVu0FVECTOR pos;
-	sceVu0FVECTOR gravity;
+    u_char *name;
+    float mass;
+    float Ks;
+    float dec;
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR gravity;
 } WMIM;
 
 typedef struct {
-	WMIM *dat;
-	u_char bone_id;
+    WMIM *dat;
+    u_char bone_id;
 } WMIM_DAT;
 
 extern SPHERE sphere_R100;

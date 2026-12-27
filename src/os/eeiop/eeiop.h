@@ -13,49 +13,49 @@ typedef struct
 
 
 typedef struct {
-	CDVD_LOAD_STAT fstat[32];
-	int stat;
-	u_int ld_addr;
-	int se_trans;
+    CDVD_LOAD_STAT fstat[32];
+    int stat;
+    u_int ld_addr;
+    int se_trans;
 } CDVD_RET_STAT;
 
 typedef struct {
-	int status;
+    int status;
 } SE_VSTAT;
 
 typedef struct {
-	int thread_id;
-	int stat;
+    int thread_id;
+    int stat;
 } BGM_STAT;
 
 typedef struct {
-	short int status;
-	short int tune_no;
-	int count;
+    short int status;
+    short int tune_no;
+    int count;
 } ADPCM_STAT;
 
 typedef struct {
-	SE_VSTAT sev_stat[24];
-	BGM_STAT bgm;
-	CDVD_RET_STAT cdvd;
-	ADPCM_STAT adpcm;
-	int dummy[1];
+    SE_VSTAT sev_stat[24];
+    BGM_STAT bgm;
+    CDVD_RET_STAT cdvd;
+    ADPCM_STAT adpcm;
+    int dummy[1];
 } IOP_STAT;
 
 typedef struct {
-	int cmd_no;
-	int data1;
-	int data2;
-	int data3;
-	int data4;
-	int data5;
-	int data6;
-	int data7;
+    int cmd_no;
+    int data1;
+    int data2;
+    int data3;
+    int data4;
+    int data5;
+    int data6;
+    int data7;
 } IOP_COMMAND;
 
 typedef struct {
-	sceSifClientData gcd;
-	int cmd_num;
+    sceSifClientData gcd;
+    int cmd_num;
 } EI_SYS;
 
 extern EI_SYS ei_sys;

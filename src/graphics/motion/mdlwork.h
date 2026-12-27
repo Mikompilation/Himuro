@@ -10,12 +10,12 @@
 #include "graphics/motion/mime_dat.h"
 
 typedef struct {
-	u_short pk2;
-	u_short mpk;
-	u_short acs;
-	u_short anm;
-	u_short bwc;
-	u_short clt;
+    u_short pk2;
+    u_short mpk;
+    u_short acs;
+    u_short anm;
+    u_short bwc;
+    u_short clt;
 } PLYR_FILE_ID;
 
 extern u_int *plyr_clut_addr;
@@ -48,12 +48,8 @@ u_int* GetOkuraBuffer(u_char work_id);
 void ReqMsnInitPlyr(u_char msn_no);
 char MsnInitPlyr();
 void motInitMsn();
-#if defined(MATCHING_DECOMP)
-#if defined(INCLUDING_FROM_MDLWORK_C)
-// fix for undeclared motInitAniMdlBuf in header
-void motInitAniMdlBuf();
-#endif
-#else
+#if !defined(MATCHING_DECOMP)
+// `ingame.c` needs it to be implicitly declared
 void motInitAniMdlBuf();
 #endif
 void motInitAniMdlBufSub(ANI_MDL_CTRL *am_ctrl);

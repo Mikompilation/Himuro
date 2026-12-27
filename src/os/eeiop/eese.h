@@ -4,43 +4,43 @@
 #include "typedefs.h"
 
 typedef struct {
-	u_int btlhit_no;
-	u_int voice_no;
-	u_int door_no[3];
-	u_int foot_no[8];
-	u_int srund_no[2];
-	u_int ghost_no[3];
-	u_int event_no[2];
-	u_int wide_no;
-	u_int jidou_no[4];
-	u_char ghost_type[3];
+    u_int btlhit_no;
+    u_int voice_no;
+    u_int door_no[3];
+    u_int foot_no[8];
+    u_int srund_no[2];
+    u_int ghost_no[3];
+    u_int event_no[2];
+    u_int wide_no;
+    u_int jidou_no[4];
+    u_char ghost_type[3];
 } SE_CTRL;
 
 typedef struct {
-	int mvol;
-	int tgt_vol;
-	int deg;
+    int mvol;
+    int tgt_vol;
+    int deg;
 } SE_MENU_FADE;
 
 struct tagSE_WRK {
-	void *mpos;
-	sceVu0FVECTOR spos;
-	int status;
-	u_int atr;
-	u_short se_p;
-	u_short v_p;
-	u_short pitch;
-	u_short now_pitch;
-	u_short pan;
-	u_short vol_rate;
-	u_char vol_phase;
-	u_char ene_wrk_no;
-	u_short fade_vol;
-	u_short fade_spd;
-	u_short fade_tgt;
-	u_char fade_mode;
-	u_char room_id;
-	u_char menu;
+    void *mpos;
+    sceVu0FVECTOR spos;
+    int status;
+    u_int atr;
+    u_short se_p;
+    u_short v_p;
+    u_short pitch;
+    u_short now_pitch;
+    u_short pan;
+    u_short vol_rate;
+    u_char vol_phase;
+    u_char ene_wrk_no;
+    u_short fade_vol;
+    u_short fade_spd;
+    u_short fade_tgt;
+    u_char fade_mode;
+    u_char room_id;
+    u_char menu;
 };
 
 typedef struct tagSE_WRK SE_WRK;

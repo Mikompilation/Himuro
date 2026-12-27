@@ -6,43 +6,43 @@
 #include "ee/eestruct.h"
 
 typedef struct {
-	u_char num;
-	u_char result[10];
-	sceVu0FVECTOR p[10];
+    u_char num;
+    u_char result[10];
+    sceVu0FVECTOR p[10];
 } PP_JUDGE;
 
 typedef struct {
-	sceGsTex0 g_GsTex0;
-	u_int g_nTexSizeW;
-	u_int g_nTexSizeH;
-	u_char g_bMipmapLv;
-	long unsigned int g_GsMiptbp1;
-	long unsigned int g_GsMiptbp2;
-	float pos_x;
-	float pos_y;
-	int pos_z;
-	float size_w;
-	float size_h;
-	float scale_w;
-	float scale_h;
-	int clamp_u;
-	int clamp_v;
-	u_int rot_center;
-	float angle;
-	u_char r;
-	u_char g;
-	u_char b;
-	u_char alpha;
-	u_int mask;
+    sceGsTex0 g_GsTex0;
+    u_int g_nTexSizeW;
+    u_int g_nTexSizeH;
+    u_char g_bMipmapLv;
+    long unsigned int g_GsMiptbp1;
+    long unsigned int g_GsMiptbp2;
+    float pos_x;
+    float pos_y;
+    int pos_z;
+    float size_w;
+    float size_h;
+    float scale_w;
+    float scale_h;
+    int clamp_u;
+    int clamp_v;
+    u_int rot_center;
+    float angle;
+    u_char r;
+    u_char g;
+    u_char b;
+    u_char alpha;
+    u_int mask;
 } SPRITE_DATA;
 
 typedef struct {
-	u_long tex1;
-	u_long alpha;
-	u_long zbuf;
-	u_long test;
-	u_long clamp;
-	u_long prim;
+    u_long tex1;
+    u_long alpha;
+    u_long zbuf;
+    u_long test;
+    u_long clamp;
+    u_long prim;
 } DRAW_ENV;
 
 extern int vib1_time;

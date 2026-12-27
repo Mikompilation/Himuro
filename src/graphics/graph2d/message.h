@@ -7,45 +7,45 @@
 #include "outgame/mode_slct.h"
 
 typedef struct {
-	int pri;
-	int bx;
-	int by;
-	u_char r;
-	u_char g;
-	u_char b;
-	u_char alp;
-	u_char *str;
-	u_char *stp;
-	int sta;
-	int flg;
-	int pass;
-	int csr;
-	int selnum;
-	int seltype;
-	int decide;
-	int mes_is_end;
-	int cnt;
-	int retst;
-	int disptype;
-	int fntmcnt;
-	int fntcnt;
-	int fntwait;
-	u_char usrgb[4];
-	u_char vib;
+    int pri;
+    int bx;
+    int by;
+    u_char r;
+    u_char g;
+    u_char b;
+    u_char alp;
+    u_char *str;
+    u_char *stp;
+    int sta;
+    int flg;
+    int pass;
+    int csr;
+    int selnum;
+    int seltype;
+    int decide;
+    int mes_is_end;
+    int cnt;
+    int retst;
+    int disptype;
+    int fntmcnt;
+    int fntcnt;
+    int fntwait;
+    u_char usrgb[4];
+    u_char vib;
 #if defined(BUILD_EU_VERSION)
-	u_char bx_pass;
-	u_char bx_pass_old;
-	u_char bx_pass_st;
+    u_char bx_pass;
+    u_char bx_pass_old;
+    u_char bx_pass_st;
 #endif
 } MES_DAT;
 
 typedef struct {
-	u_short dummy;
-	u_char pass;
-	u_char pass_flg;
-	u_char *old_adr;
-	int cnt;
-	u_char mes_alps[16][48];
+    u_short dummy;
+    u_char pass;
+    u_char pass_flg;
+    u_char *old_adr;
+    int cnt;
+    u_char mes_alps[16][48];
 } MESV22;
 
 extern u_char ascii_font_tbl[];
